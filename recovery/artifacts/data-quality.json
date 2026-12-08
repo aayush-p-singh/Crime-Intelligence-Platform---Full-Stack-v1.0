@@ -1,0 +1,402 @@
+{
+  "jurisdictions": 36,
+  "states": 28,
+  "union_territories": 8,
+  "relationships": 0,
+  "totals": {
+    "crime2020": 6601285,
+    "crime2021": 6096310,
+    "crime2022": 5824946,
+    "womenCrime": 445256
+  },
+  "raw_ipc_national_counts": [
+    6601285,
+    6096310,
+    5824946
+  ],
+  "original_processed_women_total": 444952,
+  "raw_women_total": 445256,
+  "recovered_women_count": 304,
+  "population_unit": "lakh",
+  "independently_officially_verified": false,
+  "boundary_mismatches": [
+    "andhra pradesh",
+    "jammu & kashmir"
+  ],
+  "records": [
+    {
+      "name": "andhra pradesh",
+      "unavailable": [
+        "crimePer100k",
+        "riskLevel"
+      ],
+      "flags": [
+        "CENSUS_2011_BOUNDARY_INCOMPATIBLE_WITH_2022",
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "arunachal pradesh",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "assam",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "bihar",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "chhattisgarh",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "goa",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "gujarat",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "haryana",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "himachal pradesh",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "jharkhand",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "karnataka",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "kerala",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "madhya pradesh",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "maharashtra",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "manipur",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "meghalaya",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "mizoram",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "nagaland",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "odisha",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "punjab",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "rajasthan",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "sikkim",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "tamil nadu",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "telangana",
+      "unavailable": [
+        "crimePer100k",
+        "population2011",
+        "riskLevel"
+      ],
+      "flags": [
+        "CENSUS_POPULATION_UNAVAILABLE",
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "tripura",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "uttar pradesh",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "uttarakhand",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "west bengal",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "andaman & nicobar islands",
+      "unavailable": [
+        "legacyRiskScore",
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY",
+        "WOMEN_COUNT_RECOVERED_FROM_RAW"
+      ]
+    },
+    {
+      "name": "chandigarh",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "dadra & nagar haveli and daman & diu",
+      "unavailable": [
+        "legacyRiskScore",
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY",
+        "WOMEN_COUNT_RECOVERED_FROM_RAW"
+      ]
+    },
+    {
+      "name": "delhi",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "jammu & kashmir",
+      "unavailable": [
+        "crimePer100k",
+        "riskLevel"
+      ],
+      "flags": [
+        "CENSUS_2011_BOUNDARY_INCOMPATIBLE_WITH_2022",
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "ladakh",
+      "unavailable": [
+        "crimePer100k",
+        "population2011",
+        "riskLevel"
+      ],
+      "flags": [
+        "CENSUS_POPULATION_UNAVAILABLE",
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "lakshadweep",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    },
+    {
+      "name": "puducherry",
+      "unavailable": [
+        "riskLevel"
+      ],
+      "flags": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ]
+    }
+  ]
+}

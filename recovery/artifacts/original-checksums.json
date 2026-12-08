@@ -1,0 +1,8 @@
+{
+  "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+  "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+  "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+  "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+  "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+  "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+}

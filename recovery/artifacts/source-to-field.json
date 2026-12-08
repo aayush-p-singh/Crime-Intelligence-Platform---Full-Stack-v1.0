@@ -1,0 +1,17 @@
+{
+  "name": "processed.State + validated raw jurisdiction aliases",
+  "crime2020": "raw IPC/SLL 2020; reconciled with processed.Crime_2020",
+  "crime2021": "raw IPC/SLL 2021; reconciled with processed.Crime_2021",
+  "crime2022": "raw IPC/SLL 2022; reconciled with processed.Crime_2022",
+  "totalCrime": "crime2022: owner-approved compatibility alias, not original database proof",
+  "population2022": "raw IPC/SLL projected 2022 population, LAKH (legacy unit)",
+  "population2022Persons": "population2022 * 100000; projection, not current population",
+  "crimeRate": "raw IPC/SLL published 2022 rate; not independently official-source-certified",
+  "chargesheetRate": "raw IPC/SLL published 2022 chargesheet rate (%)",
+  "womenCrime": "raw women-crime 2022; restores 178 and 126 missing processed counts",
+  "womenCrimePercent": "100 * womenCrime / crime2022, same 2022 reference period",
+  "population2011": "retained processed Census join; boundary-qualified, unavailable for Telangana/Ladakh",
+  "crimePer100k": "100000 * crime2022 / population2011; omitted for incompatible/missing denominator",
+  "legacyRiskLabel": "processed.Risk_Level; unvalidated legacy metadata only",
+  "legacyRiskScore": "processed.Risk_Score if present; never imputed or used as riskLevel"
+}

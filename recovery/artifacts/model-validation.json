@@ -1,0 +1,48 @@
+{
+  "trusted_original_sha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+  "python": "3.12.10",
+  "scikit_learn": "1.9.0",
+  "model_class": "RandomForestClassifier",
+  "feature_names": [
+    "Crime_Rate_2022",
+    "Women_Crimes_2022",
+    "Chargesheet_Rate_2022"
+  ],
+  "classes": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "sample_jurisdictions": [
+    "andhra pradesh",
+    "delhi",
+    "nagaland"
+  ],
+  "predictions": [
+    "High",
+    "High",
+    "Low"
+  ],
+  "probabilities": [
+    [
+      0.95,
+      0.01,
+      0.04
+    ],
+    [
+      0.84,
+      0.1,
+      0.06
+    ],
+    [
+      0.0,
+      0.99,
+      0.01
+    ]
+  ],
+  "load_warnings": [
+    "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+  ],
+  "network_calls_permitted": false,
+  "retrained": false
+}

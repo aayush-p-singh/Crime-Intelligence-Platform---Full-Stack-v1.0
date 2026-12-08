@@ -1,0 +1,317 @@
+{
+  "collected": 51,
+  "passed": 51,
+  "failed": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "external_network_blocked": true,
+  "dotenv_disabled": true,
+  "results": [
+    {
+      "test": "recovery/tests/test_backup.py::test_backup_manifest_and_checksum",
+      "outcome": "passed",
+      "duration_seconds": 0.0271,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_backup.py::test_native_dump_refuses_unclean_or_running_store[runtime0]",
+      "outcome": "passed",
+      "duration_seconds": 0.0097,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_backup.py::test_native_dump_refuses_unclean_or_running_store[runtime1]",
+      "outcome": "passed",
+      "duration_seconds": 0.0083,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_original_hashes",
+      "outcome": "passed",
+      "duration_seconds": 0.0051,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_raw_fragmented_headers_split_ut_and_coverage[ipc_sll_statewise.csv]",
+      "outcome": "passed",
+      "duration_seconds": 0.0026,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_raw_fragmented_headers_split_ut_and_coverage[women_crime_statewise.csv]",
+      "outcome": "passed",
+      "duration_seconds": 0.0009,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_alias_normalization[ 29 A&N Islands -andaman & nicobar islands]",
+      "outcome": "passed",
+      "duration_seconds": 0.0002,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_alias_normalization[D&N Haveli and Daman & Diu-dadra & nagar haveli and daman & diu]",
+      "outcome": "passed",
+      "duration_seconds": 0.0002,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_alias_normalization[NCT OF DELHI-delhi]",
+      "outcome": "passed",
+      "duration_seconds": 0.0002,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_alias_normalization[  Uttar   Pradesh -uttar pradesh]",
+      "outcome": "passed",
+      "duration_seconds": 0.0001,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[NaN]",
+      "outcome": "passed",
+      "duration_seconds": 0.0002,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[Infinity]",
+      "outcome": "passed",
+      "duration_seconds": 0.0002,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[-Infinity]",
+      "outcome": "passed",
+      "duration_seconds": 0.0008,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[abc]",
+      "outcome": "passed",
+      "duration_seconds": 0.0007,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.0003,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[1e999]",
+      "outcome": "passed",
+      "duration_seconds": 0.0003,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_missing_is_not_zero",
+      "outcome": "passed",
+      "duration_seconds": 0.0003,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_population_units",
+      "outcome": "passed",
+      "duration_seconds": 0.0003,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_census_explicit_level_and_total_selection",
+      "outcome": "passed",
+      "duration_seconds": 0.7841,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_historical_counts_and_compatibility",
+      "outcome": "passed",
+      "duration_seconds": 0.0002,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_missing_women_source_recovery",
+      "outcome": "passed",
+      "duration_seconds": 0.7916,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_missing_population_and_boundaries",
+      "outcome": "passed",
+      "duration_seconds": 0.0002,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_reproducible_output",
+      "outcome": "passed",
+      "duration_seconds": 2.7079,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[duplicate]",
+      "outcome": "passed",
+      "duration_seconds": 0.0176,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[nonfinite]",
+      "outcome": "passed",
+      "duration_seconds": 0.0186,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[compatibility]",
+      "outcome": "passed",
+      "duration_seconds": 0.0228,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[extra]",
+      "outcome": "passed",
+      "duration_seconds": 0.8652,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[checksum]",
+      "outcome": "passed",
+      "duration_seconds": 0.0159,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_default_dry_run_has_no_connection",
+      "outcome": "passed",
+      "duration_seconds": 3.1806,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[neo4j+s://example.invalid]",
+      "outcome": "passed",
+      "duration_seconds": 0.0119,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://example.invalid:7687]",
+      "outcome": "passed",
+      "duration_seconds": 0.0046,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://0.0.0.0:7687]",
+      "outcome": "passed",
+      "duration_seconds": 0.0047,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://localhost:7687]",
+      "outcome": "passed",
+      "duration_seconds": 0.0046,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://127.0.0.1:7687]",
+      "outcome": "passed",
+      "duration_seconds": 0.0049,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://user:secret@127.0.0.1:17687]",
+      "outcome": "passed",
+      "duration_seconds": 0.0047,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_original_importer_fail_closed",
+      "outcome": "passed",
+      "duration_seconds": 0.0992,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_transaction_rollback",
+      "outcome": "passed",
+      "duration_seconds": 5.0909,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_apply_idempotency_and_constraint",
+      "outcome": "passed",
+      "duration_seconds": 4.934,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_dry_run_and_invalid_input_preserve_database",
+      "outcome": "passed",
+      "duration_seconds": 3.4938,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_conflicting_data_detected_and_rolled_back",
+      "outcome": "passed",
+      "duration_seconds": 4.7422,
+      "skip_reason": null
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_numeric_type_conflict_rejected_and_rolled_back",
+      "outcome": "passed",
+      "duration_seconds": 4.5785,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_intelligence_analysis.py::test_intelligence_metadata_is_bounded_and_deduplicated",
+      "outcome": "passed",
+      "duration_seconds": 0.0007,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_llm_client.py::test_llm_client_normalizes_response",
+      "outcome": "passed",
+      "duration_seconds": 0.0003,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_llm_client.py::test_llm_client_retries_errors",
+      "outcome": "passed",
+      "duration_seconds": 0.0003,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_parser_validator.py::test_parser_reads_strict_json",
+      "outcome": "passed",
+      "duration_seconds": 0.0003,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_parser_validator.py::test_parser_repairs_fences_single_quotes_and_trailing_commas",
+      "outcome": "passed",
+      "duration_seconds": 0.0003,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_parser_validator.py::test_validator_fills_only_missing_sections",
+      "outcome": "passed",
+      "duration_seconds": 0.0003,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_prompt_builder.py::test_prompt_builder_contains_evidence_and_all_sections",
+      "outcome": "passed",
+      "duration_seconds": 0.0002,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_retriever.py::test_retriever_normalizes_filters_and_deduplicates",
+      "outcome": "passed",
+      "duration_seconds": 0.0004,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_service.py::test_service_returns_partial_status_for_omitted_sections",
+      "outcome": "passed",
+      "duration_seconds": 0.0008,
+      "skip_reason": null
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_service.py::test_service_reports_null_model_content_as_error",
+      "outcome": "passed",
+      "duration_seconds": 0.0007,
+      "skip_reason": null
+    }
+  ]
+}

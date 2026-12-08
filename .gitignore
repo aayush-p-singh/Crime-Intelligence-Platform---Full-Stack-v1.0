@@ -1,0 +1,7 @@
+# Phase 2: machine-local tools, credentials, databases and native backups.
+/.recovery-local/
+/recovery/logs/
+**/.venv-recovery/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/

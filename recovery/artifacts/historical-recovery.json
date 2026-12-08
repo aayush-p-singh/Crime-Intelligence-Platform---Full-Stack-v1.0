@@ -1,0 +1,1353 @@
+{
+  "format_version": 1,
+  "dataset_id": "crime-intel-historical-2020-2022-v1",
+  "sources": {
+    "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+    "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+    "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+    "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+    "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+    "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+  },
+  "records": [
+    {
+      "name": "andhra pradesh",
+      "crime2020": 238105,
+      "crime2021": 222199,
+      "crime2022": 195284,
+      "totalCrime": 195284,
+      "population2022": 530.3,
+      "population2022Persons": 53030000,
+      "crimeRate": 368.2,
+      "chargesheetRate": 88.9,
+      "womenCrime": 25503,
+      "womenCrimePercent": 13.059441633723193,
+      "recoveryId": "cip-state-bea0cb74b3d15b9694f499ca",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 84580777,
+      "legacyRiskScore": 190.237832489,
+      "dataQuality": [
+        "CENSUS_2011_BOUNDARY_INCOMPATIBLE_WITH_2022",
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "crimePer100k",
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "arunachal pradesh",
+      "crime2020": 2503,
+      "crime2021": 3039,
+      "crime2022": 2761,
+      "totalCrime": 2761,
+      "population2022": 15.5,
+      "population2022Persons": 1550000,
+      "crimeRate": 178.0,
+      "chargesheetRate": 51.9,
+      "womenCrime": 335,
+      "womenCrimePercent": 12.133285041651575,
+      "recoveryId": "cip-state-6b61083de01650d778b50c41",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 1383727,
+      "crimePer100k": 199.53357851657154,
+      "legacyRiskScore": 102.259985512,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "assam",
+      "crime2020": 121609,
+      "crime2021": 133239,
+      "crime2022": 68937,
+      "totalCrime": 68937,
+      "population2022": 354.9,
+      "population2022Persons": 35490000,
+      "crimeRate": 194.2,
+      "chargesheetRate": 34.3,
+      "womenCrime": 14148,
+      "womenCrimePercent": 20.52308629618347,
+      "recoveryId": "cip-state-21aba53b96a2a8e77691fc73",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 31205576,
+      "crimePer100k": 220.9124420584321,
+      "legacyRiskScore": 116.39692588999999,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "bihar",
+      "crime2020": 257512,
+      "crime2021": 282083,
+      "crime2022": 347835,
+      "totalCrime": 347835,
+      "population2022": 1255.3,
+      "population2022Persons": 125530000,
+      "crimeRate": 277.1,
+      "chargesheetRate": 82.5,
+      "womenCrime": 20222,
+      "womenCrimePercent": 5.813676024551871,
+      "recoveryId": "cip-state-bc5abd505b29b383c364f707",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 104099452,
+      "crimePer100k": 334.13720564062146,
+      "legacyRiskScore": 143.79410280750002,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "chhattisgarh",
+      "crime2020": 103173,
+      "crime2021": 110633,
+      "crime2022": 121065,
+      "totalCrime": 121065,
+      "population2022": 299.5,
+      "population2022Persons": 29950000,
+      "crimeRate": 404.2,
+      "chargesheetRate": 87.9,
+      "womenCrime": 8693,
+      "womenCrimePercent": 7.180440259364803,
+      "recoveryId": "cip-state-31db58d9113c46d3a8767a2c",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 25545198,
+      "crimePer100k": 473.9246883112826,
+      "legacyRiskScore": 206.6741320777,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "goa",
+      "crime2020": 4366,
+      "crime2021": 2991,
+      "crime2022": 3679,
+      "totalCrime": 3679,
+      "population2022": 15.7,
+      "population2022Persons": 1570000,
+      "crimeRate": 234.5,
+      "chargesheetRate": 81.0,
+      "womenCrime": 273,
+      "womenCrimePercent": 7.420494699646643,
+      "recoveryId": "cip-state-42ed538b9f7ad26df5faa84c",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 1458545,
+      "crimePer100k": 252.2376752174256,
+      "legacyRiskScore": 123.27614840999999,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "gujarat",
+      "crime2020": 699619,
+      "crime2021": 731738,
+      "crime2022": 524103,
+      "totalCrime": 524103,
+      "population2022": 709.3,
+      "population2022Persons": 70930000,
+      "crimeRate": 738.9,
+      "chargesheetRate": 97.2,
+      "womenCrime": 7731,
+      "womenCrimePercent": 1.4750917281526723,
+      "recoveryId": "cip-state-8376c76f265cf9be1c0b2ae6",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 60439692,
+      "crimePer100k": 867.1503488138225,
+      "legacyRiskScore": 370.4525275184,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "haryana",
+      "crime2020": 192395,
+      "crime2021": 206431,
+      "crime2022": 242849,
+      "totalCrime": 242849,
+      "population2022": 299.7,
+      "population2022Persons": 29970000,
+      "crimeRate": 810.4,
+      "chargesheetRate": 69.3,
+      "womenCrime": 16743,
+      "womenCrimePercent": 6.894407636020737,
+      "recoveryId": "cip-state-da7f82738be10755afa368d4",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 25351462,
+      "crimePer100k": 957.9289746682065,
+      "legacyRiskScore": 413.40832229079996,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "himachal pradesh",
+      "crime2020": 20630,
+      "crime2021": 18833,
+      "crime2022": 19053,
+      "totalCrime": 19053,
+      "population2022": 74.4,
+      "population2022Persons": 7440000,
+      "crimeRate": 256.0,
+      "chargesheetRate": 87.0,
+      "womenCrime": 1551,
+      "womenCrimePercent": 8.140450322783813,
+      "recoveryId": "cip-state-9a3947b395eeb00a28925556",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 6864602,
+      "crimePer100k": 277.5543287141774,
+      "legacyRiskScore": 133.04213509689998,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "jharkhand",
+      "crime2020": 63570,
+      "crime2021": 60765,
+      "crime2022": 64359,
+      "totalCrime": 64359,
+      "population2022": 391.4,
+      "population2022Persons": 39140000,
+      "crimeRate": 164.5,
+      "chargesheetRate": 63.6,
+      "womenCrime": 7678,
+      "womenCrimePercent": 11.929955406392269,
+      "recoveryId": "cip-state-1b25610a029c07e120094698",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 32988134,
+      "crimePer100k": 195.0974250316796,
+      "legacyRiskScore": 93.108986623,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "karnataka",
+      "crime2020": 150080,
+      "crime2021": 163697,
+      "crime2022": 180742,
+      "totalCrime": 180742,
+      "population2022": 674.1,
+      "population2022Persons": 67410000,
+      "crimeRate": 268.1,
+      "chargesheetRate": 77.5,
+      "womenCrime": 17813,
+      "womenCrimePercent": 9.855484613426874,
+      "recoveryId": "cip-state-7c7de3a8eccd87e63840b0b6",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 61095297,
+      "crimePer100k": 295.83619177757663,
+      "legacyRiskScore": 141.5066453839,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "kerala",
+      "crime2020": 554724,
+      "crime2021": 524960,
+      "crime2022": 454836,
+      "totalCrime": 454836,
+      "population2022": 356.8,
+      "population2022Persons": 35680000,
+      "crimeRate": 1274.8,
+      "chargesheetRate": 97.5,
+      "womenCrime": 15213,
+      "womenCrimePercent": 3.3447220536632982,
+      "recoveryId": "cip-state-d2aac92e62c30dc895ba588a",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 33406061,
+      "crimePer100k": 1361.537356948489,
+      "legacyRiskScore": 638.9034166161999,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "madhya pradesh",
+      "crime2020": 428046,
+      "crime2021": 475918,
+      "crime2022": 488966,
+      "totalCrime": 488966,
+      "population2022": 858.9,
+      "population2022Persons": 85890000,
+      "crimeRate": 569.3,
+      "chargesheetRate": 91.7,
+      "womenCrime": 32765,
+      "womenCrimePercent": 6.700874907457778,
+      "recoveryId": "cip-state-abde668f69e0f3b1933f4853",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 72626809,
+      "crimePer100k": 673.2582729884223,
+      "legacyRiskScore": 288.3202624721,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "maharashtra",
+      "crime2020": 539003,
+      "crime2021": 540800,
+      "crime2022": 557012,
+      "totalCrime": 557012,
+      "population2022": 1257.4,
+      "population2022Persons": 125740000,
+      "crimeRate": 443.0,
+      "chargesheetRate": 82.7,
+      "womenCrime": 45331,
+      "womenCrimePercent": 8.138244777491328,
+      "recoveryId": "cip-state-63f318224b25a4fc701078d9",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 112374333,
+      "crimePer100k": 495.67546710154886,
+      "legacyRiskScore": 227.4014734331,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "manipur",
+      "crime2020": 2986,
+      "crime2021": 3204,
+      "crime2022": 3914,
+      "totalCrime": 3914,
+      "population2022": 32.0,
+      "population2022Persons": 3200000,
+      "crimeRate": 122.3,
+      "chargesheetRate": 28.2,
+      "womenCrime": 248,
+      "womenCrimePercent": 6.336228921819111,
+      "recoveryId": "cip-state-e7654a12603a132c2dac41a3",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 2855794,
+      "crimePer100k": 137.0547035255344,
+      "legacyRiskScore": 77.41086867659999,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "meghalaya",
+      "crime2020": 3744,
+      "crime2021": 3428,
+      "crime2022": 3625,
+      "totalCrime": 3625,
+      "population2022": 33.3,
+      "population2022Persons": 3330000,
+      "crimeRate": 109.0,
+      "chargesheetRate": 36.5,
+      "womenCrime": 690,
+      "womenCrimePercent": 19.034482758620687,
+      "recoveryId": "cip-state-30ac5e89bf2ff6b61123397c",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 2966889,
+      "crimePer100k": 122.18185446101961,
+      "legacyRiskScore": 72.91034482799999,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "mizoram",
+      "crime2020": 2289,
+      "crime2021": 3196,
+      "crime2022": 4133,
+      "totalCrime": 4133,
+      "population2022": 12.3,
+      "population2022Persons": 1230000,
+      "crimeRate": 336.0,
+      "chargesheetRate": 63.1,
+      "womenCrime": 147,
+      "womenCrimePercent": 3.556738446648923,
+      "recoveryId": "cip-state-dc314f41c36d36d5d8738d8f",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 1097206,
+      "crimePer100k": 376.6840502148184,
+      "legacyRiskScore": 176.4470215341,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "nagaland",
+      "crime2020": 1511,
+      "crime2021": 1478,
+      "crime2022": 1592,
+      "totalCrime": 1592,
+      "population2022": 22.2,
+      "population2022Persons": 2220000,
+      "crimeRate": 71.8,
+      "chargesheetRate": 71.7,
+      "womenCrime": 49,
+      "womenCrimePercent": 3.077889447236181,
+      "recoveryId": "cip-state-b78e7dffee55b9ad873c4957",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 1978502,
+      "crimePer100k": 80.46491739710144,
+      "legacyRiskScore": 42.483366834099996,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "odisha",
+      "crime2020": 134230,
+      "crime2021": 155420,
+      "crime2022": 178190,
+      "totalCrime": 178190,
+      "population2022": 460.8,
+      "population2022Persons": 46080000,
+      "crimeRate": 386.7,
+      "chargesheetRate": 81.3,
+      "womenCrime": 23648,
+      "womenCrimePercent": 13.27122734160166,
+      "recoveryId": "cip-state-45a4e0b133d766eeec35c9cd",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 41974218,
+      "crimePer100k": 424.52250093140503,
+      "legacyRiskScore": 201.071368202,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "punjab",
+      "crime2020": 82875,
+      "crime2021": 73581,
+      "crime2022": 73625,
+      "totalCrime": 73625,
+      "population2022": 306.0,
+      "population2022Persons": 30600000,
+      "crimeRate": 240.6,
+      "chargesheetRate": 77.6,
+      "womenCrime": 5572,
+      "womenCrimePercent": 7.568081494057726,
+      "recoveryId": "cip-state-915c1d71b8fd5f794ba38af8",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 27743338,
+      "crimePer100k": 265.37902540782943,
+      "legacyRiskScore": 127.0504244482,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "rajasthan",
+      "crime2020": 260378,
+      "crime2021": 284569,
+      "crime2022": 312804,
+      "totalCrime": 312804,
+      "population2022": 804.4,
+      "population2022Persons": 80440000,
+      "crimeRate": 388.8,
+      "chargesheetRate": 60.6,
+      "womenCrime": 45058,
+      "womenCrimePercent": 14.404547256428945,
+      "recoveryId": "cip-state-e49566551667cd9fd35525f4",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 68548437,
+      "crimePer100k": 456.32550308915137,
+      "legacyRiskScore": 206.601364178,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "sikkim",
+      "crime2020": 675,
+      "crime2021": 728,
+      "crime2022": 819,
+      "totalCrime": 819,
+      "population2022": 6.8,
+      "population2022Persons": 680000,
+      "crimeRate": 119.7,
+      "chargesheetRate": 68.2,
+      "womenCrime": 179,
+      "womenCrimePercent": 21.855921855921856,
+      "recoveryId": "cip-state-bc37cc32cd5b4670b9081fe0",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 610577,
+      "crimePer100k": 134.13541617191606,
+      "legacyRiskScore": 72.766776558,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "tamil nadu",
+      "crime2020": 1377681,
+      "crime2021": 756753,
+      "crime2022": 473456,
+      "totalCrime": 473456,
+      "population2022": 767.1,
+      "population2022Persons": 76710000,
+      "crimeRate": 617.2,
+      "chargesheetRate": 77.5,
+      "womenCrime": 9207,
+      "womenCrimePercent": 1.9446368828359972,
+      "recoveryId": "cip-state-fcc0d07dd921f5aed080458e",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 72147030,
+      "crimePer100k": 656.237685737029,
+      "legacyRiskScore": 313.68339106490004,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "telangana",
+      "crime2020": 147504,
+      "crime2021": 158809,
+      "crime2022": 165830,
+      "totalCrime": 165830,
+      "population2022": 379.5,
+      "population2022Persons": 37950000,
+      "crimeRate": 436.9,
+      "chargesheetRate": 79.7,
+      "womenCrime": 22066,
+      "womenCrimePercent": 13.306398118555146,
+      "recoveryId": "cip-state-93b9b9feb2f744640d8765a4",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "legacyRiskScore": 226.50191943599998,
+      "dataQuality": [
+        "CENSUS_POPULATION_UNAVAILABLE",
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "crimePer100k",
+        "population2011",
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "tripura",
+      "crime2020": 4653,
+      "crime2021": 4788,
+      "crime2022": 4532,
+      "totalCrime": 4532,
+      "population2022": 41.2,
+      "population2022Persons": 4120000,
+      "crimeRate": 110.1,
+      "chargesheetRate": 75.9,
+      "womenCrime": 752,
+      "womenCrimePercent": 16.593115622241836,
+      "recoveryId": "cip-state-d387f52f6b7a7b023608822b",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 3673917,
+      "crimePer100k": 123.35608017274207,
+      "legacyRiskScore": 64.84793468599999,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "uttar pradesh",
+      "crime2020": 657925,
+      "crime2021": 608082,
+      "crime2022": 753675,
+      "totalCrime": 753675,
+      "population2022": 2340.9,
+      "population2022Persons": 234090000,
+      "crimeRate": 322.0,
+      "chargesheetRate": 79.2,
+      "womenCrime": 65743,
+      "womenCrimePercent": 8.722990679006202,
+      "recoveryId": "cip-state-238049316b0127eff4bc29b8",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 199812341,
+      "crimePer100k": 377.19141682044557,
+      "legacyRiskScore": 167.7768972037,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "uttarakhand",
+      "crime2020": 57332,
+      "crime2021": 34875,
+      "crime2022": 34607,
+      "totalCrime": 34607,
+      "population2022": 115.6,
+      "population2022Persons": 11560000,
+      "crimeRate": 299.4,
+      "chargesheetRate": 83.1,
+      "womenCrime": 4337,
+      "womenCrimePercent": 12.532146675528072,
+      "recoveryId": "cip-state-a72ef2102ef490bfafcf8166",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 10086292,
+      "crimePer100k": 343.10924173125267,
+      "legacyRiskScore": 156.83964400399998,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "west bengal",
+      "crime2020": 182367,
+      "crime2021": 181821,
+      "crime2022": 180539,
+      "totalCrime": 180539,
+      "population2022": 987.6,
+      "population2022Persons": 98760000,
+      "crimeRate": 182.8,
+      "chargesheetRate": 90.8,
+      "womenCrime": 34738,
+      "womenCrimePercent": 19.24127196893746,
+      "recoveryId": "cip-state-6fa7c99d6b24b79b5644fff6",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 91276115,
+      "crimePer100k": 197.79435178633537,
+      "legacyRiskScore": 99.01238159100001,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "andaman & nicobar islands",
+      "crime2020": 2542,
+      "crime2021": 1332,
+      "crime2022": 1589,
+      "totalCrime": 1589,
+      "population2022": 4.0,
+      "population2022Persons": 400000,
+      "crimeRate": 395.3,
+      "chargesheetRate": 94.5,
+      "womenCrime": 178,
+      "womenCrimePercent": 11.202013845185652,
+      "recoveryId": "cip-state-b8e302195271e431d28ab700",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 380581,
+      "crimePer100k": 417.51952935117623,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY",
+        "WOMEN_COUNT_RECOVERED_FROM_RAW"
+      ],
+      "unavailableProperties": [
+        "legacyRiskScore",
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "chandigarh",
+      "crime2020": 3254,
+      "crime2021": 2995,
+      "crime2022": 3658,
+      "totalCrime": 3658,
+      "population2022": 12.2,
+      "population2022Persons": 1220000,
+      "crimeRate": 299.1,
+      "chargesheetRate": 62.6,
+      "womenCrime": 325,
+      "womenCrimePercent": 8.884636413340623,
+      "recoveryId": "cip-state-fecf91fd296d3554047984c9",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 1055450,
+      "crimePer100k": 346.582026623715,
+      "legacyRiskScore": 159.6953909239,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "dadra & nagar haveli and daman & diu",
+      "crime2020": 533,
+      "crime2021": 579,
+      "crime2022": 1273,
+      "totalCrime": 1273,
+      "population2022": 12.0,
+      "population2022Persons": 1200000,
+      "crimeRate": 106.0,
+      "chargesheetRate": 84.2,
+      "womenCrime": 126,
+      "womenCrimePercent": 9.897879025923016,
+      "recoveryId": "cip-state-573c53fe1ffb697aa88a03b9",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 586956,
+      "crimePer100k": 216.88167426519192,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY",
+        "WOMEN_COUNT_RECOVERED_FROM_RAW"
+      ],
+      "unavailableProperties": [
+        "legacyRiskScore",
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "delhi",
+      "crime2020": 266070,
+      "crime2021": 306389,
+      "crime2022": 320274,
+      "totalCrime": 320274,
+      "population2022": 211.0,
+      "population2022Persons": 21100000,
+      "crimeRate": 1518.2,
+      "chargesheetRate": 34.1,
+      "womenCrime": 14247,
+      "womenCrimePercent": 4.448378575844433,
+      "recoveryId": "cip-state-f8bd813db467bd7d8f0e3c25",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "High",
+      "population2011": 16787941,
+      "crimePer100k": 1907.762244339553,
+      "legacyRiskScore": 773.6145135728,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "jammu & kashmir",
+      "crime2020": 28911,
+      "crime2021": 31675,
+      "crime2022": 30197,
+      "totalCrime": 30197,
+      "population2022": 135.4,
+      "population2022Persons": 13540000,
+      "crimeRate": 223.1,
+      "chargesheetRate": 79.3,
+      "womenCrime": 3716,
+      "womenCrimePercent": 12.30585819783422,
+      "recoveryId": "cip-state-153d891525735788bbc6442b",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 12541302,
+      "legacyRiskScore": 119.38175746,
+      "dataQuality": [
+        "CENSUS_2011_BOUNDARY_INCOMPATIBLE_WITH_2022",
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "crimePer100k",
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "ladakh",
+      "crime2020": 403,
+      "crime2021": 559,
+      "crime2022": 478,
+      "totalCrime": 478,
+      "population2022": 3.0,
+      "population2022Persons": 300000,
+      "crimeRate": 159.9,
+      "chargesheetRate": 82.6,
+      "womenCrime": 15,
+      "womenCrimePercent": 3.1380753138075312,
+      "recoveryId": "cip-state-130ccc85eaf39a73a94331bc",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "legacyRiskScore": 84.37142259420001,
+      "dataQuality": [
+        "CENSUS_POPULATION_UNAVAILABLE",
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "crimePer100k",
+        "population2011",
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "lakshadweep",
+      "crime2020": 147,
+      "crime2021": 128,
+      "crime2022": 97,
+      "totalCrime": 97,
+      "population2022": 0.7,
+      "population2022Persons": 70000,
+      "crimeRate": 140.6,
+      "chargesheetRate": 78.0,
+      "womenCrime": 16,
+      "womenCrimePercent": 16.49484536082474,
+      "recoveryId": "cip-state-66ebb9ac81e886ea2a9909fc",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Low",
+      "population2011": 64473,
+      "crimePer100k": 150.45057621019652,
+      "legacyRiskScore": 79.648453608,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    },
+    {
+      "name": "puducherry",
+      "crime2020": 7940,
+      "crime2021": 4595,
+      "crime2022": 4558,
+      "totalCrime": 4558,
+      "population2022": 16.2,
+      "population2022Persons": 1620000,
+      "crimeRate": 281.2,
+      "chargesheetRate": 92.3,
+      "womenCrime": 200,
+      "womenCrimePercent": 4.387889425186485,
+      "recoveryId": "cip-state-e9cb94528a885b925a52195b",
+      "recoveryDataset": "crime-intel-historical-2020-2022-v1",
+      "crimeReferenceYears": [
+        2020,
+        2021,
+        2022
+      ],
+      "crimeRateReferenceYear": 2022,
+      "womenCrimeReferenceYear": 2022,
+      "population2022ReferenceYear": 2022,
+      "population2022Unit": "lakh",
+      "population2011ReferenceYear": 2011,
+      "sourceVerification": "retained-repository-only-not-independently-certified",
+      "legacyRiskLabel": "Medium",
+      "population2011": 1247953,
+      "crimePer100k": 365.23811393538057,
+      "legacyRiskScore": 143.45636682749998,
+      "dataQuality": [
+        "LEGACY_RISK_UNVALIDATED",
+        "REPOSITORY_SOURCE_ONLY"
+      ],
+      "unavailableProperties": [
+        "riskLevel"
+      ]
+    }
+  ],
+  "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64"
+}

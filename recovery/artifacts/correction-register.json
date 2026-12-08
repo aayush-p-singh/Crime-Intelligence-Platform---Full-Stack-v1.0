@@ -1,0 +1,52 @@
+[
+  {
+    "name": "andhra pradesh",
+    "field": "crimePer100k",
+    "old": 230.8846134,
+    "new": null,
+    "reason": "Suppressed incompatible 2011 geographic denominator"
+  },
+  {
+    "name": "andaman & nicobar islands",
+    "field": "womenCrime",
+    "old": null,
+    "new": 178,
+    "reason": "Owner-approved recovery of raw 2022 reported cases",
+    "raw_lines": [
+      40
+    ]
+  },
+  {
+    "name": "andaman & nicobar islands",
+    "field": "womenCrimePercent",
+    "old": null,
+    "new": 11.202013845185652,
+    "reason": "Recovered same-year numerator / crime2022 * 100"
+  },
+  {
+    "name": "dadra & nagar haveli and daman & diu",
+    "field": "womenCrime",
+    "old": null,
+    "new": 126,
+    "reason": "Owner-approved recovery of raw 2022 reported cases",
+    "raw_lines": [
+      42,
+      43,
+      44
+    ]
+  },
+  {
+    "name": "dadra & nagar haveli and daman & diu",
+    "field": "womenCrimePercent",
+    "old": null,
+    "new": 9.897879025923016,
+    "reason": "Recovered same-year numerator / crime2022 * 100"
+  },
+  {
+    "name": "jammu & kashmir",
+    "field": "crimePer100k",
+    "old": 240.780423,
+    "new": null,
+    "reason": "Suppressed incompatible 2011 geographic denominator"
+  }
+]

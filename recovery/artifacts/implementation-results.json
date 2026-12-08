@@ -1,0 +1,135 @@
+{
+  "phase": 2,
+  "baseline_head": "42804a128e70de92db66e8ddbcce6430c9c17384",
+  "original_assets": {
+    "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+    "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+    "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+    "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+    "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+    "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+  },
+  "primary": {
+    "nodes": 36,
+    "relationships": 0,
+    "totals": {
+      "crime2020": 6601285,
+      "crime2021": 6096310,
+      "crime2022": 5824946,
+      "womenCrime": 445256
+    },
+    "field_by_field_match": true,
+    "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64",
+    "constraint_verified": true,
+    "instance_role": "primary"
+  },
+  "restored": {
+    "nodes": 36,
+    "relationships": 0,
+    "totals": {
+      "crime2020": 6601285,
+      "crime2021": 6096310,
+      "crime2022": 5824946,
+      "womenCrime": 445256
+    },
+    "field_by_field_match": true,
+    "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64",
+    "constraint_verified": true,
+    "instance_role": "restore"
+  },
+  "idempotency": {
+    "first": {
+      "mode": "apply",
+      "dataset_id": "crime-intel-historical-2020-2022-v1",
+      "planned_states": 36,
+      "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64",
+      "writes": true,
+      "before": {
+        "nodes": 36,
+        "relationships": 0,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        },
+        "field_by_field_match": true,
+        "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64"
+      },
+      "target_checked": true,
+      "after": {
+        "nodes": 36,
+        "relationships": 0,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        },
+        "field_by_field_match": true,
+        "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64"
+      }
+    },
+    "second": {
+      "mode": "apply",
+      "dataset_id": "crime-intel-historical-2020-2022-v1",
+      "planned_states": 36,
+      "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64",
+      "writes": true,
+      "before": {
+        "nodes": 36,
+        "relationships": 0,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        },
+        "field_by_field_match": true,
+        "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64"
+      },
+      "target_checked": true,
+      "after": {
+        "nodes": 36,
+        "relationships": 0,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        },
+        "field_by_field_match": true,
+        "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64"
+      }
+    },
+    "identical": true
+  },
+  "native_backup": {
+    "format_version": 1,
+    "created_utc": "2026-12-07T19:37:58.198956+00:00",
+    "kind": "native-offline-dump",
+    "archive": ".recovery-local/backups/native-primary-20261207T193746009654Z/neo4j.dump",
+    "bytes": 22941,
+    "sha256": "bd416cec438e133505cc783ef2c7fa8823111f586fc8a7686e37f5c0201640b0",
+    "neo4j_version": "5.26.34",
+    "database_id": "1233FEBD1300A268CADABDBDC99895BD03A5672D190255C4BA02D58FE51F5A10",
+    "database": "neo4j",
+    "original_assets": {
+      "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+      "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+      "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+      "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+      "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+      "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+    },
+    "contains_credentials": false,
+    "manifest": ".recovery-local/backups/native-primary-20261207T193746009654Z/manifest.json",
+    "isolated_restore_verified": true
+  },
+  "model_validation": "model-validation.json",
+  "environment_validation": "environment-validation.json",
+  "application_runtime_verified": false,
+  "public_deployment": false,
+  "ai_provider_calls": 0,
+  "original_importer_executed_for_ingestion": false
+}

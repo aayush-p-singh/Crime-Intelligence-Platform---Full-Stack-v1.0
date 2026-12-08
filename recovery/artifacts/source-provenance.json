@@ -1,0 +1,520 @@
+{
+  "status": "retained repository evidence only",
+  "original_download_urls": null,
+  "original_table_identifiers": null,
+  "sources": {
+    "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+    "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+    "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+    "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+    "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+    "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+  },
+  "record_lineage": [
+    {
+      "name": "andhra pradesh",
+      "processed_line": 2,
+      "ipc_lines": [
+        12
+      ],
+      "women_lines": [
+        10
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1679"
+      ]
+    },
+    {
+      "name": "arunachal pradesh",
+      "processed_line": 3,
+      "ipc_lines": [
+        13
+      ],
+      "women_lines": [
+        11
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K770"
+      ]
+    },
+    {
+      "name": "assam",
+      "processed_line": 4,
+      "ipc_lines": [
+        14
+      ],
+      "women_lines": [
+        12
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K953"
+      ]
+    },
+    {
+      "name": "bihar",
+      "processed_line": 5,
+      "ipc_lines": [
+        15
+      ],
+      "women_lines": [
+        13
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K638"
+      ]
+    },
+    {
+      "name": "chhattisgarh",
+      "processed_line": 6,
+      "ipc_lines": [
+        16
+      ],
+      "women_lines": [
+        14
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1265"
+      ]
+    },
+    {
+      "name": "goa",
+      "processed_line": 7,
+      "ipc_lines": [
+        17
+      ],
+      "women_lines": [
+        15
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1844"
+      ]
+    },
+    {
+      "name": "gujarat",
+      "processed_line": 8,
+      "ipc_lines": [
+        18
+      ],
+      "women_lines": [
+        16
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1475"
+      ]
+    },
+    {
+      "name": "haryana",
+      "processed_line": 9,
+      "ipc_lines": [
+        19
+      ],
+      "women_lines": [
+        17
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K224"
+      ]
+    },
+    {
+      "name": "himachal pradesh",
+      "processed_line": 10,
+      "ipc_lines": [
+        20
+      ],
+      "women_lines": [
+        18
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K74"
+      ]
+    },
+    {
+      "name": "jharkhand",
+      "processed_line": 11,
+      "ipc_lines": [
+        21
+      ],
+      "women_lines": [
+        19
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1097"
+      ]
+    },
+    {
+      "name": "karnataka",
+      "processed_line": 12,
+      "ipc_lines": [
+        22
+      ],
+      "women_lines": [
+        20
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1751"
+      ]
+    },
+    {
+      "name": "kerala",
+      "processed_line": 13,
+      "ipc_lines": [
+        23
+      ],
+      "women_lines": [
+        21
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1859"
+      ]
+    },
+    {
+      "name": "madhya pradesh",
+      "processed_line": 14,
+      "ipc_lines": [
+        24
+      ],
+      "women_lines": [
+        22
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1322"
+      ]
+    },
+    {
+      "name": "maharashtra",
+      "processed_line": 15,
+      "ipc_lines": [
+        25
+      ],
+      "women_lines": [
+        23
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1571"
+      ]
+    },
+    {
+      "name": "manipur",
+      "processed_line": 16,
+      "ipc_lines": [
+        26
+      ],
+      "women_lines": [
+        24
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K857"
+      ]
+    },
+    {
+      "name": "meghalaya",
+      "processed_line": 17,
+      "ipc_lines": [
+        27
+      ],
+      "women_lines": [
+        25
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K929"
+      ]
+    },
+    {
+      "name": "mizoram",
+      "processed_line": 18,
+      "ipc_lines": [
+        28
+      ],
+      "women_lines": [
+        26
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K887"
+      ]
+    },
+    {
+      "name": "nagaland",
+      "processed_line": 19,
+      "ipc_lines": [
+        29
+      ],
+      "women_lines": [
+        27
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K821"
+      ]
+    },
+    {
+      "name": "odisha",
+      "processed_line": 20,
+      "ipc_lines": [
+        30
+      ],
+      "women_lines": [
+        28
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1172"
+      ]
+    },
+    {
+      "name": "punjab",
+      "processed_line": 21,
+      "ipc_lines": [
+        31
+      ],
+      "women_lines": [
+        29
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K113"
+      ]
+    },
+    {
+      "name": "rajasthan",
+      "processed_line": 22,
+      "ipc_lines": [
+        32
+      ],
+      "women_lines": [
+        30
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K320"
+      ]
+    },
+    {
+      "name": "sikkim",
+      "processed_line": 23,
+      "ipc_lines": [
+        33
+      ],
+      "women_lines": [
+        31
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K755"
+      ]
+    },
+    {
+      "name": "tamil nadu",
+      "processed_line": 24,
+      "ipc_lines": [
+        34
+      ],
+      "women_lines": [
+        32
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1904"
+      ]
+    },
+    {
+      "name": "telangana",
+      "processed_line": 25,
+      "ipc_lines": [
+        35
+      ],
+      "women_lines": [
+        33
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": []
+    },
+    {
+      "name": "tripura",
+      "processed_line": 26,
+      "ipc_lines": [
+        36
+      ],
+      "women_lines": [
+        34
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K914"
+      ]
+    },
+    {
+      "name": "uttar pradesh",
+      "processed_line": 27,
+      "ipc_lines": [
+        37
+      ],
+      "women_lines": [
+        35
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K422"
+      ]
+    },
+    {
+      "name": "uttarakhand",
+      "processed_line": 28,
+      "ipc_lines": [
+        38
+      ],
+      "women_lines": [
+        36
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K182"
+      ]
+    },
+    {
+      "name": "west bengal",
+      "processed_line": 29,
+      "ipc_lines": [
+        39
+      ],
+      "women_lines": [
+        37
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1037"
+      ]
+    },
+    {
+      "name": "andaman & nicobar islands",
+      "processed_line": 30,
+      "ipc_lines": [
+        42
+      ],
+      "women_lines": [
+        40
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K2018"
+      ]
+    },
+    {
+      "name": "chandigarh",
+      "processed_line": 31,
+      "ipc_lines": [
+        43
+      ],
+      "women_lines": [
+        41
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K176"
+      ]
+    },
+    {
+      "name": "dadra & nagar haveli and daman & diu",
+      "processed_line": 32,
+      "ipc_lines": [
+        44,
+        45,
+        46
+      ],
+      "women_lines": [
+        42,
+        43,
+        44
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1565",
+        "K1556"
+      ]
+    },
+    {
+      "name": "delhi",
+      "processed_line": 33,
+      "ipc_lines": [
+        47
+      ],
+      "women_lines": [
+        45
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K290"
+      ]
+    },
+    {
+      "name": "jammu & kashmir",
+      "processed_line": 34,
+      "ipc_lines": [
+        48
+      ],
+      "women_lines": [
+        46
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K5"
+      ]
+    },
+    {
+      "name": "ladakh",
+      "processed_line": 35,
+      "ipc_lines": [
+        49
+      ],
+      "women_lines": [
+        47
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": []
+    },
+    {
+      "name": "lakshadweep",
+      "processed_line": 36,
+      "ipc_lines": [
+        50
+      ],
+      "women_lines": [
+        48
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K1853"
+      ]
+    },
+    {
+      "name": "puducherry",
+      "processed_line": 37,
+      "ipc_lines": [
+        51
+      ],
+      "women_lines": [
+        49
+      ],
+      "census_sheet": "Sheet1",
+      "census_total_population_cells": [
+        "K2003"
+      ]
+    }
+  ]
+}

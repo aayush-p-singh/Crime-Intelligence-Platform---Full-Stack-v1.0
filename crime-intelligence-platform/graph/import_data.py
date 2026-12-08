@@ -1,3 +1,10 @@
+# Phase 2 fail-closed guard. The original implementation remains below and in Git.
+# There is deliberately no environment variable or command-line bypass.
+raise SystemExit(
+    "Legacy destructive importer disabled. From repository root use "
+    "python -m recovery load (dry-run), or follow recovery/README.md."
+)
+
 from neo4j import GraphDatabase
 from dotenv import load_dotenv
 import pandas as pd

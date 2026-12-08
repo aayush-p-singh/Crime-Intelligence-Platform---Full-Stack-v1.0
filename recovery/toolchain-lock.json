@@ -1,0 +1,17 @@
+{
+  "uv": {
+    "version": "0.13.13",
+    "url": "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-pc-windows-msvc.zip",
+    "sha256": "b656d0fee47bfac6d2656743c74131b248aaadcfa7359fa0b0c05b07d8ed576a"
+  },
+  "jdk": {
+    "version": "21.0.13.1+2",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+    "sha256": "bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2"
+  },
+  "neo4j": {
+    "version": "5.26.34",
+    "url": "https://dist.neo4j.org/neo4j-community-5.26.34-windows.zip",
+    "sha256": "b9e110ca379b06fde84baac0f0ae31ae2453d6c314e0f474f98253736beefd25"
+  }
+}

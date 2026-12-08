@@ -1,0 +1,43 @@
+{
+  "logical": {
+    "archive": ".recovery-local/backups/crime-intel-logical-20261207T194827719889Z.zip",
+    "manifest": ".recovery-local/backups/crime-intel-logical-20261207T194827719889Z.manifest.json",
+    "sha256": "4dbdfc1d9d8316d255b3b285a9a9bff5dda1a3a2dc3a10b98f153cd3d5322cc0",
+    "bytes": 1790437,
+    "members": 51,
+    "zip_crc_verified": true,
+    "dedicated_credentials_absent": true,
+    "machine_local_ignore_included": true,
+    "embedded_manifest_verified": true
+  },
+  "native": {
+    "format_version": 1,
+    "created_utc": "2026-12-07T19:37:58.198956+00:00",
+    "kind": "native-offline-dump",
+    "archive": ".recovery-local/backups/native-primary-20261207T193746009654Z/neo4j.dump",
+    "bytes": 22941,
+    "sha256": "bd416cec438e133505cc783ef2c7fa8823111f586fc8a7686e37f5c0201640b0",
+    "neo4j_version": "5.26.34",
+    "database_id": "1233FEBD1300A268CADABDBDC99895BD03A5672D190255C4BA02D58FE51F5A10",
+    "database": "neo4j",
+    "original_assets": {
+      "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+      "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+      "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+      "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+      "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+      "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+    },
+    "contains_credentials": false,
+    "manifest": ".recovery-local/backups/native-primary-20261207T193746009654Z/manifest.json",
+    "isolated_restore_verified": true
+  },
+  "original_assets_unchanged": {
+    "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+    "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+    "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+    "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+    "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+    "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+  }
+}
