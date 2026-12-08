@@ -72,7 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Enterprise AI-powered crime intelligence platform for government agencies. Real-time analytics, geospatial insights, and knowledge graphs.",
+          "Historical 2020-2022 registered-crime analytics, geospatial views and clearly labeled experimental classifications. Current crime feeds are unavailable.",
       },
       { property: "og:title", content: "CrimeIntel — AI Crime Intelligence Platform" },
       {

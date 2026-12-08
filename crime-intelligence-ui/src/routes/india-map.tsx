@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { AppShell } from "../components/AppShell";
+import { formatMetric } from "../lib/metrics";
 import { api, StateData, ThreatFilter, ThreatStateAssessment } from "../lib/api";
 
 // --- Types & Theming ---
@@ -34,7 +35,7 @@ const RISK_COLORS: Record<string, string> = {
 };
 
 const THREAT_FILTERS: Array<{ value: ThreatFilter; label: string }> = [
-  { value: "overallThreat", label: "Overall Threat" },
+  { value: "overallThreat", label: "Current threat data unavailable" },
   { value: "cybercrime", label: "Cybercrime" },
   { value: "womenSafety", label: "Women Safety" },
   { value: "financialFraud", label: "Financial Fraud" },
@@ -46,10 +47,10 @@ const THREAT_FILTERS: Array<{ value: ThreatFilter; label: string }> = [
 
 // Reliable public CDN for India TopoJSON
 // 2024 Updated India TopoJSON (Includes Ladakh & Accurate NE Borders)
-const INDIA_TOPO_JSON =
-  "https://raw.githubusercontent.com/udit-001/india-maps-data/main/topojson/india.json";
+const INDIA_TOPO_JSON = "/india.topo.json";
 
-function getCrimeRateColor(rate: number, maxRate: number): string {
+function getCrimeRateColor(rate: number | null, maxRate: number): string {
+  if (rate === null) return RISK_COLORS.Unknown;
   const intensity = Math.min(Math.max(rate / (maxRate || 1), 0.1), 1);
   return `rgba(52, 94, 140, ${intensity})`;
 }
@@ -65,17 +66,19 @@ const normalizeName = (name: string) => {
     .trim();
 };
 
-function isHighRisk(riskLevel?: string): boolean {
+function isHighRisk(riskLevel?: string | null): boolean {
   return riskLevel === "Critical" || riskLevel === "High";
 }
 
-function Sparkline({ values }: { values: number[] }) {
+function Sparkline({ values }: { values: Array<number | null> }) {
+  if (values.some((v) => v === null)) return <span>Data unavailable</span>;
+  const finiteValues = values as number[];
   if (values.length < 2 || values.every((value) => value === 0))
     return <span className="text-xs text-[#888]">Unavailable</span>;
-  const max = Math.max(...values);
-  const min = Math.min(...values);
+  const max = Math.max(...finiteValues);
+  const min = Math.min(...finiteValues);
   const range = max - min || 1;
-  const points = values
+  const points = finiteValues
     .map(
       (value, index) =>
         `${(index / (values.length - 1)) * 100},${28 - ((value - min) / range) * 24}`,
@@ -105,7 +108,7 @@ function MetricRow({
 }: {
   icon: any;
   label: string;
-  value: string | number;
+  value: string | number | null;
   colorClass?: string;
 }) {
   return (
@@ -114,7 +117,7 @@ function MetricRow({
         <Icon className="h-4 w-4 text-[#666]" />
         <span className="text-sm font-medium text-[#444]">{label}</span>
       </div>
-      <span className={`text-sm font-bold ${colorClass}`}>{value}</span>
+      <span className={`text-sm font-bold ${colorClass}`}>{value ?? "Data unavailable"}</span>
     </div>
   );
 }
@@ -122,7 +125,7 @@ function MetricRow({
 // --- Main Route Component ---
 
 function IndiaMapComponent() {
-  const [colorMode, setColorMode] = useState<ColorMode>("risk");
+  const [colorMode, setColorMode] = useState<ColorMode>("crimeRate");
   const [threatFilter, setThreatFilter] = useState<ThreatFilter>("overallThreat");
   const [search, setSearch] = useState("");
   const [hoveredState, setHoveredState] = useState<StateData | null>(null);
@@ -159,7 +162,9 @@ function IndiaMapComponent() {
     enabled: !!selectedStateName,
   });
 
-  const maxCrimeRate = mapData ? Math.max(...mapData.map((d) => d.crimeRate || 0)) : 1000;
+  const maxCrimeRate = mapData
+    ? Math.max(1, ...mapData.flatMap((d) => (d.crimeRate === null ? [] : [d.crimeRate])))
+    : 1;
 
   const normalizedSearch = search.trim().toLowerCase();
   const findThreat = (stateName: string) =>
@@ -179,11 +184,7 @@ function IndiaMapComponent() {
         const normDb = normalizeName(d.name);
         if (!normDb) return false;
 
-        // Require exact match or a substantial substring match (stops empty string bugs)
-        return (
-          normDb === normGeo ||
-          (normGeo.length > 3 && (normDb.includes(normGeo) || normGeo.includes(normDb)))
-        );
+        return normDb === normGeo;
       }) || null
     );
   };
@@ -192,7 +193,7 @@ function IndiaMapComponent() {
     if (!state) return "#1e293b";
     if (colorMode === "risk") {
       const threat = findThreat(state.name);
-      return RISK_COLORS[threat?.riskLevel || state.risk || "Unknown"] || RISK_COLORS["Unknown"];
+      return RISK_COLORS[state.risk || "Unknown"] || RISK_COLORS["Unknown"];
     } else {
       return getCrimeRateColor(state.crimeRate, maxCrimeRate);
     }
@@ -201,22 +202,23 @@ function IndiaMapComponent() {
   const getThreatOpacity = (state: StateData | null) => {
     const threat = state ? findThreat(state.name) : undefined;
     if (!threat || !isSearchMatch(state?.name || "")) return 0.25;
-    return colorMode === "risk"
-      ? 1
-      : Math.max(0.35, (threat.categoryScores[threatFilter] || 0) / 100);
+    return 1;
   };
 
   return (
-    <AppShell title="Geospatial Map" subtitle="Interactive risk and crime distribution analysis.">
+    <AppShell
+      title="Geospatial Map"
+      subtitle="Historical registered crimes - source-published rates - 2022."
+    >
       <div className="min-w-0 p-4 md:p-8 space-y-4 md:space-y-6 animate-in fade-in duration-500 h-[calc(100vh-100px)] flex flex-col">
         {/* Controls Header */}
         <div className="flex flex-wrap items-center justify-between bg-white/80 backdrop-blur-sm border border-black/[0.06] rounded-xl p-4 shadow-lg">
           <div className="flex items-center space-x-2">
             <MapIcon className="h-5 w-5 text-[#0891b2]" />
             <div>
-              <h2 className="text-lg font-semibold text-[#111]">National Threat Intelligence Map</h2>
+              <h2 className="text-lg font-semibold text-[#111]">Historical Crime Map (2022)</h2>
               <p className="text-xs text-[#888]">
-                NCRB history, prediction, retrieval, and AI reasoning
+                Retained registered-crime data - experimental classifications - no live intelligence
               </p>
             </div>
           </div>
@@ -238,7 +240,11 @@ function IndiaMapComponent() {
               className="rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-xs text-[#444] outline-none"
             >
               {THREAT_FILTERS.map((filter) => (
-                <option key={filter.value} value={filter.value}>
+                <option
+                  key={filter.value}
+                  value={filter.value}
+                  disabled={filter.value !== "overallThreat"}
+                >
                   {filter.label}
                 </option>
               ))}
@@ -257,7 +263,7 @@ function IndiaMapComponent() {
               onClick={() => setColorMode("risk")}
               className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all ${colorMode === "risk" ? "bg-blue-600 text-[#111] shadow" : "text-[#666] hover:text-[#111] hover:bg-black/5"}`}
             >
-              Risk Level
+              Experimental Label
             </button>
             <button
               onClick={() => setColorMode("crimeRate")}
@@ -317,6 +323,13 @@ function IndiaMapComponent() {
                         <Geography
                           key={geo.rsmKey}
                           geography={geo}
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Select ${matchedState?.name ?? "unavailable jurisdiction"}`}
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter" && matchedState)
+                              setSelectedStateName(matchedState.name);
+                          }}
                           fill={getStateColor(matchedState)}
                           fillOpacity={getThreatOpacity(matchedState)}
                           className={
@@ -405,7 +418,7 @@ function IndiaMapComponent() {
             {/* Legend */}
             <div className="absolute bottom-4 right-4 bg-white/80 backdrop-blur border border-black/[0.06] p-3 rounded-lg flex flex-col gap-2 z-10 pointer-events-none">
               <span className="text-xs text-[#666] font-semibold uppercase tracking-wider mb-1">
-                {colorMode === "risk" ? "Risk Legend" : "Intensity Legend"}
+                {colorMode === "risk" ? "Experimental model labels" : "Intensity Legend"}
               </span>
               {colorMode === "risk" ? (
                 Object.entries(RISK_COLORS).map(
@@ -449,7 +462,7 @@ function IndiaMapComponent() {
               <div className="space-y-6 animate-in slide-in-from-right-4 duration-300">
                 {isThreatDetailsLoading ? (
                   <div className="rounded-lg border border-black/[0.06] p-3 text-xs text-[#666]">
-                    Compiling live threat assessment...
+                    Reading historical evidence...
                   </div>
                 ) : (
                   selectedThreat && (
@@ -460,17 +473,17 @@ function IndiaMapComponent() {
                             National Intelligence Layer
                           </span>
                           <h3 className="mt-1 text-lg font-bold text-[#111]">
-                            {selectedThreat.riskLevel} Posture
+                            {selectedThreat.riskLevel ?? "Current threat unavailable"}
                           </h3>
                         </div>
                         <span
                           className="rounded-full border px-2 py-1 text-xs font-bold"
                           style={{
-                            color: RISK_COLORS[selectedThreat.riskLevel],
-                            borderColor: RISK_COLORS[selectedThreat.riskLevel],
+                            color: RISK_COLORS[selectedThreat.riskLevel ?? "Unknown"],
+                            borderColor: RISK_COLORS[selectedThreat.riskLevel ?? "Unknown"],
                           }}
                         >
-                          Score {selectedThreat.threatScore}
+                          Score: {selectedThreat.threatScore ?? "Data unavailable"}
                         </span>
                       </div>
                       <p className="text-xs leading-relaxed text-[#444]">
@@ -487,9 +500,9 @@ function IndiaMapComponent() {
                         </div>
                         <Sparkline
                           values={[
-                            selectedThreat.historicalStatistics.crime2020 || 0,
-                            selectedThreat.historicalStatistics.crime2021 || 0,
-                            selectedThreat.historicalStatistics.crime2022 || 0,
+                            selectedThreat.historicalStatistics.crime2020,
+                            selectedThreat.historicalStatistics.crime2021,
+                            selectedThreat.historicalStatistics.crime2022,
                           ]}
                         />
                       </div>
@@ -504,7 +517,7 @@ function IndiaMapComponent() {
                       />
                       <MetricRow
                         icon={Clock}
-                        label="Last updated"
+                        label="Response generated (historical 2022 data)"
                         value={new Date(selectedThreat.lastUpdated).toLocaleString()}
                       />
                       <MetricRow
@@ -515,7 +528,7 @@ function IndiaMapComponent() {
                       />
                       <div>
                         <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-[#888]">
-                          Live Intelligence
+                          Current Intelligence Availability
                         </h4>
                         <p className="text-xs leading-relaxed text-[#666]">
                           {selectedThreat.recentIntelligence}
@@ -523,7 +536,7 @@ function IndiaMapComponent() {
                       </div>
                       <div>
                         <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-[#888]">
-                          Latest Briefing Summary
+                          Historical Briefing Summary
                         </h4>
                         <p className="text-xs leading-relaxed text-[#666]">
                           {selectedThreat.recentIntelligence || selectedThreat.executiveSummary}
@@ -646,7 +659,7 @@ function IndiaMapComponent() {
                     {selectedStateDetails.name}
                   </h2>
                   <div className="flex items-center space-x-2">
-                    <span className="text-sm text-[#666]">Current AI Threat Assessment:</span>
+                    <span className="text-sm text-[#666]">Validated current risk:</span>
                     <span
                       className="text-sm font-bold px-2 py-0.5 rounded border"
                       style={{
@@ -655,7 +668,7 @@ function IndiaMapComponent() {
                         backgroundColor: `${RISK_COLORS[selectedStateDetails.risk || "Unknown"]}20`,
                       }}
                     >
-                      {selectedStateDetails.risk || "Pending"}
+                      Data unavailable
                     </span>
                   </div>
                 </div>
@@ -668,36 +681,41 @@ function IndiaMapComponent() {
                   <MetricRow
                     icon={TrendingUp}
                     label="Crime Rate (per lakh)"
-                    value={selectedStateDetails.crimeRate}
+                    value={formatMetric(selectedStateDetails.crimeRate, 1)}
                   />
                   <MetricRow
                     icon={Users}
                     label="Crimes Against Women"
-                    value={selectedStateDetails.womenCrime}
+                    value={formatMetric(selectedStateDetails.womenCrime)}
                   />
                   <MetricRow
                     icon={Activity}
                     label="Chargesheet Rate"
-                    value={`${selectedStateDetails.chargesheetRate}%`}
+                    value={
+                      selectedStateDetails.chargesheetRate === null
+                        ? "Data unavailable"
+                        : `${selectedStateDetails.chargesheetRate}%`
+                    }
                     colorClass="text-[#0891b2]"
                   />
                   <MetricRow
                     icon={ShieldAlert}
                     label="Total Incidents"
-                    value={selectedStateDetails.totalCrime.toLocaleString()}
+                    value={formatMetric(selectedStateDetails.totalCrime)}
                   />
                 </div>
 
                 <div className="mt-6 bg-blue-900/20 border border-blue-500/30 rounded-xl p-4">
                   <div className="flex items-center space-x-2 mb-2">
                     <ShieldAlert className="h-4 w-4 text-[#0891b2]" />
-                    <h4 className="text-sm font-bold text-[#0891b2]">Tactical Directive</h4>
+                    <h4 className="text-sm font-bold text-[#0891b2]">
+                      Historical Data Limitations
+                    </h4>
                   </div>
                   <p className="text-xs text-[#444] leading-relaxed">
-                    Intelligence suggests focusing resources on regions with compounding{" "}
-                    <span className="text-[#111] font-medium">Crime Rate</span> and declining{" "}
-                    <span className="text-[#111] font-medium">Chargesheet Rates</span>. Monitor{" "}
-                    {selectedStateDetails.name} closely for anomalies.
+                    Historical registered-crime data cannot establish current threats or individual
+                    criminality. Review source and population-boundary limitations before
+                    interpretation.
                   </p>
                 </div>
               </div>

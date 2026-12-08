@@ -1,0 +1,9 @@
+{
+  "role": "test",
+  "realDatabaseStoppedAndRestarted": true,
+  "livenessDuringOutage": 200,
+  "readinessDuringOutage": 503,
+  "pdfDisabled": true,
+  "browserMetricsRecovered": 5824946,
+  "runtimeErrors": []
+}

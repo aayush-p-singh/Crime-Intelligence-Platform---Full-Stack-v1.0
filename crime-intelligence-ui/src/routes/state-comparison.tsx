@@ -3,10 +3,13 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "../components/AppShell";
 import { api } from "../lib/api";
+import { formatMetric } from "../lib/metrics";
+import { buildHistoricalReport } from "../lib/report";
 import {
   BarChart,
   Bar,
-  RadarChart,
+  LineChart,
+  Line,
   PolarGrid,
   PolarAngleAxis,
   PolarRadiusAxis,
@@ -37,33 +40,35 @@ function ComparisonCard({
   suffix = "",
 }: {
   label: string;
-  value1: number;
-  value2: number;
+  value1: number | null;
+  value2: number | null;
   prefix?: string;
   suffix?: string;
 }) {
-  const diff = value1 - value2;
-  const is1Higher = value1 > value2;
-  const is2Higher = value2 > value1;
+  const diff = value1 !== null && value2 !== null ? value1 - value2 : null;
+  const is1Higher = value1 !== null && value2 !== null && value1 > value2;
+  const is2Higher = value1 !== null && value2 !== null && value2 > value1;
 
   return (
     <div className="bg-black/[0.02] backdrop-blur-md border border-black/[0.06] rounded-xl p-4 flex flex-col justify-between">
       <h4 className="text-sm font-semibold text-[#666] mb-4">{label}</h4>
       <div className="flex justify-between items-end gap-2">
         <div className="flex flex-col min-w-0 flex-1">
-          <span className={`text-lg lg:text-xl xl:text-2xl font-bold tracking-tight truncate ${is1Higher ? "text-[#0891b2]" : "text-[#444]"}`}>
+          <span
+            className={`text-sm font-bold tracking-tight tabular-nums break-words ${is1Higher ? "text-[#0891b2]" : "text-[#444]"}`}
+          >
             {prefix}
-            {value1.toLocaleString()}
+            {formatMetric(value1, 1)}
             {suffix}
           </span>
           <span className="text-xs text-[#888] truncate">State 1</span>
         </div>
 
-        {diff !== 0 && (
+        {diff !== null && diff !== 0 && (
           <div className="flex flex-col items-center justify-center px-1 shrink-0">
             <span className="text-[10px] sm:text-xs font-mono text-[#666] whitespace-nowrap">
               Δ {Math.abs(diff).toLocaleString()}
-              {suffix}
+              {suffix === "%" ? " pp" : suffix}
             </span>
             <div className="h-px w-8 sm:w-12 bg-slate-600 my-1"></div>
           </div>
@@ -71,10 +76,10 @@ function ComparisonCard({
 
         <div className="flex flex-col text-right min-w-0 flex-1">
           <span
-            className={`text-lg lg:text-xl xl:text-2xl font-bold tracking-tight truncate ${is2Higher ? "text-purple-400" : "text-[#444]"}`}
+            className={`text-sm font-bold tracking-tight tabular-nums break-words ${is2Higher ? "text-purple-400" : "text-[#444]"}`}
           >
             {prefix}
-            {value2.toLocaleString()}
+            {formatMetric(value2, 1)}
             {suffix}
           </span>
           <span className="text-xs text-[#888] truncate">State 2</span>
@@ -123,28 +128,30 @@ function StateComparisonComponent() {
       ]
     : [];
 
-  const radarData = hasValidData
-    ? [
-        {
-          metric: "Risk Score (Norm)",
-          [state1]: compData[0].crimeRate / 10,
-          [state2]: compData[1].crimeRate / 10,
-        },
-        {
-          metric: "Women Crime (Norm)",
-          [state1]: compData[0].womenCrime / 1000,
-          [state2]: compData[1].womenCrime / 1000,
-        },
-        {
-          metric: "Chargesheet Rate",
-          [state1]: compData[0].chargesheetRate,
-          [state2]: compData[1].chargesheetRate,
-        },
-      ]
+  const historicalData = hasValidData
+    ? ([2020, 2021, 2022] as const).map((year) => ({
+        year: String(year),
+        [state1]: compData[0][`crime${year}`],
+        [state2]: compData[1][`crime${year}`],
+      }))
     : [];
+  const [reportError, setReportError] = useState<string | null>(null);
+  const exportComparison = async () => {
+    try {
+      setReportError(null);
+      buildHistoricalReport(await api.getReport([state1, state2])).save(
+        "CrimeIntel_Historical_Comparison.pdf",
+      );
+    } catch {
+      setReportError("Report unavailable; comparison evidence could not be verified.");
+    }
+  };
 
   return (
-    <AppShell title="State Comparison" subtitle="Cross-reference regional intelligence metrics.">
+    <AppShell
+      title="State Comparison"
+      subtitle="Historical registered-crime comparison - 2022 metrics; 2020-2022 history."
+    >
       <div className="p-6 md:p-8 space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
         {/* Selection Bar */}
         <div className="bg-white/80 backdrop-blur-sm border border-black/[0.06] rounded-xl p-6 shadow-lg flex flex-col md:flex-row gap-6 items-center">
@@ -193,6 +200,23 @@ function StateComparisonComponent() {
           </div>
         </div>
 
+        {reportError && (
+          <p role="alert" className="text-sm text-red-600">
+            {reportError}
+          </p>
+        )}
+        {hasValidData && (
+          <button
+            onClick={exportComparison}
+            className="rounded-lg border border-black/[0.06] px-4 py-2 text-sm"
+          >
+            Export Historical Comparison
+          </button>
+        )}
+        <p className="text-xs text-[#666]">
+          Retained historical project data, not independently source-certified. Experimental labels
+          are not validated future risk.
+        </p>
         {/* Dynamic Content Area */}
         {!canCompare ? (
           <div className="flex flex-col items-center justify-center py-24 opacity-50 bg-black/[0.02] rounded-xl border border-black/[0.04] border-dashed">
@@ -244,23 +268,27 @@ function StateComparisonComponent() {
               <div className="bg-blue-900/20 border border-blue-500/30 rounded-xl p-6 flex justify-between items-center">
                 <div>
                   <h4 className="text-[#0891b2] font-bold mb-1">
-                    {compData[0].name} AI Threat Level
+                    {compData[0].name} Experimental Label
                   </h4>
-                  <p className="text-sm text-[#666]">Predicted by Random Forest Engine</p>
+                  <p className="text-sm text-[#666]">
+                    Legacy Random Forest - historical 2020-2022 assumptions
+                  </p>
                 </div>
                 <span className="px-4 py-2 rounded font-bold uppercase tracking-wider border border-black/[0.08] bg-black/[0.02] text-[#111]">
-                  {compData[0].risk || "Unknown"}
+                  {compData[0].risk || "Data unavailable"}
                 </span>
               </div>
               <div className="bg-purple-900/20 border border-purple-500/30 rounded-xl p-6 flex justify-between items-center">
                 <div>
                   <h4 className="text-purple-400 font-bold mb-1">
-                    {compData[1].name} AI Threat Level
+                    {compData[1].name} Experimental Label
                   </h4>
-                  <p className="text-sm text-[#666]">Predicted by Random Forest Engine</p>
+                  <p className="text-sm text-[#666]">
+                    Legacy Random Forest - historical 2020-2022 assumptions
+                  </p>
                 </div>
                 <span className="px-4 py-2 rounded font-bold uppercase tracking-wider border border-black/[0.08] bg-black/[0.02] text-[#111]">
-                  {compData[1].risk || "Unknown"}
+                  {compData[1].risk || "Data unavailable"}
                 </span>
               </div>
             </div>
@@ -288,36 +316,19 @@ function StateComparisonComponent() {
 
               {/* Multi-vector Radar Chart */}
               <div className="bg-white/80 backdrop-blur border border-black/[0.06] rounded-xl p-6 h-[400px] flex flex-col">
-                <h3 className="text-lg font-semibold text-[#111] mb-2">Threat Vector Topology</h3>
+                <h3 className="text-lg font-semibold text-[#111] mb-2">
+                  Registered Crime History (2020-2022)
+                </h3>
                 <ResponsiveContainer width="100%" height="100%">
-                  <RadarChart cx="50%" cy="50%" outerRadius="70%" data={radarData}>
-                    <PolarGrid stroke={COLORS.grid} />
-                    <PolarAngleAxis dataKey="metric" tick={{ fill: COLORS.text, fontSize: 12 }} />
-                    <PolarRadiusAxis
-                      angle={30}
-                      domain={[0, 100]}
-                      stroke="transparent"
-                      tick={false}
-                    />
-                    <Radar
-                      name={state1}
-                      dataKey={state1}
-                      stroke={COLORS.state1}
-                      fill={COLORS.state1}
-                      fillOpacity={0.5}
-                    />
-                    <Radar
-                      name={state2}
-                      dataKey={state2}
-                      stroke={COLORS.state2}
-                      fill={COLORS.state2}
-                      fillOpacity={0.5}
-                    />
+                  <LineChart data={historicalData}>
+                    <CartesianGrid stroke={COLORS.grid} />
+                    <XAxis dataKey="year" stroke={COLORS.text} />
+                    <YAxis stroke={COLORS.text} />
+                    <Tooltip />
                     <Legend />
-                    <Tooltip
-                      contentStyle={{ backgroundColor: "#1e293b", borderColor: "#334155" }}
-                    />
-                  </RadarChart>
+                    <Line dataKey={state1} stroke={COLORS.state1} connectNulls={false} />
+                    <Line dataKey={state2} stroke={COLORS.state2} connectNulls={false} />
+                  </LineChart>
                 </ResponsiveContainer>
               </div>
             </div>

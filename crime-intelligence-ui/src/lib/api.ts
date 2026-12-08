@@ -1,26 +1,69 @@
-// API Base Configuration
-const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? "https://crime-intelligence.onrender.com" : "http://localhost:5000");
+import { supabase } from "./supabase";
+import { createApiClient } from "./http";
 
-// --- Type Definitions ---
-
-export interface DashboardKPIs {
-  totalCrime: number;
-  averageCrimeRate: number;
-  averageChargesheetRate: number;
-  totalWomenCrime: number;
-}
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? "https://crime-intelligence.onrender.com" : "http://127.0.0.1:5000");
+const request = createApiClient(API_BASE_URL, {
+  token: async () =>
+    supabase ? ((await supabase.auth.getSession()).data.session?.access_token ?? null) : null,
+  refresh: async () =>
+    supabase ? ((await supabase.auth.refreshSession()).data.session?.access_token ?? null) : null,
+  expired: () => {
+    if (typeof window !== "undefined") window.dispatchEvent(new Event("crime-intel:auth-required"));
+  },
+});
 
 export interface ChartDataPoint {
   name: string;
-  value: number;
+  value: number | null;
+  year?: number;
 }
-
+export interface DashboardKPIs {
+  totalCrime: number | null;
+  totalWomenCrime: number | null;
+  combinedHistoricalCrime: number | null;
+  derivedCrimeRate: number | null;
+  averageCrimeRate: null;
+  averageChargesheetRate: null;
+  population2022Persons: number | null;
+  referenceYear: number;
+  history: ChartDataPoint[];
+  coverage: { jurisdictions: number; expected: number; complete: boolean };
+}
 export interface PredictionResult {
-  risk: "Low" | "Medium" | "High" | "Critical";
-  recommendation: string;
-  confidence: number;
+  name?: string;
+  risk: string | null;
+  riskLevel: string | null;
+  status: string;
+  classificationKind: string;
+  modelProbability: number;
+  modelProbabilities: Record<string, number>;
+  limitation: string;
+  referenceYear: number;
+  riskScore: null;
+  predictedTotalCrime: null;
 }
-
+export interface StateData {
+  name: string;
+  crimeRate: number | null;
+  womenCrime: number | null;
+  chargesheetRate: number | null;
+  totalCrime: number | null;
+  crime2020: number | null;
+  crime2021: number | null;
+  crime2022: number | null;
+  population2022: number | null;
+  population2022Persons: number | null;
+  population2011: number | null;
+  crimePer100k: null;
+  risk?: string | null;
+  prediction?: PredictionResult;
+  referenceYear: number;
+  source: string;
+  quality: string[];
+  history: ChartDataPoint[];
+}
 export interface GraphNode {
   id: string;
   label: string;
@@ -28,27 +71,18 @@ export interface GraphNode {
   group?: string;
   [key: string]: any;
 }
-
 export interface GraphLink {
   source: string;
   target: string;
   type: string;
 }
-
 export interface KnowledgeGraphData {
   nodes: GraphNode[];
   links: GraphLink[];
+  notice: string;
+  persistedRelationshipCount: number;
 }
-
-export interface StateData {
-  name: string; // Changed from 'state' to 'name'
-  crimeRate: number;
-  womenCrime: number;
-  chargesheetRate: number;
-  totalCrime: number;
-  risk?: string;
-}
-
+export type ComparisonData = StateData[];
 export type ThreatFilter =
   | "overallThreat"
   | "cybercrime"
@@ -58,15 +92,21 @@ export type ThreatFilter =
   | "propertyCrime"
   | "violentCrime"
   | "emergingCrimes";
-
+export interface RetrievedSource {
+  title: string;
+  url: string;
+  publicationDate?: string | null;
+  summary?: string;
+  sourceName?: string | null;
+}
 export interface ThreatStateAssessment {
   name: string;
-  riskLevel: "Low" | "Guarded" | "Elevated" | "High" | "Critical";
-  threatScore: number;
+  riskLevel: string | null;
+  threatScore: number | null;
   confidence: string;
   lastUpdated: string;
-  historicalStatistics: Record<string, number>;
-  prediction: Record<string, string | number>;
+  historicalStatistics: StateData;
+  prediction: { trend?: string; [key: string]: unknown };
   recentIntelligence: string;
   cyberActivity: string;
   financialFraudActivity: string;
@@ -75,65 +115,35 @@ export interface ThreatStateAssessment {
   threatAssessment: string;
   policeRecommendations: string[];
   citizenRecommendations: string[];
-  recentHeadlines: Array<{
-    title: string;
-    url: string;
-    publicationDate?: string | null;
-    sourceName?: string | null;
-    summary?: string;
-  }>;
-  supportingSources: Array<{
-    title: string;
-    url: string;
-    publicationDate?: string | null;
-    sourceName?: string | null;
-    summary?: string;
-  }>;
-  categoryScores: Record<ThreatFilter, number>;
+  recentHeadlines: RetrievedSource[];
+  supportingSources: RetrievedSource[];
+  categoryScores: Record<ThreatFilter, number | null>;
 }
-
 export interface ForecastRequest {
   Crime_Rate_2022: number;
   Women_Crimes_2022: number;
   Chargesheet_Rate_2022: number;
 }
-
-export interface ForecastResponse {
-  status: string;
+export interface ForecastResponse extends PredictionResult {
   forecasted_threat_level: string;
 }
-
-// The backend returns an array of StateData for the comparison endpoint
-
-export interface ComparisonData {
-  state1: StateData;
-  state2: StateData;
-  differences: Record<string, number>;
-}
-
 export interface OfficerMessageRequest {
   message: string;
+  conversationId: string;
 }
-
 export interface OfficerReply {
   reply: string;
+  conversationId: string;
   retrieval?: {
     required: boolean;
     succeeded: boolean;
-    query: string;
-    retrievedAt: string;
+    query?: string;
+    retrievedAt?: string;
     confidence: string;
-    sources: Array<{
-      title: string;
-      url: string;
-      publicationDate?: string | null;
-      summary?: string;
-      sourceName?: string | null;
-    }>;
+    sources: RetrievedSource[];
     notice?: string | null;
   };
 }
-
 export interface ExecutiveBriefing {
   executiveSummary: string;
   majorNationalThreats: string;
@@ -152,13 +162,7 @@ export interface ExecutiveBriefing {
   warnings?: string[];
   partial?: boolean;
   notice?: string | null;
-  sources: Array<{
-    title: string;
-    url: string;
-    publicationDate?: string | null;
-    summary?: string;
-    sourceName?: string | null;
-  }>;
+  sources: RetrievedSource[];
   confidenceEvidence?: {
     score: number;
     sourceCount: number;
@@ -170,119 +174,65 @@ export interface ExecutiveBriefing {
     date: string;
     events: Array<{ title: string; summary: string; url: string }>;
   }>;
-  severityMatrix?: Array<{
-    category: string;
-    score: number;
-    evidenceCount: number;
-  }>;
+  severityMatrix?: Array<{ category: string; score: number; evidenceCount: number }>;
 }
-
-// --- Core Fetch Utility ---
-
-/**
- * Reusable fetch wrapper with standard error handling.
- */
-async function apiFetch<T>(endpoint: string, options?: RequestInit): Promise<T> {
-  const url = `${API_BASE_URL}${endpoint}`;
-
-  const headers = {
-    "Content-Type": "application/json",
-    ...options?.headers,
-  };
-
-  try {
-    const response = await fetch(url, { ...options, headers });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      throw new Error(errorData?.message || `API Error: ${response.status} ${response.statusText}`);
-    }
-
-    return await response.json();
-  } catch (error) {
-    console.error(`[API Error] -> ${endpoint}:`, error);
-    throw error;
-  }
+export interface ReportPacket {
+  schemaVersion: number;
+  scope: string;
+  generatedAt: string;
+  referencePeriod: string;
+  metrics: DashboardKPIs;
+  states: StateData[];
+  source: string;
+  sourceUrls: string[];
+  limitations: string[];
+  populationDenominator: string;
 }
-
-// --- API Service Methods ---
 
 export const api = {
-  // Dashboard APIs
-  getDashboardKPIs: () => apiFetch<DashboardKPIs>("/api/dashboard/kpis"),
-  getCrimeRateChart: () => apiFetch<ChartDataPoint[]>("/api/dashboard/crime-rate"),
-  getWomenCrimeChart: () => apiFetch<ChartDataPoint[]>("/api/dashboard/women-crime"),
-  getChargesheetChart: () => apiFetch<ChartDataPoint[]>("/api/dashboard/chargesheet"),
-  getTotalCrimeChart: () => apiFetch<ChartDataPoint[]>("/api/dashboard/total-crime"),
-  getRiskDistribution: () => apiFetch<ChartDataPoint[]>("/api/dashboard/risk-distribution"),
-  getTrend: () => apiFetch<ChartDataPoint[]>("/api/dashboard/trend"),
-
-  // State & Map APIs
-  getStates: () => apiFetch<string[]>("/states"),
-  getMapData: () => apiFetch<StateData[]>("/map-data"),
-  getThreatIntelligence: () => apiFetch<ThreatStateAssessment[]>("/api/threat-intelligence"),
+  readiness: () => request<{ status: string }>("/health/ready"),
+  getDashboardKPIs: () => request<DashboardKPIs>("/api/dashboard/kpis"),
+  getCrimeRateChart: () => request<ChartDataPoint[]>("/api/dashboard/crime-rate"),
+  getWomenCrimeChart: () => request<ChartDataPoint[]>("/api/dashboard/women-crime"),
+  getChargesheetChart: () => request<ChartDataPoint[]>("/api/dashboard/chargesheet"),
+  getTotalCrimeChart: () => request<ChartDataPoint[]>("/api/dashboard/total-crime"),
+  getRiskDistribution: () => request<ChartDataPoint[]>("/api/dashboard/risk-distribution"),
+  getTrend: () => request<ChartDataPoint[]>("/api/dashboard/trend"),
+  getStates: () => request<string[]>("/states"),
+  getMapData: () => request<StateData[]>("/map-data"),
+  getThreatIntelligence: () => request<ThreatStateAssessment[]>("/api/threat-intelligence"),
   getStateThreatIntelligence: (state: string) =>
-    apiFetch<ThreatStateAssessment>(`/api/threat-intelligence/${encodeURIComponent(state)}`),
-  getStateDetails: (state: string) =>
-    apiFetch<StateData>(`/api/state/${encodeURIComponent(state)}`),
-  compareStates: (state1: string, state2: string) =>
-    apiFetch<ComparisonData>(
-      `/compare/${encodeURIComponent(state1)}/${encodeURIComponent(state2)}`,
-    ),
-
-  // Prediction & Knowledge Graph
+    request<ThreatStateAssessment>(`/api/threat-intelligence/${encodeURIComponent(state)}`),
+  getStateDetails: (state: string) => request<StateData>(`/api/state/${encodeURIComponent(state)}`),
+  compareStates: (first: string, second: string) =>
+    request<ComparisonData>(`/compare/${encodeURIComponent(first)}/${encodeURIComponent(second)}`),
   getPrediction: (state: string) =>
-    apiFetch<PredictionResult>(`/api/predict/${encodeURIComponent(state)}`),
+    request<PredictionResult>(`/api/predict/${encodeURIComponent(state)}`),
   getKnowledgeGraph: (state: string) =>
-    apiFetch<KnowledgeGraphData>(`/api/graph/${encodeURIComponent(state)}`),
-
-  // AI Officer API
+    request<KnowledgeGraphData>(`/api/graph/${encodeURIComponent(state)}`),
   chatWithOfficer: (data: OfficerMessageRequest) =>
-    apiFetch<OfficerReply>("/api/officer", {
-      method: "POST",
-      body: JSON.stringify(data),
-    }),
-
-  getExecutiveBriefing: () => apiFetch<ExecutiveBriefing>("/api/executive-briefing"),
-
-  // AI Forecasting
+    request<OfficerReply>("/api/officer", { method: "POST", body: JSON.stringify(data) }, true),
+  getExecutiveBriefing: () => request<ExecutiveBriefing>("/api/executive-briefing"),
   getThreatForecast: (data: ForecastRequest) =>
-    apiFetch<ForecastResponse>("/api/forecast", {
-      method: "POST",
-      body: JSON.stringify(data),
-    }),
-
-  // Voice APIs
-  transcribeAudio: async (audioBlob: Blob) => {
-    const formData = new FormData();
-    formData.append("audio", audioBlob, "audio.webm");
-    
-    // We can't use apiFetch easily because it sets Content-Type to application/json
-    const response = await fetch(`${API_BASE_URL}/api/voice/transcribe`, {
-      method: "POST",
-      body: formData,
-    });
-    
-    if (!response.ok) {
-      throw new Error(`Voice Transcribe API Error: ${response.status}`);
-    }
-    
-    return await response.json();
+    request<ForecastResponse>("/api/forecast", { method: "POST", body: JSON.stringify(data) }),
+  getReport: (states?: string[]) =>
+    request<ReportPacket>(
+      `/api/report${states?.length ? `?states=${encodeURIComponent(states.join("|"))}` : ""}`,
+    ),
+  transcribeAudio: (audio: Blob) => {
+    const form = new FormData();
+    form.append("audio", audio, "audio.webm");
+    return request<{ transcript: string }>(
+      "/api/voice/transcribe",
+      { method: "POST", body: form },
+      true,
+    );
   },
-  
-  synthesizeAudio: async (text: string) => {
-    const response = await fetch(`${API_BASE_URL}/api/voice/synthesize`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ text }),
-    });
-    
-    if (!response.ok) {
-      throw new Error(`Voice Synthesize API Error: ${response.status}`);
-    }
-    
-    return await response.blob();
-  },
+  synthesizeAudio: (text: string) =>
+    request<Blob>(
+      "/api/voice/synthesize",
+      { method: "POST", body: JSON.stringify({ text }) },
+      true,
+      true,
+    ),
 };

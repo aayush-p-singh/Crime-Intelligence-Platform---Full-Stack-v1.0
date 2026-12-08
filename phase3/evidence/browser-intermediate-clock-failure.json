@@ -1,0 +1,7 @@
+{
+  "stage": "intermediate clean-start browser regression",
+  "finding": "Server/client clock text differed across a minute boundary during hydration",
+  "resolvedBy": "Initialize clock after mount; format explicitly in Asia/Kolkata",
+  "finalRuntimeErrors": 0,
+  "finalEvidence": "browser-tests.json"
+}

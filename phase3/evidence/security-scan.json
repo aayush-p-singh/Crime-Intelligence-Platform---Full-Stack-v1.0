@@ -1,0 +1,10 @@
+{
+  "scannedChangedAndNewFiles": 66,
+  "actualConfiguredValuesChecked": 12,
+  "credentialMatches": 0,
+  "stagedPhase3Files": 0,
+  "machineLocalCredentialsRemainIgnored": true,
+  "protectedAssetsAndPhase2PathsUnmodified": true,
+  "originalEnvironmentFilesUnmodified": true,
+  "method": "Exact-value scan of all proposed files against configured environment/local credentials; no values printed"
+}

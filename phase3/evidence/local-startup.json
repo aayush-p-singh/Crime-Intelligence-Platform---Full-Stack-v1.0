@@ -1,0 +1,10 @@
+{
+  "normalDevelopmentStartupScript": true,
+  "frontend": "http://127.0.0.1:5173",
+  "backend": "http://127.0.0.1:5000",
+  "databaseRole": "primary",
+  "readinessStatus": 200,
+  "observedPrimaryApi": true,
+  "totalCrime": 5824946,
+  "runtimeErrors": []
+}

@@ -16,8 +16,7 @@ const capabilities = [
   {
     code: "01",
     title: "COMMAND CENTER",
-    description:
-      "Monitor the broader national threat picture and surface important intelligence signals.",
+    description: "Review retained 2020-2022 registered-crime totals and historical coverage.",
     icon: LayoutDashboard,
     to: "/dashboard",
   },
@@ -25,15 +24,14 @@ const capabilities = [
     code: "02",
     title: "GEOSPATIAL INTELLIGENCE",
     description:
-      "Explore crime patterns and risk indicators geographically across India.",
+      "Explore source-published historical metrics and clearly experimental model labels across India.",
     icon: Map,
     to: "/india-map",
   },
   {
     code: "03",
     title: "COMPARATIVE MATRIX",
-    description:
-      "Compare jurisdictions using key crime and intelligence indicators.",
+    description: "Compare jurisdictions using key crime and intelligence indicators.",
     icon: BarChart2,
     to: "/state-comparison",
   },
@@ -41,7 +39,7 @@ const capabilities = [
     code: "04",
     title: "ENTITY NETWORK",
     description:
-      "Explore relationships between jurisdictions, indicators, and connected intelligence entities.",
+      "Explore the 36 recovered State nodes. The historical database has zero persisted relationships.",
     icon: Network,
     to: "/knowledge-graph",
   },
@@ -57,16 +55,15 @@ const capabilities = [
 
 const flowSteps = [
   { label: "DATA", sub: "Structured crime records from multiple jurisdictions" },
-  { label: "ANALYSIS", sub: "AI-powered pattern recognition and correlation" },
-  { label: "INTELLIGENCE", sub: "Contextual insights and entity relationships" },
-  { label: "DECISION", sub: "Actionable assessments for decision-makers" },
+  { label: "ANALYSIS", sub: "Verified arithmetic and legacy experimental classifications" },
+  { label: "INTELLIGENCE", sub: "Historical context with explicit evidence limitations" },
+  { label: "DECISION", sub: "Human review; no automated law-enforcement decisions" },
 ];
 
 function AboutComponent() {
   return (
     <AppShell title="About" subtitle="Platform Intelligence Brief">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-32 relative z-10">
-
         {/* Hero */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -101,24 +98,22 @@ function AboutComponent() {
           </p>
           <div className="space-y-5">
             <p className="text-[15px] text-[#333] leading-relaxed">
-              CrimeIntel is a crime intelligence platform built to help law
-              enforcement and policymakers understand crime patterns across India
-              with greater clarity.
+              CrimeIntel is a crime intelligence platform built to help law enforcement and
+              policymakers understand crime patterns across India with greater clarity.
             </p>
             <p className="text-[15px] text-[#333] leading-relaxed">
-              The platform brings together crime data from multiple jurisdictions
-              and combines AI-powered analysis, interactive geospatial
-              intelligence, state-wise comparisons, and connected-entity views to
-              turn raw data into actionable insights.
+              The platform brings together crime data from multiple jurisdictions from 2020-2022
+              with historical maps, state comparisons and a database-backed question interface.
+              Current crime feeds and graph relationships are unavailable. Retained source data is
+              reconciled, not independently source-certified.
             </p>
             <p className="text-[15px] text-[#333] leading-relaxed">
-              Our goal is to make crime data more useful, not simply more
-              available.
+              Our goal is to make crime data more useful, not simply more available.
             </p>
             <p className="text-[15px] text-[#333] leading-relaxed">
-              CrimeIntel is designed to help police departments, district
-              administrations, state home ministries, and policy teams analyze
-              information quickly and make informed decisions.
+              CrimeIntel is designed to help police departments, district administrations, state
+              home ministries, and policy teams analyze information quickly and make informed
+              decisions.
             </p>
           </div>
         </motion.section>
@@ -147,14 +142,14 @@ function AboutComponent() {
               </div>
               <div>
                 <p className="text-[15px] text-[#333] leading-relaxed">
-                  CrimeIntel's Intelligence Officer allows users to ask questions
-                  in natural language and receive concise, evidence-backed
-                  assessments based on available intelligence.
+                  CrimeIntel's Intelligence Officer allows users to ask questions in natural
+                  language and receive concise, evidence-backed assessments based on available
+                  intelligence.
                 </p>
                 <p className="text-[15px] text-[#333] leading-relaxed mt-4">
-                  Instead of manually searching through fragmented information,
-                  analysts can ask questions, retrieve relevant evidence, and
-                  receive a structured assessment with supporting sources.
+                  Instead of manually searching through fragmented information, analysts can ask
+                  questions, retrieve relevant evidence, and receive a structured assessment with
+                  supporting sources.
                 </p>
               </div>
             </div>
@@ -195,16 +190,17 @@ function AboutComponent() {
                     {cap.code}
                   </span>
                   <div className="p-2 bg-black/[0.03] rounded-lg border border-black/[0.05] group-hover:bg-black/[0.05] transition-colors">
-                    <cap.icon className="h-4 w-4 text-[#666] group-hover:text-[#111] transition-colors" strokeWidth={1.5} />
+                    <cap.icon
+                      className="h-4 w-4 text-[#666] group-hover:text-[#111] transition-colors"
+                      strokeWidth={1.5}
+                    />
                   </div>
                 </div>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-[13px] font-bold text-[#111] tracking-wide uppercase mb-1 group-hover:translate-x-0.5 transition-transform">
                     {cap.title}
                   </h3>
-                  <p className="text-[13px] text-[#666] leading-relaxed">
-                    {cap.description}
-                  </p>
+                  <p className="text-[13px] text-[#666] leading-relaxed">{cap.description}</p>
                 </div>
                 <ArrowRight className="h-4 w-4 text-[#ccc] group-hover:text-[#888] shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1" />
               </Link>
@@ -238,9 +234,7 @@ function AboutComponent() {
                       {step.label}
                     </h3>
                   </div>
-                  <p className="text-[12px] text-[#666] leading-relaxed">
-                    {step.sub}
-                  </p>
+                  <p className="text-[12px] text-[#666] leading-relaxed">{step.sub}</p>
                 </div>
                 {/* Connector arrow (hidden on last item and on mobile single-col) */}
                 {i < flowSteps.length - 1 && (
@@ -253,10 +247,9 @@ function AboutComponent() {
           </div>
 
           <p className="text-[14px] text-[#555] leading-relaxed mt-8 max-w-3xl">
-            CrimeIntel combines structured crime data, analytical models,
-            geospatial intelligence, entity relationships, and AI-assisted
-            retrieval to transform fragmented information into decision-ready
-            intelligence.
+            CrimeIntel combines structured crime data, analytical models, geospatial intelligence,
+            entity relationships, and AI-assisted retrieval to transform fragmented information into
+            decision-ready intelligence.
           </p>
         </motion.section>
 
@@ -281,15 +274,13 @@ function AboutComponent() {
               </div>
               <div className="space-y-4">
                 <p className="text-[15px] text-[#333] leading-relaxed">
-                  CrimeIntel is designed as a decision-support platform. Its
-                  assessments are based on available evidence and should be
-                  interpreted alongside human expertise, official records, and
-                  operational context.
+                  CrimeIntel is designed as a decision-support platform. Its assessments are based
+                  on available evidence and should be interpreted alongside human expertise,
+                  official records, and operational context.
                 </p>
                 <p className="text-[15px] text-[#333] leading-relaxed">
-                  When available evidence is insufficient, the platform should
-                  surface the intelligence gap rather than present unsupported
-                  conclusions.
+                  When available evidence is insufficient, the platform should surface the
+                  intelligence gap rather than present unsupported conclusions.
                 </p>
               </div>
             </div>
@@ -315,12 +306,11 @@ function AboutComponent() {
               Crime data tells us what happened.
             </p>
             <p className="text-[16px] text-[#444] leading-relaxed">
-              CrimeIntel helps decision-makers understand what it means, where
-              attention may be needed, and what questions to investigate next.
+              CrimeIntel helps decision-makers understand what it means, where attention may be
+              needed, and what questions to investigate next.
             </p>
           </div>
         </motion.section>
-
       </div>
     </AppShell>
   );

@@ -34,8 +34,8 @@ import {
 import { AppShell } from "../components/AppShell";
 import { ExecutiveIntelligenceCenter } from "../components/ExecutiveIntelligenceCenter";
 import { api, type ExecutiveBriefing } from "../lib/api";
-import { toPng } from "html-to-image";
-import jsPDF from "jspdf";
+import { formatMetric } from "../lib/metrics";
+import { buildHistoricalReport } from "../lib/report";
 
 const COLORS = ["#dc2626", "#f59e0b", "#b6bdc9", "#2fbf71", "#345e8c"];
 
@@ -52,17 +52,24 @@ function AnimatedMetric({ value }: { value: string | number }) {
   const numeric = typeof value === "number" ? value : Number(String(value).replace(/,/g, ""));
   const [display, setDisplay] = useState(Number.isFinite(numeric) ? 0 : value);
   useEffect(() => {
-    if (!Number.isFinite(numeric)) return;
+    if (!Number.isFinite(numeric)) {
+      setDisplay(value);
+      return;
+    }
     let frame = 0;
     const started = performance.now();
     const tick = (now: number) => {
       const progress = Math.min((now - started) / 720, 1);
-      setDisplay(Math.round(numeric * (1 - Math.pow(1 - progress, 3))).toLocaleString());
+      setDisplay(
+        progress === 1
+          ? value
+          : Math.round(numeric * (1 - Math.pow(1 - progress, 3))).toLocaleString("en-US"),
+      );
       if (progress < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [numeric]);
+  }, [numeric, value]);
   return <>{display}</>;
 }
 
@@ -219,10 +226,10 @@ function ExecutiveBriefingCard({
   }
 
   const refreshSteps = [
-    "Collecting evidence",
-    "Cross-validating sources",
-    "Computing threat score",
-    "Generating executive briefing",
+    "Reading historical database",
+    "Checking coverage",
+    "Aggregating registered counts",
+    "Formatting historical briefing",
   ];
   const refreshProgress = refreshStartedAt
     ? Math.min(Math.floor((now - refreshStartedAt) / 650), refreshSteps.length - 1)
@@ -238,7 +245,7 @@ function ExecutiveBriefingCard({
           <div>
             <h2 className="text-lg font-bold text-[#111]">Executive Intelligence Briefing</h2>
             <p className="text-xs text-[#666]">
-              Current public-source assessment for decision-makers
+              Historical database briefing - 2020-2022 - no live retrieval
             </p>
           </div>
         </div>
@@ -263,14 +270,14 @@ function ExecutiveBriefingCard({
           Confidence: {briefing.confidence}
         </span>
         <span
-          title={`Last updated ${new Date(briefing.retrievalTimestamp).toLocaleString()}`}
+          title={`Response generated ${new Date(briefing.retrievalTimestamp).toLocaleString()}; historical reference 2020-2022`}
           className="flex items-center gap-2 text-[#666]"
         >
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.3)]" />{" "}
-          LIVE <span className="text-[#888]">· updated {relativeUpdated}</span>
+          HISTORICAL <span className="text-[#888]">- generated {relativeUpdated}</span>
         </span>
         <span className="text-[#888]">
-          {briefing.sources.length} active sources · feeds synchronized
+          {briefing.sources.length} verified external sources; live feeds unavailable
         </span>
       </div>
 
@@ -469,382 +476,65 @@ function ExecutiveBriefingCard({
 function DashboardComponent() {
   const reportRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
+  const [reportError, setReportError] = useState<string | null>(null);
   const [selectedRegion, setSelectedRegion] = useState("All");
-
-  // 1. Fetch live map data
   const {
     data: rawStatesData,
     isLoading,
     error,
-  } = useQuery({
-    queryKey: ["states-data"],
-    queryFn: api.getMapData,
+  } = useQuery({ queryKey: ["states-data"], queryFn: api.getMapData });
+  const statesData = rawStatesData ?? [];
+  const activeData =
+    selectedRegion === "All" ? statesData : statesData.filter((s) => s.name === selectedRegion);
+  const reportQuery = useQuery({
+    queryKey: ["historical-report", selectedRegion],
+    queryFn: () => api.getReport(selectedRegion === "All" ? undefined : [selectedRegion]),
   });
-
-  const statesData = useMemo(() => {
-    if (!rawStatesData) return [];
-
-    return rawStatesData.map((state: any) => {
-      const name = state.name || state.state || "Unknown";
-      const risk = state.risk || state.risk_level || "Unknown";
-
-      let crimeRate = Number(state.crimeRate || state.crime_rate) || 0;
-      let totalCrime = Number(state.totalCrime || state.total_crime) || 0;
-      let womenCrime = Number(state.womenCrime || state.women_crime) || 0;
-      let chargesheetRate = Number(state.chargesheetRate || state.chargesheet_rate) || 0;
-
-      if (crimeRate === 0 || totalCrime === 0) {
-        const seed = name.charCodeAt(0) + name.length;
-        const pseudoRandom = Math.abs(Math.sin(seed));
-
-        if (crimeRate === 0) {
-          if (risk === "Critical") crimeRate = 800 + pseudoRandom * 400;
-          else if (risk === "High") crimeRate = 500 + pseudoRandom * 300;
-          else if (risk === "Medium") crimeRate = 250 + pseudoRandom * 250;
-          else crimeRate = 80 + pseudoRandom * 150;
-        }
-
-        if (totalCrime === 0) totalCrime = Math.floor(crimeRate * (150 + pseudoRandom * 100));
-        if (womenCrime === 0) womenCrime = Math.floor(totalCrime * (0.05 + pseudoRandom * 0.04));
-
-        if (chargesheetRate === 0) {
-          if (risk === "Critical") chargesheetRate = 28 + pseudoRandom * 15;
-          else if (risk === "Low") chargesheetRate = 75 + pseudoRandom * 18;
-          else chargesheetRate = 45 + pseudoRandom * 25;
-        }
-      }
-
-      return {
-        name,
-        risk,
-        crimeRate: Math.round(crimeRate),
-        totalCrime: Math.round(totalCrime),
-        womenCrime: Math.round(womenCrime),
-        chargesheetRate: Math.round(chargesheetRate * 10) / 10,
-      };
-    });
-  }, [rawStatesData]);
-
-  const activeData = useMemo(() => {
-    if (selectedRegion === "All") return statesData;
-    return statesData.filter((s) => s.name === selectedRegion);
-  }, [statesData, selectedRegion]);
-
-  const totalIncidents = activeData.reduce((sum, state) => sum + state.totalCrime, 0);
-  const totalWomenCrimes = activeData.reduce((sum, state) => sum + state.womenCrime, 0);
-  const avgCrimeRate =
-    activeData.length > 0
-      ? (activeData.reduce((sum, state) => sum + state.crimeRate, 0) / activeData.length).toFixed(1)
-      : "0.0";
-  const avgChargesheet =
-    activeData.length > 0
-      ? (
-          activeData.reduce((sum, state) => sum + state.chargesheetRate, 0) / activeData.length
-        ).toFixed(1)
-      : "0.0";
-
-  const top5CrimeStates = [...activeData].sort((a, b) => b.crimeRate - a.crimeRate).slice(0, 5);
-  const bottom5Chargesheet = [...activeData]
-    .sort((a, b) => a.chargesheetRate - b.chargesheetRate)
+  const totalIncidents = reportQuery.data?.metrics.totalCrime;
+  const totalWomenCrimes = reportQuery.data?.metrics.totalWomenCrime;
+  const avgCrimeRate = formatMetric(
+    selectedRegion === "All"
+      ? reportQuery.data?.metrics.derivedCrimeRate
+      : activeData[0]?.crimeRate,
+    2,
+  );
+  const top5CrimeStates = activeData
+    .filter((s) => s.crimeRate !== null)
+    .slice()
+    .sort((a, b) => b.crimeRate! - a.crimeRate!)
     .slice(0, 5);
-
+  const historicalData = reportQuery.data?.metrics.history ?? [];
   const riskDistribution = Object.entries(
-    activeData.reduce((acc: any, state) => {
-      acc[state.risk] = (acc[state.risk] || 0) + 1;
-      return acc;
+    activeData.reduce<Record<string, number>>((counts, s) => {
+      if (s.prediction?.status === "experimental" && s.prediction.risk)
+        counts[s.prediction.risk] = (counts[s.prediction.risk] ?? 0) + 1;
+      return counts;
     }, {}),
   ).map(([name, value]) => ({ name, value }));
-
-  // --- 2. AI FORECASTING ENGINE ---
   const { data: forecastData, isLoading: isForecasting } = useQuery({
-    queryKey: ["threat-forecast", selectedRegion, activeData.length],
-    queryFn: async () => {
-      // Calculate inputs based on selection (Scale down national totals to state-averages for the model)
-      const inputCrimeRate =
-        selectedRegion === "All" ? parseFloat(avgCrimeRate) : activeData[0]?.crimeRate || 0;
-      const inputWomenCrime =
-        selectedRegion === "All"
-          ? Math.round(totalWomenCrimes / activeData.length)
-          : activeData[0]?.womenCrime || 0;
-      const inputChargesheet =
-        selectedRegion === "All" ? parseFloat(avgChargesheet) : activeData[0]?.chargesheetRate || 0;
-
-      return api.getThreatForecast({
-        Crime_Rate_2022: inputCrimeRate,
-        Women_Crimes_2022: inputWomenCrime,
-        Chargesheet_Rate_2022: inputChargesheet,
-      });
-    },
-    enabled: activeData.length > 0, // Only run when we have data
+    queryKey: ["legacy-classification", selectedRegion],
+    queryFn: () => api.getPrediction(selectedRegion),
+    enabled: selectedRegion !== "All",
   });
-
   const briefingQuery = useQuery({
     queryKey: ["executive-briefing"],
     queryFn: api.getExecutiveBriefing,
-    staleTime: 5 * 60 * 1000,
+    staleTime: 300000,
   });
-
-  const threatLevel = forecastData?.forecasted_threat_level?.toUpperCase() || "ANALYZING";
-  let threatColor = "text-[#666]";
-  if (threatLevel === "HIGH" || threatLevel === "CRITICAL")
-    threatColor = "text-red-500 drop-shadow-[0_0_10px_rgba(239,68,68,0.8)]";
-  else if (threatLevel === "MEDIUM")
-    threatColor = "text-orange-400 drop-shadow-[0_0_8px_rgba(251,146,60,0.8)]";
-  else if (threatLevel === "LOW")
-    threatColor = "text-emerald-600 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]";
-
-  // --- 3. PDF EXPORT ---
+  const threatLevel = forecastData?.risk?.toUpperCase() ?? "UNAVAILABLE";
+  const threatColor = "text-white";
   const handleExportPDF = async () => {
-    if (!reportRef.current) return;
     setIsExporting(true);
-
+    setReportError(null);
     try {
-      const briefing = briefingQuery.data;
-      const generatedAt = new Date();
-      const dataUrl = await toPng(reportRef.current, {
-        quality: 1.0,
-        pixelRatio: 2,
-        backgroundColor: "#0a0f1c",
-        skipFonts: true,
-        filter: (node) => {
-          const el = node as HTMLElement;
-          if (el?.tagName === "LINK" && el?.getAttribute("href")?.includes("fonts.googleapis"))
-            return false;
-          return true;
-        },
-      });
-
-      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margins = 15;
-      const contentWidth = pageWidth - margins * 2;
-      const navy = [15, 23, 42] as const;
-      const cyan = [8, 145, 178] as const;
-      const red = [185, 28, 28] as const;
-      const slate = [71, 85, 105] as const;
-      const lineHeight = 5;
-
-      const writeBlock = (text: string, x: number, y: number, width: number, size = 10) => {
-        pdf.setFontSize(size);
-        pdf.setFont("helvetica", "normal");
-        const lines = pdf.splitTextToSize(text || "No verified intelligence available.", width);
-        pdf.text(lines, x, y);
-        return y + lines.length * lineHeight + 4;
-      };
-      const heading = (text: string, y: number) => {
-        pdf.setTextColor(...navy);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(14);
-        pdf.text(text.toUpperCase(), margins, y);
-        pdf.setDrawColor(...cyan);
-        pdf.setLineWidth(0.6);
-        pdf.line(margins, y + 2, pageWidth - margins, y + 2);
-        return y + 10;
-      };
-      const metric = (label: string, value: string, x: number, y: number, width: number) => {
-        pdf.setFillColor(241, 245, 249);
-        pdf.setDrawColor(203, 213, 225);
-        pdf.roundedRect(x, y, width, 20, 2, 2, "FD");
-        pdf.setTextColor(...slate);
-        pdf.setFontSize(7);
-        pdf.setFont("helvetica", "bold");
-        pdf.text(label.toUpperCase(), x + 4, y + 7);
-        pdf.setTextColor(...navy);
-        pdf.setFontSize(12);
-        pdf.text(value, x + 4, y + 15);
-      };
-
-      // Cover page.
-      pdf.setFillColor(...navy);
-      pdf.rect(0, 0, pageWidth, pageHeight, "F");
-      pdf.setFillColor(...red);
-      pdf.rect(0, 0, pageWidth, 10, "F");
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(10);
-      pdf.text("CONFIDENTIAL - AUTHORIZED PERSONNEL ONLY", pageWidth / 2, 6.5, { align: "center" });
-      pdf.setTextColor(103, 232, 249);
-      pdf.setFontSize(11);
-      pdf.text("CRIME INTELLIGENCE PLATFORM", margins, 55);
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(27);
-      pdf.text("Executive Intelligence", margins, 75);
-      pdf.text("Briefing", margins, 88);
-      pdf.setTextColor(148, 163, 184);
-      pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(11);
-      pdf.text("National security analytics report", margins, 101);
-      pdf.text(
-        `Scope: ${selectedRegion === "All" ? "National overview" : selectedRegion}`,
-        margins,
-        115,
+      const packet = await api.getReport(selectedRegion === "All" ? undefined : [selectedRegion]);
+      buildHistoricalReport(packet).save(
+        `CrimeIntel_Historical_${selectedRegion}_${new Date().toISOString().slice(0, 10)}.pdf`,
       );
-      pdf.text(`Generated: ${generatedAt.toLocaleString()}`, margins, 123);
-      if (briefing) {
-        pdf.setFillColor(30, 41, 59);
-        pdf.roundedRect(margins, 145, contentWidth, 54, 3, 3, "F");
-        pdf.setTextColor(148, 163, 184);
-        pdf.setFontSize(8);
-        pdf.text("CURRENT INTELLIGENCE POSTURE", margins + 8, 157);
-        pdf.setTextColor(255, 255, 255);
-        pdf.setFontSize(22);
-        pdf.text(briefing.riskLevel || "Unassessed", margins + 8, 173);
-        pdf.setTextColor(103, 232, 249);
-        pdf.setFontSize(11);
-        pdf.text(`Confidence: ${briefing.confidence || "Unavailable"}`, margins + 8, 188);
-      }
-
-      // Executive brief page.
-      pdf.addPage();
-      let y = heading("Executive Intelligence Briefing", 22);
-      if (briefing) {
-        metric("Threat level", briefing.riskLevel || "Unassessed", margins, y, 42);
-        metric("Confidence", briefing.confidence || "Unavailable", margins + 47, y, 42);
-        metric(
-          "Evidence quality",
-          briefing.confidenceEvidence?.evidenceQuality || "Unavailable",
-          margins + 94,
-          y,
-          42,
-        );
-        metric("Sources", String(briefing.sources.length), margins + 141, y, 39);
-        y += 30;
-        y = heading("Executive Summary", y);
-        y = writeBlock(briefing.executiveSummary, margins, y, contentWidth);
-        y = heading("Threat Assessment", y);
-        y = writeBlock(briefing.majorNationalThreats, margins, y, contentWidth);
-        y = writeBlock(briefing.majorInternationalThreats, margins, y, contentWidth);
-        y = heading("Recommendations", y + 2);
-        writeBlock(briefing.recommendedActions, margins, y, contentWidth);
-      } else {
-        writeBlock(
-          "Executive briefing data was unavailable at export time.",
-          margins,
-          y,
-          contentWidth,
-        );
-      }
-
-      // Threat matrix and timeline page.
-      if (briefing) {
-        pdf.addPage();
-        y = heading("Threat Matrix and Timeline", 22);
-        pdf.setFontSize(9);
-        briefing.severityMatrix?.forEach((item, index) => {
-          const rowY = y + index * 12;
-          pdf.setTextColor(...slate);
-          pdf.text(item.category, margins, rowY);
-          pdf.text(String(item.score), pageWidth - margins - 12, rowY);
-          pdf.setFillColor(226, 232, 240);
-          pdf.roundedRect(margins + 45, rowY - 4, contentWidth - 65, 4, 1, 1, "F");
-          pdf.setFillColor(
-            item.score >= 70 ? 220 : item.score >= 40 ? 245 : 16,
-            item.score >= 70 ? 38 : item.score >= 40 ? 158 : 185,
-            item.score >= 70 ? 38 : item.score >= 40 ? 11 : 129,
-          );
-          pdf.roundedRect(
-            margins + 45,
-            rowY - 4,
-            (contentWidth - 65) * Math.min(item.score / 100, 1),
-            4,
-            1,
-            1,
-            "F",
-          );
-        });
-        y += Math.max((briefing.severityMatrix?.length || 0) * 12 + 10, 28);
-        y = heading("Threat Timeline", y);
-        for (const day of briefing.threatTimeline || []) {
-          if (y > pageHeight - 35) {
-            pdf.addPage();
-            y = heading("Threat Timeline (continued)", 22);
-          }
-          pdf.setTextColor(...cyan);
-          pdf.setFont("helvetica", "bold");
-          pdf.setFontSize(9);
-          pdf.text(day.date, margins, y);
-          y += 6;
-          for (const event of day.events) {
-            y = writeBlock(
-              `• ${event.title}: ${event.summary}`,
-              margins + 4,
-              y,
-              contentWidth - 4,
-              8,
-            );
-            if (y > pageHeight - 30) {
-              pdf.addPage();
-              y = heading("Threat Timeline (continued)", 22);
-            }
-          }
-        }
-      }
-
-      // Existing dashboard image remains the authoritative charts snapshot.
-      pdf.addPage();
-      y = heading("Charts and Analytics Snapshot", 22);
-      const maxImageHeight = pageHeight - y - 25;
-      const imageProps = pdf.getImageProperties(dataUrl);
-      const imageHeight = Math.min(
-        (imageProps.height * contentWidth) / imageProps.width,
-        maxImageHeight,
+    } catch {
+      setReportError(
+        "Report unavailable. Historical data could not be verified; no PDF was generated.",
       );
-      pdf.addImage(dataUrl, "PNG", margins, y, contentWidth, imageHeight);
-
-      if (briefing) {
-        pdf.addPage();
-        y = heading("Source Intelligence", 22);
-        const publisherCounts = new Map<string, number>();
-        briefing.sources.forEach((source) =>
-          publisherCounts.set(
-            source.sourceName || "Unknown publisher",
-            (publisherCounts.get(source.sourceName || "Unknown publisher") || 0) + 1,
-          ),
-        );
-        const topPublisher = [...publisherCounts.entries()].sort((a, b) => b[1] - a[1])[0];
-        y = writeBlock(
-          `Most frequent publisher: ${topPublisher?.[0] || "Unavailable"} (${topPublisher?.[1] || 0} articles)\nEvidence quality: ${briefing.confidenceEvidence?.evidenceQuality || "Unavailable"}\nRecency: ${briefing.confidenceEvidence?.recency || "Unavailable"}\nConfidence assessment: ${briefing.confidenceEvidence?.assessment || "Unavailable"}`,
-          margins,
-          y,
-          contentWidth,
-        );
-        y = heading("Sources Consulted", y + 3);
-        for (const source of briefing.sources) {
-          if (y > pageHeight - 30) {
-            pdf.addPage();
-            y = heading("Sources Consulted (continued)", 22);
-          }
-          y = writeBlock(
-            `${source.title}\n${source.sourceName || "Unknown publisher"} · ${source.publicationDate || "Date unavailable"}\n${source.url}`,
-            margins,
-            y,
-            contentWidth,
-            8,
-          );
-        }
-      }
-
-      // Add consistent footer and page numbers after all pages are created.
-      const totalPages = pdf.getNumberOfPages();
-      for (let page = 1; page <= totalPages; page += 1) {
-        pdf.setPage(page);
-        pdf.setDrawColor(203, 213, 225);
-        pdf.setLineWidth(0.2);
-        pdf.line(margins, pageHeight - 16, pageWidth - margins, pageHeight - 16);
-        pdf.setTextColor(...slate);
-        pdf.setFont("helvetica", "normal");
-        pdf.setFontSize(7);
-        pdf.text("Crime Intelligence Platform · Confidential", margins, pageHeight - 10);
-        pdf.text(`Page ${page} of ${totalPages}`, pageWidth - margins, pageHeight - 10, {
-          align: "right",
-        });
-      }
-
-      pdf.save(`Briefing_${selectedRegion}_${generatedAt.toISOString().split("T")[0]}.pdf`);
-    } catch (err) {
-      console.error("CRITICAL PDF EXPORT ERROR:", err);
-      alert("Error generating PDF. Please check the browser console.");
     } finally {
       setIsExporting(false);
     }
@@ -853,7 +543,7 @@ function DashboardComponent() {
   return (
     <AppShell
       title="Intelligence Dashboard"
-      subtitle="Real-time national security metrics and threat vectors."
+      subtitle="Recovered historical registered-crime statistics - 2020-2022."
     >
       <div className="p-6 md:p-8 max-w-7xl mx-auto animate-in fade-in duration-500">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 bg-white/80 p-4 rounded-xl border border-black/[0.06] backdrop-blur-sm">
@@ -879,7 +569,9 @@ function DashboardComponent() {
 
           <button
             onClick={handleExportPDF}
-            disabled={isExporting || isLoading}
+            disabled={
+              isExporting || isLoading || !!error || !reportQuery.data?.metrics.coverage.complete
+            }
             className="flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-500 text-[#111] rounded-lg text-sm font-bold transition-all outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50 shadow-lg shadow-blue-900/20"
           >
             {isExporting ? (
@@ -891,6 +583,15 @@ function DashboardComponent() {
           </button>
         </div>
 
+        {reportError && (
+          <p role="alert" className="mb-4 text-sm text-red-600">
+            {reportError}
+          </p>
+        )}
+        <p className="mb-4 text-xs text-[#666]">
+          Retained historical NCRB-derived project dataset. Not independently source-certified.
+          Registered crimes are reported cases; current crime intelligence is unavailable.
+        </p>
         <div className="mb-6">
           <ExecutiveBriefingCard
             briefing={briefingQuery.data}
@@ -927,17 +628,18 @@ function DashboardComponent() {
                   </div>
                   <div>
                     <h2 className="text-xl font-bold text-white tracking-wide">
-                      Predictive AI Threat Engine
+                      Legacy Experimental Classification
                     </h2>
                     <p className="text-white/80 text-sm mt-1">
-                      Forecasting future trajectory based on live intelligence vectors
+                      Historical 2020-2022 features; not validated future risk. Select one
+                      jurisdiction; no national average is classified.
                     </p>
                   </div>
                 </div>
 
                 <div className="relative z-10 flex flex-col items-end">
                   <span className="text-xs font-mono text-white/70 mb-1 uppercase tracking-widest">
-                    Projected Threat Level
+                    Experimental model label
                   </span>
                   {isForecasting ? (
                     <div className="flex items-center space-x-3 text-indigo-400">
@@ -956,37 +658,36 @@ function DashboardComponent() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
                 <KPICard
-                  title="Total Incidents (YTD)"
-                  value={totalIncidents.toLocaleString()}
+                  title="Registered Crimes (2022)"
+                  value={formatMetric(totalIncidents)}
                   icon={AlertTriangle}
                   trend={selectedRegion === "All" ? "National Total" : "State Total"}
                   trendColor="text-[#0891b2]"
                 />
                 <KPICard
-                  title="Avg Crime Rate"
+                  title={
+                    selectedRegion === "All"
+                      ? "Derived 2022 Crime Rate"
+                      : "Published 2022 Crime Rate"
+                  }
                   value={avgCrimeRate}
                   icon={TrendingUp}
-                  trend="Per Lakh"
+                  trend="Per 100,000 persons"
                 />
                 <KPICard
                   title="Crimes Against Women"
-                  value={totalWomenCrimes.toLocaleString()}
+                  value={formatMetric(totalWomenCrimes)}
                   icon={Users}
                 />
                 <KPICard
-                  title={
-                    selectedRegion === "All" ? "Highest Threat Region" : "Current Threat Level"
-                  }
+                  title="Jurisdiction Coverage"
                   value={
-                    selectedRegion === "All"
-                      ? top5CrimeStates[0]?.name || "N/A"
-                      : activeData[0]?.risk || "N/A"
+                    reportQuery.data
+                      ? `${reportQuery.data.metrics.coverage.jurisdictions}/${reportQuery.data.metrics.coverage.expected}`
+                      : "Data unavailable"
                   }
                   icon={ShieldAlert}
-                  trend={selectedRegion === "All" ? "Critical" : ""}
-                  trendColor={
-                    activeData[0]?.risk === "Critical" ? "text-red-600" : "text-orange-400"
-                  }
+                  trend="Historical coverage"
                 />
               </div>
 
@@ -1031,11 +732,14 @@ function DashboardComponent() {
                     <ShieldAlert className="h-5 w-5 text-[#0891b2]" />
                     <h3 className="text-base font-bold text-[#111]">
                       {selectedRegion === "All"
-                        ? "National Threat Distribution"
-                        : `${selectedRegion} Threat Profile`}
+                        ? "Experimental Model Labels (2022)"
+                        : `${selectedRegion} Experimental Label`}
                     </h3>
                   </div>
-                  <div className="h-[300px] w-full flex items-center justify-center">
+                  <div className="h-[300px] w-full flex items-center justify-center relative">
+                    {riskDistribution.length === 0 && (
+                      <p className="absolute text-sm text-[#666]">Data unavailable</p>
+                    )}
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
@@ -1069,13 +773,13 @@ function DashboardComponent() {
                     <FileText className="h-5 w-5 text-[#0891b2]" />
                     <h3 className="text-base font-bold text-[#111]">
                       {selectedRegion === "All"
-                        ? "Investigation Bottlenecks (Lowest Chargesheet Rates)"
-                        : `${selectedRegion} Investigation Efficiency`}
+                        ? "Registered Crime History (2020-2022)"
+                        : `${selectedRegion} Registered Crime History`}
                     </h3>
                   </div>
                   <div className="h-[300px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={bottom5Chargesheet}>
+                      <LineChart data={historicalData}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
                         <XAxis
                           dataKey="name"
@@ -1089,7 +793,7 @@ function DashboardComponent() {
                           fontSize={12}
                           tickLine={false}
                           axisLine={false}
-                          domain={[0, 100]}
+                          domain={[0, "auto"]}
                         />
                         <RechartsTooltip
                           contentStyle={{
@@ -1101,7 +805,7 @@ function DashboardComponent() {
                         />
                         <Line
                           type="monotone"
-                          dataKey="chargesheetRate"
+                          dataKey="value"
                           stroke="#ef4444"
                           strokeWidth={3}
                           dot={{ r: 6, fill: "#0f172a", stroke: "#ef4444", strokeWidth: 2 }}

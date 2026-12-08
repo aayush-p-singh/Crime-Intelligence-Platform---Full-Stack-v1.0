@@ -1,0 +1,2 @@
+# PDF verification is separate from unchanged Phase 2 dependency locks.
+pypdf==6.7.4

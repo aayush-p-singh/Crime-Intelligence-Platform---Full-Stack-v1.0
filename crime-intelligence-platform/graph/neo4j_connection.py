@@ -1,56 +1,74 @@
+"""One lazy, fork-aware, read-only application pool with an explicit database."""
+import atexit
 import os
-from neo4j import GraphDatabase
-import logging
-from dotenv import load_dotenv
+import threading
+from neo4j import GraphDatabase, READ_ACCESS, unit_of_work
+from application_config import ApplicationConfig
+from api_errors import APIError, DatabaseUnavailable
 
-load_dotenv()  # This forces Python to read your .env file
-
-# Set up logging so we can see errors in the Render dashboard
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 class Neo4jConnection:
-    def __init__(self):
-        # 1. Fetch values
-        self.uri = os.environ.get("NEO4J_URI")
-        self.user = os.environ.get("NEO4J_USERNAME")
-        self.password = os.environ.get("NEO4J_PASSWORD")
-        
+    def __init__(self, config=None):
+        self.config = config
         self._driver = None
-        
-        if not self.uri or not self.user or not self.password:
-            logger.error("MISSING ENVIRONMENT VARIABLES!")
-            raise ValueError("Environment variables are missing")
+        self._pid = None
+        self._lock = threading.RLock()
+        self._target = None
+        atexit.register(self.close)
 
     @property
     def driver(self):
-        """
-        Lazy initialization of the Neo4j driver.
-        This prevents the SSL state from being shared across Gunicorn worker forks,
-        which causes DECRYPTION_FAILED_OR_BAD_RECORD_MAC and ConnectionResetError.
-        """
-        if self._driver is None:
-            logger.info(f"Attempting to connect to Neo4j at: {self.uri}")
-            
-            try:
-                self._driver = GraphDatabase.driver(
-                    self.uri,
-                    auth=(self.user, self.password),
-                    max_connection_lifetime=200, # Drop stale connections faster
-                    keep_alive=True
-                )
-                self._driver.verify_connectivity()
-                logger.info("Successfully connected to Neo4j!")
-            except Exception as e:
-                logger.error(f"Failed to connect to Neo4j: {str(e)}")
-                raise e
-        return self._driver
-
-    def close(self):
-        if self._driver:
-            self._driver.close()
+        with self._lock:
+            if self._driver is not None and self._pid != os.getpid():
+                self._driver = None
+            if self._driver is None:
+                try:
+                    config = self.config or ApplicationConfig.from_env()
+                    target = config.database_target()
+                    driver = GraphDatabase.driver(target["uri"], auth=(target["username"], target["password"]),
+                        connection_timeout=config.connection_timeout, connection_acquisition_timeout=5,
+                        max_transaction_retry_time=3, max_connection_pool_size=4, max_connection_lifetime=200)
+                    try:
+                        driver.verify_connectivity()
+                        from recovery.graph import verify_identity
+                        with driver.session(database=target["database"], default_access_mode=READ_ACCESS) as session:
+                            verify_identity(session, target)
+                    except Exception:
+                        driver.close()
+                        raise
+                    self._driver, self._pid, self._target = driver, os.getpid(), target
+                except Exception:
+                    raise DatabaseUnavailable() from None
+            return self._driver
 
     def run_query(self, query, **params):
-        with self.driver.session() as session:
-            result = session.run(query, **params)
-            return [dict(record) for record in result]
+        if query not in READ_QUERIES:
+            raise APIError("READ_ONLY_QUERY_REQUIRED", "Unsupported analytical query.")
+        try:
+            driver = self.driver
+            timeout = (self.config or ApplicationConfig.from_env()).query_timeout
+            @unit_of_work(timeout=timeout)
+            def read(tx):
+                return [dict(record) for record in tx.run(query, **params)]
+            with driver.session(database=self._target["database"], default_access_mode=READ_ACCESS) as session:
+                return session.execute_read(read)
+        except APIError:
+            raise
+        except Exception:
+            self.close()
+            raise DatabaseUnavailable() from None
+
+    def get_state_data(self, state_name):
+        from services.analytics import AnalyticsService
+        return AnalyticsService(self).state(state_name)
+
+    def close(self):
+        with self._lock:
+            if self._driver is not None:
+                self._driver.close()
+                self._driver = None
+
+
+STATES_QUERY = "MATCH (s:State) RETURN properties(s) AS state ORDER BY s.name"
+RELATIONSHIPS_QUERY = "MATCH ()-[r]->() RETURN count(r) AS count"
+READ_QUERIES = frozenset({STATES_QUERY, RELATIONSHIPS_QUERY})

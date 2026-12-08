@@ -1,0 +1,63 @@
+{
+  "testServer": "isolated test database; test-only signed authentication",
+  "externalRequestsBlocked": true,
+  "results": [
+    {
+      "name": "public home and readiness",
+      "passed": true
+    },
+    {
+      "name": "national dashboard and historical chart",
+      "passed": true
+    },
+    {
+      "name": "national PDF export",
+      "passed": true
+    },
+    {
+      "name": "state selection and state PDF",
+      "passed": true
+    },
+    {
+      "name": "ordered state comparison and PDF",
+      "passed": true
+    },
+    {
+      "name": "map geometry selection and unavailable current metric",
+      "passed": true
+    },
+    {
+      "name": "graph shows persisted topology and zero links",
+      "passed": true
+    },
+    {
+      "name": "protected request without token rejected",
+      "passed": true
+    },
+    {
+      "name": "authorized test CIO historical retrieval and followup",
+      "passed": true
+    },
+    {
+      "name": "unsupported current-data request discloses limitation",
+      "passed": true
+    },
+    {
+      "name": "mobile dashboard renders",
+      "passed": true
+    },
+    {
+      "name": "loading state and API outage fail gracefully; retry restores metrics",
+      "passed": true
+    },
+    {
+      "name": "missing metric renders unavailable without zero",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "runtimeErrors": []
+}

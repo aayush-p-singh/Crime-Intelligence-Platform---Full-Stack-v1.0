@@ -1,0 +1,117 @@
+{
+  "metrics": {
+    "totalCrime": 5824946,
+    "totalWomenCrime": 445256,
+    "combinedHistoricalCrime": 18522541,
+    "derivedCrimeRate": 422.17707684056415,
+    "averageCrimeRate": null,
+    "averageChargesheetRate": null,
+    "population2022Persons": 1379740000,
+    "referenceYear": 2022,
+    "history": [
+      {
+        "name": "2020",
+        "year": 2020,
+        "value": 6601285,
+        "unit": "registered cases"
+      },
+      {
+        "name": "2021",
+        "year": 2021,
+        "value": 6096310,
+        "unit": "registered cases"
+      },
+      {
+        "name": "2022",
+        "year": 2022,
+        "value": 5824946,
+        "unit": "registered cases"
+      }
+    ],
+    "coverage": {
+      "jurisdictions": 36,
+      "expected": 36,
+      "complete": true,
+      "available": {
+        "crime2020": 36,
+        "crime2021": 36,
+        "crime2022": 36,
+        "womenCrime": 36,
+        "population2022Persons": 36
+      }
+    },
+    "metricNotes": {
+      "derivedCrimeRate": "2022 registered crimes / retained projected 2022 persons × 100000; not the source-published national rate.",
+      "averageCrimeRate": "Unweighted state-rate average is not a national crime rate.",
+      "averageChargesheetRate": "National chargesheet denominator unavailable; state percentages are not averaged."
+    },
+    "source": "Retained historical NCRB-derived project dataset, reconciled during Phase 2",
+    "limitations": [
+      "Repository reconciliation is not independent certification of official source accuracy.",
+      "Registered crimes are reported cases, not all actual crime incidence.",
+      "Historical coverage is 2020–2022; no current crime statistics are available."
+    ]
+  },
+  "sampleExperimentalPredictions": {
+    "andhra pradesh": {
+      "name": "andhra pradesh",
+      "risk": "High",
+      "riskLevel": "High",
+      "classificationKind": "legacy-experimental",
+      "status": "experimental",
+      "referencePeriod": "2020–2022",
+      "referenceYear": 2022,
+      "modelProbabilities": {
+        "High": 0.95,
+        "Low": 0.01,
+        "Medium": 0.04
+      },
+      "modelProbability": 0.95,
+      "probabilityMeaning": "Classifier probability, not empirically validated predictive accuracy.",
+      "riskScore": null,
+      "predictedTotalCrime": null,
+      "limitation": "Legacy experimental classification from historical 2020–2022 training assumptions; not validated future risk, predictive accuracy or individual criminality.",
+      "modelSha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865"
+    },
+    "delhi": {
+      "name": "delhi",
+      "risk": "High",
+      "riskLevel": "High",
+      "classificationKind": "legacy-experimental",
+      "status": "experimental",
+      "referencePeriod": "2020–2022",
+      "referenceYear": 2022,
+      "modelProbabilities": {
+        "High": 0.84,
+        "Low": 0.1,
+        "Medium": 0.06
+      },
+      "modelProbability": 0.84,
+      "probabilityMeaning": "Classifier probability, not empirically validated predictive accuracy.",
+      "riskScore": null,
+      "predictedTotalCrime": null,
+      "limitation": "Legacy experimental classification from historical 2020–2022 training assumptions; not validated future risk, predictive accuracy or individual criminality.",
+      "modelSha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865"
+    },
+    "nagaland": {
+      "name": "nagaland",
+      "risk": "Low",
+      "riskLevel": "Low",
+      "classificationKind": "legacy-experimental",
+      "status": "experimental",
+      "referencePeriod": "2020–2022",
+      "referenceYear": 2022,
+      "modelProbabilities": {
+        "High": 0.0,
+        "Low": 0.99,
+        "Medium": 0.01
+      },
+      "modelProbability": 0.99,
+      "probabilityMeaning": "Classifier probability, not empirically validated predictive accuracy.",
+      "riskScore": null,
+      "predictedTotalCrime": null,
+      "limitation": "Legacy experimental classification from historical 2020–2022 training assumptions; not validated future risk, predictive accuracy or individual criminality.",
+      "modelSha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865"
+    }
+  }
+}

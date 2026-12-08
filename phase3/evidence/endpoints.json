@@ -1,0 +1,250 @@
+[
+  {
+    "path": "/health/live",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "live"
+  },
+  {
+    "path": "/health/ready",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "ready"
+  },
+  {
+    "path": "/states",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "states"
+  },
+  {
+    "path": "/map-data",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "map_data"
+  },
+  {
+    "path": "/api/state/<state_name>",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "state_data"
+  },
+  {
+    "path": "/state/<state_name>",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "state_data"
+  },
+  {
+    "path": "/compare/<state1>/<state2>",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "compare_states"
+  },
+  {
+    "path": "/api/dashboard/kpis",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "dashboard_kpis"
+  },
+  {
+    "path": "/api/dashboard/crime-rate",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "dashboard_crime-rate"
+  },
+  {
+    "path": "/api/charts/crime-rate",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "charts_crime-rate"
+  },
+  {
+    "path": "/api/dashboard/women-crime",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "dashboard_women-crime"
+  },
+  {
+    "path": "/api/charts/women-crime",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "charts_women-crime"
+  },
+  {
+    "path": "/api/dashboard/chargesheet",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "dashboard_chargesheet"
+  },
+  {
+    "path": "/api/charts/chargesheet",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "charts_chargesheet"
+  },
+  {
+    "path": "/api/dashboard/total-crime",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "dashboard_total-crime"
+  },
+  {
+    "path": "/api/charts/total-crime",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "charts_total-crime"
+  },
+  {
+    "path": "/api/dashboard/trend",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "dashboard_trend"
+  },
+  {
+    "path": "/api/charts/risk-distribution",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "risk_distribution"
+  },
+  {
+    "path": "/api/dashboard/risk-distribution",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "risk_distribution"
+  },
+  {
+    "path": "/api/predict/<state>",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "predict_state"
+  },
+  {
+    "path": "/api/forecast",
+    "methods": [
+      "POST"
+    ],
+    "access": "public",
+    "handler": "threat_forecast"
+  },
+  {
+    "path": "/predict",
+    "methods": [
+      "POST"
+    ],
+    "access": "protected",
+    "handler": "predict"
+  },
+  {
+    "path": "/api/graph/<state>",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "graph_data"
+  },
+  {
+    "path": "/api/report",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "report_data"
+  },
+  {
+    "path": "/api/officer",
+    "methods": [
+      "POST"
+    ],
+    "access": "protected",
+    "handler": "officer_chat"
+  },
+  {
+    "path": "/api/insight/<state>/<metric>",
+    "methods": [
+      "GET"
+    ],
+    "access": "protected",
+    "handler": "insight"
+  },
+  {
+    "path": "/api/executive-briefing",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "executive_briefing"
+  },
+  {
+    "path": "/api/threat-intelligence",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "threat_overview"
+  },
+  {
+    "path": "/api/threat-intelligence/<state>",
+    "methods": [
+      "GET"
+    ],
+    "access": "public",
+    "handler": "threat_state"
+  },
+  {
+    "path": "/api/voice/transcribe",
+    "methods": [
+      "POST"
+    ],
+    "access": "protected",
+    "handler": "voice_transcribe"
+  },
+  {
+    "path": "/api/voice/synthesize",
+    "methods": [
+      "POST"
+    ],
+    "access": "protected",
+    "handler": "voice_synthesize"
+  }
+]

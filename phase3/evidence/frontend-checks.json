@@ -1,0 +1,28 @@
+{
+  "node": "v24.14.0",
+  "unitTests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "typescript": {
+    "exitCode": 0
+  },
+  "productionBuild": {
+    "exitCode": 0
+  },
+  "eslint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 29
+  },
+  "prettierChangedFiles": {
+    "exitCode": 0
+  },
+  "baseline": {
+    "typescriptExitCode": 0,
+    "buildExitCode": 0,
+    "eslintErrors": 867,
+    "eslintWarnings": 32
+  }
+}

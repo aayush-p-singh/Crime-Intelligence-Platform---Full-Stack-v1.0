@@ -92,7 +92,7 @@ export function ExecutiveIntelligenceCenter({ briefing }: { briefing: ExecutiveB
         </div>
         <div className="premium-card rounded-2xl p-5 shadow-sm">
           <p className="text-[10px] font-semibold uppercase tracking-widest text-[#888] mb-1">
-            Sources Audited
+            Verified External Sources
           </p>
           <p className="text-xl font-semibold text-[#111] font-display">
             <AnimatedNumber value={briefing.sources?.length ?? 0} />
@@ -100,7 +100,7 @@ export function ExecutiveIntelligenceCenter({ briefing }: { briefing: ExecutiveB
         </div>
         <div className="premium-card rounded-2xl p-5 shadow-sm">
           <p className="text-[10px] font-semibold uppercase tracking-widest text-[#888] mb-1">
-            Last Synchronized
+            Generated At
           </p>
           <p className="text-xs font-medium text-[#111] pt-1">
             {new Date(briefing.retrievalTimestamp).toLocaleTimeString()}
@@ -133,9 +133,9 @@ export function ExecutiveIntelligenceCenter({ briefing }: { briefing: ExecutiveB
         <motion.div variants={fadeUp} className="premium-card rounded-2xl p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#111]">
-              Entity Relationship Network
+              Derived Article Co-occurrence (not stored relationships)
             </h3>
-            <span className="text-[10px] font-mono text-[#888]">MONOCHROME TOPOLOGY</span>
+            <span className="text-[10px] font-mono text-[#888]">LEXICAL ANALYSIS</span>
           </div>
           <div className="h-[280px] rounded-2xl overflow-hidden bg-white/80 backdrop-blur-md border border-[#E8E8E8]">
             <React.Suspense
@@ -178,7 +178,7 @@ export function ExecutiveIntelligenceCenter({ briefing }: { briefing: ExecutiveB
       {keywords.length > 0 && (
         <motion.div variants={fadeUp} className="premium-card rounded-2xl p-6 shadow-sm">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#111] mb-3">
-            Audited Focus Terms
+            Summary Terms
           </h3>
           <div className="flex flex-wrap gap-2">
             {keywords.slice(0, 16).map((kw) => (

@@ -22,11 +22,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // 1. Hydrate the session from localStorage / URL hash (OAuth redirect)
-    supabase.auth.getSession().then(({ data: { session: existingSession } }) => {
-      setSession(existingSession);
+    if (!supabase) {
       setIsLoading(false);
-    });
+      return;
+    }
+    // 1. Hydrate the session from localStorage / URL hash (OAuth redirect)
+    supabase.auth
+      .getSession()
+      .then(({ data: { session: existingSession } }) => {
+        setSession(existingSession);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setSession(null);
+        setIsLoading(false);
+      });
 
     // 2. React to future auth state changes (sign-in, sign-out, token refresh)
     const {
@@ -38,7 +48,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    const expired = () => {
+      setSession(null);
+      if (window.location.pathname !== "/login") {
+        sessionStorage.setItem("crime-intel:returnTo", window.location.pathname);
+        window.location.assign("/login");
+      }
+    };
+    window.addEventListener("crime-intel:auth-required", expired);
+    return () => window.removeEventListener("crime-intel:auth-required", expired);
+  }, []);
+
   const signInWithGoogle = useCallback(async () => {
+    if (!supabase) throw new Error("Google sign-in is not configured on this environment.");
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -51,6 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    if (!supabase) return;
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
   }, []);

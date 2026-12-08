@@ -12,7 +12,17 @@ function LoginComponent() {
   // If the user is already authenticated, redirect to home
   useEffect(() => {
     if (!authLoading && session) {
-      navigate({ to: "/home" });
+      const requested = sessionStorage.getItem("crime-intel:returnTo");
+      sessionStorage.removeItem("crime-intel:returnTo");
+      const allowed = [
+        "/home",
+        "/dashboard",
+        "/cio",
+        "/india-map",
+        "/knowledge-graph",
+        "/state-comparison",
+      ];
+      navigate({ to: allowed.includes(requested ?? "") ? requested! : "/home" });
     }
   }, [authLoading, session, navigate]);
 
@@ -45,7 +55,7 @@ function LoginComponent() {
   return (
     <div className="min-h-screen w-full bg-[#fafafa] flex flex-col items-center justify-center p-4 relative font-sans select-none overflow-hidden text-[#111111]">
       <div className="noise-overlay" />
-      
+
       {/* Background ambient effect */}
       <div className="absolute inset-0 pointer-events-none z-0 ambient-gradient opacity-50" />
 
@@ -63,7 +73,7 @@ function LoginComponent() {
             {/* Glowing pulse behind logo */}
             <div className="absolute inset-0 bg-[#FF9933] rounded-2xl blur-xl opacity-20 radar-ping" />
           </div>
-          
+
           <h1 className="text-xl font-bold tracking-tight leading-tight">CrimeIntel</h1>
           <p className="text-[10px] font-mono tracking-[0.15em] text-[#888] uppercase mt-1">
             Intelligence Platform
@@ -74,7 +84,7 @@ function LoginComponent() {
         <div className="bg-white/70 backdrop-blur-2xl border border-black/[0.06] rounded-2xl p-8 shadow-sm relative overflow-hidden">
           {/* Subtle top glow */}
           <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/[0.02] to-transparent pointer-events-none" />
-          
+
           <div className="space-y-6 relative z-10">
             {/* Error Message Feedback */}
             {error && (
@@ -86,9 +96,7 @@ function LoginComponent() {
 
             {/* Auth Description */}
             <div className="text-center space-y-2 mb-2">
-              <p className="text-sm font-semibold text-[#111]">
-                Authorized Access Only
-              </p>
+              <p className="text-sm font-semibold text-[#111]">Authorized Access Only</p>
               <p className="text-[12px] text-[#666]">
                 Authenticate with your agency credentials to access the intelligence network.
               </p>
