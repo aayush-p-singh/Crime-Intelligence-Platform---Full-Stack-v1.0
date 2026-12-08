@@ -13,6 +13,7 @@ from services.analytics import AnalyticsService, SOURCE, LIMITATIONS
 from services.legacy_model import LegacyModel
 from services.crime_officer import CrimeOfficer
 from services.threats.threat_intelligence_service import ThreatIntelligenceService
+from phase4.reader import TemporalIntegrityError
 from security import SupabaseVerifier, RequestLimiter
 
 PROTECTED = {"officer_chat", "insight", "predict", "voice_transcribe", "voice_synthesize"}
@@ -50,6 +51,7 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
 
     @application.after_request
     def headers(response):
+        response.headers["X-Crime-Intel-Reader"] = config.reader_mode
         response.headers["X-Request-ID"] = getattr(g, "request_id", "")
         response.headers["X-Content-Type-Options"] = "nosniff"
         if request.endpoint in PROTECTED:
@@ -66,6 +68,10 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
             return api_error(APIError("INVALID_REQUEST", "Invalid request.", error.code or 400))
         logging.getLogger("crime_intel").error("request_failed type=%s request_id=%s", type(error).__name__, getattr(g, "request_id", ""))
         return api_error(APIError("INTERNAL_ERROR", "Application request failed.", 500))
+
+    @application.errorhandler(TemporalIntegrityError)
+    def temporal_integrity_error(error):
+        return api_error(APIError("TEMPORAL_GRAPH_INVALID", "Accepted temporal evidence is incomplete or invalid.", 503))
 
     def body():
         data = request.get_json(silent=True)
@@ -93,10 +99,10 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
         try:
             target = config.database_target()
             from recovery.assets import verify_originals
-            from recovery.graph import verify_database
+            from phase4.graph import verify_compatible
             verify_originals()
             checks["assets"] = True
-            verify_database(__import__("pathlib").Path(__file__).resolve().parents[1] / "recovery/artifacts/historical-recovery.json", config.recovery_config_path)
+            verify_compatible(config.recovery_config_path, reader_mode=config.reader_mode)
             analytics.national()
             checks["database"] = True
         except Exception:
@@ -106,7 +112,7 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
             checks["model"] = True
         except APIError:
             pass
-        return jsonify({"status": "ready" if all(checks.values()) else "not-ready", "checks": checks,
+        return jsonify({"status": "ready" if all(checks.values()) else "not-ready", "checks": checks, "readerMode": config.reader_mode,
                         "historicalPeriod": "2020–2022", "optionalExternalAI": "disabled" if not config.external_ai_enabled else "configured-not-live-verified"}), 200 if all(checks.values()) else 503
 
     @application.get("/states")
@@ -164,6 +170,56 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
     @application.get("/api/graph/<state>")
     def graph_data(state):
         return jsonify(analytics.graph(state))
+
+    def temporal():
+        if config.reader_mode != "temporal":
+            raise APIError("TEMPORAL_READER_NOT_SELECTED", "Select the validated temporal reader explicitly.", 409)
+        return analytics.temporal_reader()
+
+    def temporal_filters():
+        if set(request.args) - {"year", "category", "metric", "revision"}:
+            raise APIError("INVALID_QUERY", "Unsupported temporal query parameter.")
+        try:
+            return {"year": int(request.args["year"]) if "year" in request.args else None,
+                    "category":request.args.get("category"),"metric":request.args.get("metric"),"revision":request.args.get("revision")}
+        except (ValueError,TypeError):raise APIError("INVALID_YEAR", "Reference year must be an integer.") from None
+
+    @application.get("/api/temporal/observations/<state>")
+    def temporal_observations(state):
+        reader=temporal()
+        try:
+            rows=reader.observations(state,**temporal_filters())
+            return jsonify({"observations":rows,"available":bool(rows),"readerMode":"temporal","revisionId":reader.active()["revision"]["id"],"sourceCertified":False})
+        except ValueError:raise APIError("INVALID_TEMPORAL_QUERY", "Invalid jurisdiction, period, category, metric or revision.") from None
+
+    @application.get("/api/temporal/population/<state>")
+    def temporal_population(state):
+        filters=temporal_filters()
+        if filters["category"] or filters["metric"]:raise APIError("INVALID_QUERY", "Population queries accept year and revision only.")
+        try:return jsonify({"observations":temporal().population(state,year=filters['year'],revision=filters['revision']),"readerMode":"temporal"})
+        except ValueError:raise APIError("INVALID_TEMPORAL_QUERY", "Invalid population jurisdiction, year or revision.") from None
+
+    @application.get("/api/temporal/periods")
+    def temporal_periods():
+        try:return jsonify({"years":temporal().periods(**temporal_filters()),"readerMode":"temporal"})
+        except ValueError:raise APIError("INVALID_TEMPORAL_QUERY", "Invalid temporal filter.") from None
+
+    @application.get("/api/temporal/lineage/<identifier>")
+    def temporal_lineage(identifier):
+        try:return jsonify(temporal().lineage(identifier))
+        except ValueError:raise APIError("LINEAGE_NOT_FOUND", "Observation lineage unavailable.", 404) from None
+
+    @application.get("/api/temporal/revisions")
+    def temporal_revisions():
+        return jsonify({"revisions":temporal().revisions(),"readerMode":"temporal"})
+
+    @application.get("/api/temporal/trend/<state>")
+    def temporal_trend(state):
+        filters=temporal_filters()
+        if filters['year'] is not None or filters['metric'] not in (None,'registered_cases'):raise APIError("INVALID_QUERY", "Trend uses registered counts across reporting years.")
+        try:
+            return jsonify({**temporal().trend(state,category=filters['category'] or 'ci:category:ipc-sll-total',revision=filters['revision']),'readerMode':'temporal'})
+        except ValueError:raise APIError("INVALID_TEMPORAL_QUERY", "Invalid temporal trend filter.") from None
 
     @application.get("/api/report")
     def report_data():

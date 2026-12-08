@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "migrationVersion": "historical-temporal-1",
+  "owner": "crime-intel-phase4-v1",
+  "labels": {
+    "Jurisdiction": {
+      "required": [
+        "id",
+        "owner",
+        "schemaVersion",
+        "canonicalName",
+        "jurisdictionType",
+        "countryId",
+        "aliases",
+        "identityStatus",
+        "qualityFlags"
+      ],
+      "propertyTypes": {
+        "id": "string; deterministic internal identity",
+        "owner": "string; fixed migration ownership",
+        "schemaVersion": "integer"
+      }
+    },
+    "BoundaryVersion": {
+      "required": [
+        "id",
+        "owner",
+        "schemaVersion",
+        "jurisdictionId",
+        "boundaryContext",
+        "verificationStatus",
+        "description"
+      ],
+      "propertyTypes": {
+        "id": "string; deterministic internal identity",
+        "owner": "string; fixed migration ownership",
+        "schemaVersion": "integer"
+      }
+    },
+    "CrimeCategory": {
+      "required": [
+        "id",
+        "owner",
+        "schemaVersion",
+        "canonicalName",
+        "definition",
+        "classificationSystem",
+        "classificationVersion",
+        "aggregationPolicy"
+      ],
+      "propertyTypes": {
+        "id": "string; deterministic internal identity",
+        "owner": "string; fixed migration ownership",
+        "schemaVersion": "integer"
+      }
+    },
+    "CrimeObservation": {
+      "required": [
+        "id",
+        "owner",
+        "schemaVersion",
+        "logicalKey",
+        "jurisdictionId",
+        "referenceYear",
+        "metricType",
+        "unit",
+        "availability",
+        "observationMethod",
+        "sourceAuthority",
+        "validationStatus",
+        "revisionId",
+        "sourceArtifacts",
+        "sourceLocator",
+        "transformation",
+        "qualityFlags"
+      ],
+      "propertyTypes": {
+        "id": "string; deterministic internal identity",
+        "owner": "string; fixed migration ownership",
+        "schemaVersion": "integer",
+        "referenceYear": "integer reporting year",
+        "value": "integer for counts/persons; finite float for rates; absent when unavailable",
+        "sourceArtifacts": "list of retained artifact paths",
+        "sourceLocator": "JSON string with original row/field/cells",
+        "qualityFlags": "list of strings"
+      }
+    },
+    "PopulationObservation": {
+      "required": [
+        "id",
+        "owner",
+        "schemaVersion",
+        "logicalKey",
+        "jurisdictionId",
+        "referenceYear",
+        "metricType",
+        "unit",
+        "availability",
+        "observationMethod",
+        "sourceAuthority",
+        "validationStatus",
+        "revisionId",
+        "sourceArtifacts",
+        "sourceLocator",
+        "transformation",
+        "qualityFlags"
+      ],
+      "propertyTypes": {
+        "id": "string; deterministic internal identity",
+        "owner": "string; fixed migration ownership",
+        "schemaVersion": "integer",
+        "referenceYear": "integer reporting year",
+        "value": "integer for counts/persons; finite float for rates; absent when unavailable",
+        "sourceArtifacts": "list of retained artifact paths",
+        "sourceLocator": "JSON string with original row/field/cells",
+        "qualityFlags": "list of strings"
+      }
+    },
+    "SourceRelease": {
+      "required": [
+        "id",
+        "owner",
+        "schemaVersion",
+        "artifact",
+        "contentSha256",
+        "sourceAuthority",
+        "provenanceStatus",
+        "publicationDateStatus",
+        "retrievalDateStatus"
+      ],
+      "propertyTypes": {
+        "id": "string; deterministic internal identity",
+        "owner": "string; fixed migration ownership",
+        "schemaVersion": "integer"
+      }
+    },
+    "DatasetRevision": {
+      "required": [
+        "id",
+        "owner",
+        "schemaVersion",
+        "datasetSha256",
+        "sourceContentSha256",
+        "transformationVersion",
+        "revisionStatus",
+        "correctionDescription",
+        "logicalKeys"
+      ],
+      "propertyTypes": {
+        "id": "string; deterministic internal identity",
+        "owner": "string; fixed migration ownership",
+        "schemaVersion": "integer"
+      }
+    },
+    "GraphSchema": {
+      "required": [
+        "id",
+        "owner",
+        "schemaVersion",
+        "activeRevisionId",
+        "migrationVersion",
+        "status",
+        "publicationSequence",
+        "compatibilityLogicalKeys"
+      ],
+      "propertyTypes": {
+        "id": "string; deterministic internal identity",
+        "owner": "string; fixed migration ownership",
+        "schemaVersion": "integer"
+      }
+    }
+  },
+  "relationships": {
+    "HAS_BOUNDARY_VERSION": {
+      "sourceLabels": [
+        "Jurisdiction"
+      ],
+      "targetLabel": "BoundaryVersion"
+    },
+    "HAS_CRIME_OBSERVATION": {
+      "sourceLabels": [
+        "Jurisdiction"
+      ],
+      "targetLabel": "CrimeObservation"
+    },
+    "HAS_POPULATION_OBSERVATION": {
+      "sourceLabels": [
+        "Jurisdiction"
+      ],
+      "targetLabel": "PopulationObservation"
+    },
+    "CLASSIFIED_AS": {
+      "sourceLabels": [
+        "CrimeObservation"
+      ],
+      "targetLabel": "CrimeCategory"
+    },
+    "APPLIES_TO_BOUNDARY": {
+      "sourceLabels": [
+        "CrimeObservation",
+        "PopulationObservation"
+      ],
+      "targetLabel": "BoundaryVersion"
+    },
+    "DERIVED_FROM": {
+      "sourceLabels": [
+        "CrimeObservation",
+        "PopulationObservation"
+      ],
+      "targetLabel": "DatasetRevision"
+    },
+    "BELONGS_TO_RELEASE": {
+      "sourceLabels": [
+        "DatasetRevision"
+      ],
+      "targetLabel": "SourceRelease"
+    },
+    "HAS_ACCEPTED_REVISION": {
+      "sourceLabels": [
+        "GraphSchema"
+      ],
+      "targetLabel": "DatasetRevision"
+    },
+    "SUPERSEDES": {
+      "sourceLabels": [
+        "DatasetRevision"
+      ],
+      "targetLabel": "DatasetRevision"
+    }
+  },
+  "constraintsAndIndexes": [
+    "CREATE CONSTRAINT ci4_entity_id IF NOT EXISTS FOR (n:TemporalEntity) REQUIRE n.id IS UNIQUE",
+    "CREATE CONSTRAINT ci4_jurisdiction_name IF NOT EXISTS FOR (n:Jurisdiction) REQUIRE n.canonicalName IS UNIQUE",
+    "CREATE CONSTRAINT ci4_crimeobservation_logical_revision IF NOT EXISTS FOR (n:CrimeObservation) REQUIRE (n.logicalKey, n.revisionId) IS UNIQUE",
+    "CREATE CONSTRAINT ci4_populationobservation_logical_revision IF NOT EXISTS FOR (n:PopulationObservation) REQUIRE (n.logicalKey, n.revisionId) IS UNIQUE",
+    "CREATE CONSTRAINT ci4_rel_has_boundary_version IF NOT EXISTS FOR ()-[r:HAS_BOUNDARY_VERSION]-() REQUIRE r.id IS UNIQUE",
+    "CREATE CONSTRAINT ci4_rel_has_crime_observation IF NOT EXISTS FOR ()-[r:HAS_CRIME_OBSERVATION]-() REQUIRE r.id IS UNIQUE",
+    "CREATE CONSTRAINT ci4_rel_has_population_observation IF NOT EXISTS FOR ()-[r:HAS_POPULATION_OBSERVATION]-() REQUIRE r.id IS UNIQUE",
+    "CREATE CONSTRAINT ci4_rel_classified_as IF NOT EXISTS FOR ()-[r:CLASSIFIED_AS]-() REQUIRE r.id IS UNIQUE",
+    "CREATE CONSTRAINT ci4_rel_applies_to_boundary IF NOT EXISTS FOR ()-[r:APPLIES_TO_BOUNDARY]-() REQUIRE r.id IS UNIQUE",
+    "CREATE CONSTRAINT ci4_rel_derived_from IF NOT EXISTS FOR ()-[r:DERIVED_FROM]-() REQUIRE r.id IS UNIQUE",
+    "CREATE CONSTRAINT ci4_rel_belongs_to_release IF NOT EXISTS FOR ()-[r:BELONGS_TO_RELEASE]-() REQUIRE r.id IS UNIQUE",
+    "CREATE CONSTRAINT ci4_rel_has_accepted_revision IF NOT EXISTS FOR ()-[r:HAS_ACCEPTED_REVISION]-() REQUIRE r.id IS UNIQUE",
+    "CREATE CONSTRAINT ci4_rel_supersedes IF NOT EXISTS FOR ()-[r:SUPERSEDES]-() REQUIRE r.id IS UNIQUE",
+    "CREATE INDEX ci4_crimeobservation_period IF NOT EXISTS FOR (n:CrimeObservation) ON (n.jurisdictionId, n.referenceYear, n.revisionId)",
+    "CREATE INDEX ci4_populationobservation_period IF NOT EXISTS FOR (n:PopulationObservation) ON (n.jurisdictionId, n.referenceYear, n.revisionId)"
+  ],
+  "databaseEnforced": [
+    "TemporalEntity.id uniqueness",
+    "Jurisdiction.canonicalName uniqueness",
+    "CrimeObservation/PopulationObservation (logicalKey,revisionId) uniqueness",
+    "Relationship id uniqueness for each allowed type"
+  ],
+  "applicationEnforced": [
+    "Required fields and numeric/list types",
+    "Metric units and availability",
+    "Cardinality and direction",
+    "Source/revision linkage",
+    "Accepted snapshot coverage",
+    "Legacy State immutability",
+    "No foreign managed graph contents"
+  ],
+  "metricUnits": {
+    "registered_cases": "registered-cases",
+    "published_crime_rate": "cases-per-100000-persons",
+    "chargesheet_rate": "percent",
+    "share_registered_cases": "percent",
+    "population": "persons"
+  },
+  "runtimeTimestamps": {
+    "ingestedAt": "Actual graph insertion time, not crime year/publication date",
+    "revisionCreatedAt": "Actual revision materialization timestamp",
+    "publishedAt": "Actual active-snapshot selection timestamp"
+  },
+  "unknownMetadata": "Publication/retrieval dates, official URLs/codes and exact boundary effective dates are absent; statuses explicitly say unknown/unresolved",
+  "reservedNotInstantiated": [
+    "ProjectionModel; Phase 7 supplies an evidenced methodology and relationship to population observations"
+  ],
+  "expectedCounts": {
+    "labels": {
+      "BoundaryVersion": 70,
+      "CrimeCategory": 2,
+      "CrimeObservation": 252,
+      "DatasetRevision": 1,
+      "GraphSchema": 1,
+      "Jurisdiction": 36,
+      "PopulationObservation": 72,
+      "SourceRelease": 4
+    },
+    "relationships": {
+      "APPLIES_TO_BOUNDARY": 322,
+      "BELONGS_TO_RELEASE": 4,
+      "CLASSIFIED_AS": 252,
+      "DERIVED_FROM": 324,
+      "HAS_ACCEPTED_REVISION": 1,
+      "HAS_BOUNDARY_VERSION": 70,
+      "HAS_CRIME_OBSERVATION": 252,
+      "HAS_POPULATION_OBSERVATION": 72
+    },
+    "managedNodes": 438,
+    "managedRelationships": 1297
+  },
+  "planSha256": "dde8af930d1a1173d7e2f5e29a3cf79e2d980219fb0147c4fce259014884f046",
+  "editionVerification": "Actual Neo4j Community 5.26.34 executed all DDL; existence/type/key constraints are application-enforced; see https://neo4j.com/docs/cypher-manual/5/constraints/"
+}

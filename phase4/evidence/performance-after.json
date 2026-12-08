@@ -1,0 +1,234 @@
+{
+  "machineSpecific": true,
+  "smallLocalDatasetOnly": true,
+  "samplesPerOperation": 10,
+  "timingsMs": {
+    "legacy": {
+      "national": {
+        "samplesMs": [
+          12.197800038848072,
+          9.362900047563016,
+          9.088599996175617,
+          8.690200047567487,
+          9.106199955567718,
+          10.156200034543872,
+          10.466800013091415,
+          9.371899999678135,
+          8.716000011190772,
+          13.828099996317178
+        ],
+        "medianMs": 9.367400023620576
+      },
+      "jurisdiction": {
+        "samplesMs": [
+          9.538299986161292,
+          8.839700021781027,
+          8.682000043336302,
+          8.203000004868954,
+          8.220900024753064,
+          7.9283000086434186,
+          9.003099985420704,
+          8.348300005309284,
+          8.376699988730252,
+          8.883000002242625
+        ],
+        "medianMs": 8.529350016033277
+      },
+      "comparison": {
+        "samplesMs": [
+          7.322999997995794,
+          8.11469997279346,
+          8.487300015985966,
+          8.47770000109449,
+          8.442699967417866,
+          9.1223000199534,
+          8.339799998793751,
+          8.164700004272163,
+          9.247699985280633,
+          7.886199979111552
+        ],
+        "medianMs": 8.391249983105808
+      },
+      "lineage": {
+        "samplesMs": [
+          6.572499987669289,
+          6.502999982330948,
+          6.736800016369671,
+          6.65250001475215,
+          6.465500046033412,
+          5.97830000333488,
+          6.479000032413751,
+          5.291599954944104,
+          5.9701999998651445,
+          11.925800004974008
+        ],
+        "medianMs": 6.4910000073723495
+      },
+      "graph": {
+        "samplesMs": [
+          857.2386000305414,
+          862.0083999703638,
+          914.8967000073753,
+          1089.2428999650292,
+          1239.7238000412472,
+          1094.0287000266835,
+          972.577899985481,
+          869.4919999688864,
+          875.0129999825731,
+          858.9677000418305
+        ],
+        "medianMs": 894.9548499949742
+      }
+    },
+    "temporal": {
+      "national": {
+        "samplesMs": [
+          121.57780001871288,
+          117.38279997371137,
+          112.25170001853257,
+          138.64899997133762,
+          125.84059999790043,
+          109.1076000011526,
+          120.62930001411587,
+          119.47489995509386,
+          100.7565000327304,
+          101.45619994727895
+        ],
+        "medianMs": 118.42884996440262
+      },
+      "jurisdiction": {
+        "samplesMs": [
+          78.77880003070459,
+          80.27630002470687,
+          94.38109997427091,
+          93.46170001663268,
+          85.89990000473335,
+          77.05199997872114,
+          77.8021999867633,
+          80.40340000297874,
+          76.85369998216629,
+          85.72929998626933
+        ],
+        "medianMs": 80.3398500138428
+      },
+      "comparison": {
+        "samplesMs": [
+          84.5026999595575,
+          77.7218000148423,
+          71.75619999179617,
+          79.67100001405925,
+          75.04499994684011,
+          77.83210003981367,
+          72.49880000017583,
+          71.62559998687357,
+          73.21139995474368,
+          69.72190004307777
+        ],
+        "medianMs": 74.1281999507919
+      },
+      "lineage": {
+        "samplesMs": [
+          3.6953999660909176,
+          3.4777999971993268,
+          3.5511000314727426,
+          3.307799983303994,
+          3.19129996933043,
+          3.6146999918855727,
+          3.399200038984418,
+          3.317599999718368,
+          3.116200037766248,
+          2.868399955332279
+        ],
+        "medianMs": 3.358400019351393
+      },
+      "graph": {
+        "samplesMs": [
+          165.95130000496283,
+          134.9845000077039,
+          148.3136000460945,
+          154.2608000454493,
+          153.28410000074655,
+          178.2311000279151,
+          143.87769997119904,
+          136.3664999953471,
+          139.5815999712795,
+          198.0304000317119
+        ],
+        "medianMs": 150.79885002342053
+      }
+    }
+  },
+  "databaseBytes": 5046467,
+  "graph": {
+    "labels": {
+      "BoundaryVersion": 70,
+      "CrimeCategory": 2,
+      "CrimeObservation": 252,
+      "DatasetRevision": 1,
+      "GraphSchema": 1,
+      "Jurisdiction": 36,
+      "PopulationObservation": 72,
+      "SourceRelease": 4
+    },
+    "relationships": {
+      "APPLIES_TO_BOUNDARY": 322,
+      "BELONGS_TO_RELEASE": 4,
+      "CLASSIFIED_AS": 252,
+      "DERIVED_FROM": 324,
+      "HAS_ACCEPTED_REVISION": 1,
+      "HAS_BOUNDARY_VERSION": 70,
+      "HAS_CRIME_OBSERVATION": 252,
+      "HAS_POPULATION_OBSERVATION": 72
+    },
+    "managedNodes": 438,
+    "managedRelationships": 1297,
+    "legacy": {
+      "states": 36,
+      "propertiesUnchanged": true,
+      "totals": {
+        "crime2020": 6601285,
+        "crime2021": 6096310,
+        "crime2022": 5824946,
+        "womenCrime": 445256
+      }
+    },
+    "complete": true,
+    "existingManagedNodes": 438,
+    "existingManagedRelationships": 1297,
+    "publishFrom": null,
+    "schema": {
+      "uniquenessConstraints": 13,
+      "periodIndexes": 2,
+      "requiredSchemaOnline": true
+    },
+    "role": "primary",
+    "activeRevisionId": "ci:revision:f112919415b1be7c92a73ef6a4bf071a",
+    "planSha256": "dde8af930d1a1173d7e2f5e29a3cf79e2d980219fb0147c4fce259014884f046"
+  },
+  "actualExplainPlan": {
+    "operatorType": "ProduceResults@neo4j",
+    "identifiers": [
+      "o",
+      "`o.value`"
+    ],
+    "children": [
+      {
+        "operatorType": "Projection@neo4j",
+        "identifiers": [
+          "o",
+          "`o.value`"
+        ],
+        "children": [
+          {
+            "operatorType": "NodeIndexSeek@neo4j",
+            "identifiers": [
+              "o"
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": "Not a production-scale benchmark. Legacy graph timing includes strict validation before presenting a legacy projection of a migrated database."
+}

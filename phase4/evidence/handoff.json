@@ -1,0 +1,36 @@
+{
+  "primaryReady": "ready",
+  "readerMode": "temporal",
+  "frontendStatus": 200,
+  "roles": {
+    "primary": {
+      "running": true,
+      "cleanShutdown": null
+    },
+    "test": {
+      "running": false,
+      "cleanShutdown": true
+    },
+    "restore": {
+      "running": false,
+      "cleanShutdown": true
+    },
+    "staging": {
+      "running": false,
+      "cleanShutdown": true
+    },
+    "temporal-test": {
+      "running": false,
+      "cleanShutdown": true
+    },
+    "temporal-restore": {
+      "running": false,
+      "cleanShutdown": true
+    }
+  },
+  "phase4Status": "COMPLETE",
+  "phase5Started": false,
+  "paidAICalls": 0,
+  "remotePushes": 0,
+  "publicDeployments": 0
+}

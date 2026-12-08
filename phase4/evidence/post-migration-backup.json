@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "phase": 4,
+  "neo4jVersion": "5.26.34",
+  "database": "neo4j",
+  "graphSchemaVersion": 1,
+  "migrationVersion": "historical-temporal-1",
+  "stage": "post",
+  "graph": {
+    "labels": {
+      "BoundaryVersion": 70,
+      "CrimeCategory": 2,
+      "CrimeObservation": 252,
+      "DatasetRevision": 1,
+      "GraphSchema": 1,
+      "Jurisdiction": 36,
+      "PopulationObservation": 72,
+      "SourceRelease": 4
+    },
+    "relationships": {
+      "APPLIES_TO_BOUNDARY": 322,
+      "BELONGS_TO_RELEASE": 4,
+      "CLASSIFIED_AS": 252,
+      "DERIVED_FROM": 324,
+      "HAS_ACCEPTED_REVISION": 1,
+      "HAS_BOUNDARY_VERSION": 70,
+      "HAS_CRIME_OBSERVATION": 252,
+      "HAS_POPULATION_OBSERVATION": 72
+    },
+    "managedNodes": 438,
+    "managedRelationships": 1297,
+    "legacy": {
+      "states": 36,
+      "propertiesUnchanged": true,
+      "totals": {
+        "crime2020": 6601285,
+        "crime2021": 6096310,
+        "crime2022": 5824946,
+        "womenCrime": 445256
+      }
+    },
+    "complete": true,
+    "existingManagedNodes": 438,
+    "existingManagedRelationships": 1297,
+    "publishFrom": null,
+    "schema": {
+      "uniquenessConstraints": 13,
+      "periodIndexes": 2,
+      "requiredSchemaOnline": true
+    },
+    "role": "primary",
+    "activeRevisionId": "ci:revision:f112919415b1be7c92a73ef6a4bf071a",
+    "planSha256": "dde8af930d1a1173d7e2f5e29a3cf79e2d980219fb0147c4fce259014884f046"
+  },
+  "archive": ".recovery-local/backups/native-primary-20261208T104810593969Z/neo4j.dump",
+  "manifest": ".recovery-local/backups/native-primary-20261208T104810593969Z/manifest.json",
+  "sha256": "d9182063882b93577f49b70e147b47f24c22cc3c386a90cd9d7f4e15587d0616",
+  "bytes": 270632
+}

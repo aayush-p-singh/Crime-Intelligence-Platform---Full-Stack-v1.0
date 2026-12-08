@@ -1,0 +1,15 @@
+{
+  "isolatedRole": "temporal-test",
+  "syntheticOnly": true,
+  "additionalYear": 2023,
+  "fixtureValue": 321000,
+  "fixturePublicationYear": 2099,
+  "reportingYearIndependentOfPublicationYear": true,
+  "priorHistoricalValue": 320274,
+  "explicitCorrectionValue": 320300,
+  "revisionsPreserved": 3,
+  "acceptedRevisionCount": 1,
+  "newFixedYearProperties": 0,
+  "schemaLabelsUnchanged": true,
+  "conflictingProvisionalRevisionDidNotReplaceAcceptedValue": true
+}

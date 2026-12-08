@@ -39,7 +39,7 @@ def validate_target(config):
             or marker.get("instance_id") != config.get("instance_id")
             or marker.get("bolt_port") != target.port
             or marker.get("server_version") != SERVER_VERSION
-            or config.get("role") not in {"primary", "test", "restore"}
+            or config.get("role") not in {"primary", "test", "restore", "staging", "temporal-test", "temporal-restore"}
             or marker.get("role") != config.get("role")):
         raise ValueError("Rejected unintended database target")
     if not config.get("database_id") or not config.get("password") or config.get("username") != "neo4j":

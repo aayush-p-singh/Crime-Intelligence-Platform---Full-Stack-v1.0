@@ -1,4 +1,5 @@
-param([ValidateSet('Backend','Frontend','StopDatabase')][string]$Component = 'Backend')
+param([ValidateSet('Backend','Frontend','StopDatabase')][string]$Component = 'Backend',
+      [ValidateSet('legacy','temporal')][string]$ReaderMode = 'temporal')
 $ErrorActionPreference = 'Stop'
 $ProjectRoot = Split-Path $PSScriptRoot -Parent
 $AppPython = Join-Path $ProjectRoot '.recovery-local\env\Scripts\python.exe'
@@ -23,6 +24,7 @@ try {
         return
     }
     $env:CIP_ENV = 'development'
+    $env:CIP_READER_MODE = $ReaderMode
     $env:CIP_RECOVERY_CONFIG = Join-Path $ProjectRoot '.recovery-local\primary.local.json'
     $env:CIP_ENABLE_EXTERNAL_AI = 'false'
     # Reuse only the frontend's public Supabase URL/key. Never load backend .env.
@@ -46,11 +48,11 @@ print('Ignored local public-auth configuration prepared; values not printed.')
     }
     $env:CIP_AUTH_CONFIG = $AuthPath
     # Read-only verify first; start only when the enrolled local instance is unavailable.
-    & $AppPython -B -m recovery verify --config $env:CIP_RECOVERY_CONFIG *> $null
+    & $AppPython -B -m phase4 verify-compatible --config $env:CIP_RECOVERY_CONFIG --reader $ReaderMode *> $null
     if ($LASTEXITCODE -ne 0) {
         & $AppPython -B -m recovery start --role primary
         if ($LASTEXITCODE -ne 0) { throw 'Database startup failed; inspect local logs.' }
-        & $AppPython -B -m recovery verify --config $env:CIP_RECOVERY_CONFIG
+        & $AppPython -B -m phase4 verify-compatible --config $env:CIP_RECOVERY_CONFIG --reader $ReaderMode
         if ($LASTEXITCODE -ne 0) { throw 'Historical verification failed; do not start the application.' }
     }
     $ErrorActionPreference = 'Continue'

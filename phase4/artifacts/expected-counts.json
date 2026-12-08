@@ -1,0 +1,24 @@
+{
+  "labels": {
+    "BoundaryVersion": 70,
+    "CrimeCategory": 2,
+    "CrimeObservation": 252,
+    "DatasetRevision": 1,
+    "GraphSchema": 1,
+    "Jurisdiction": 36,
+    "PopulationObservation": 72,
+    "SourceRelease": 4
+  },
+  "relationships": {
+    "APPLIES_TO_BOUNDARY": 322,
+    "BELONGS_TO_RELEASE": 4,
+    "CLASSIFIED_AS": 252,
+    "DERIVED_FROM": 324,
+    "HAS_ACCEPTED_REVISION": 1,
+    "HAS_BOUNDARY_VERSION": 70,
+    "HAS_CRIME_OBSERVATION": 252,
+    "HAS_POPULATION_OBSERVATION": 72
+  },
+  "managedNodes": 438,
+  "managedRelationships": 1297
+}

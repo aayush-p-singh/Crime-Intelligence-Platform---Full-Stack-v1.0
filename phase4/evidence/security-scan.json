@@ -1,0 +1,27 @@
+{
+  "modifiedFiles": 9,
+  "createdFiles": 70,
+  "scannedProposedFiles": 79,
+  "configuredValuesChecked": 18,
+  "configuredCredentialMatches": 0,
+  "proposedSourceConfiguredValueMatches": 0,
+  "logicalPackageCredentialMatches": 0,
+  "existingNonSecretLocalAddressExamples": [
+    {
+      "member": "recovery/recovery.env.example",
+      "classification": "Existing documented credentialless loopback address; no username/password/token"
+    },
+    {
+      "member": "recovery/tests/test_data.py",
+      "classification": "Existing documented credentialless loopback address; no username/password/token"
+    }
+  ],
+  "logicalArchiveSha256Verified": true,
+  "phase4StagedFiles": 0,
+  "originalEnvironmentAndModelFilesUnmodified": true,
+  "generatedDatabasesEnvironmentsAndBinariesExcluded": true,
+  "pythonSyntaxChecksPassed": true,
+  "method": "Exact-value comparison against actual configured settings; archive matches separately classified, secret values never printed",
+  "reportLinksVerified": true,
+  "handoffArtifactReviewed": "Only runtime readiness, boolean role states, phase boundary and action counters; no configuration values or credentials"
+}

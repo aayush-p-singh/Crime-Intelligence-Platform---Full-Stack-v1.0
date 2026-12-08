@@ -1,0 +1,192 @@
+{
+  "protectedAssetSha256": {
+    "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+    "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+    "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+    "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+    "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+    "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+  },
+  "originalPhase2ArchiveSha256": {
+    "native": "bd416cec438e133505cc783ef2c7fa8823111f586fc8a7686e37f5c0201640b0",
+    "logical": "4dbdfc1d9d8316d255b3b285a9a9bff5dda1a3a2dc3a10b98f153cd3d5322cc0"
+  },
+  "freshNativeBackups": {
+    "pre": {
+      "sha256": "394c7423180eb8ac624ee542f6939aa7b45a399e3a615f26f7cde2e9424e8085",
+      "bytes": 23019,
+      "schemaVersion": 0
+    },
+    "post": {
+      "sha256": "d9182063882b93577f49b70e147b47f24c22cc3c386a90cd9d7f4e15587d0616",
+      "bytes": 270632,
+      "schemaVersion": 1
+    }
+  },
+  "graph": {
+    "labels": {
+      "BoundaryVersion": 70,
+      "CrimeCategory": 2,
+      "CrimeObservation": 252,
+      "DatasetRevision": 1,
+      "GraphSchema": 1,
+      "Jurisdiction": 36,
+      "PopulationObservation": 72,
+      "SourceRelease": 4
+    },
+    "relationships": {
+      "APPLIES_TO_BOUNDARY": 322,
+      "BELONGS_TO_RELEASE": 4,
+      "CLASSIFIED_AS": 252,
+      "DERIVED_FROM": 324,
+      "HAS_ACCEPTED_REVISION": 1,
+      "HAS_BOUNDARY_VERSION": 70,
+      "HAS_CRIME_OBSERVATION": 252,
+      "HAS_POPULATION_OBSERVATION": 72
+    },
+    "managedNodes": 438,
+    "managedRelationships": 1297,
+    "legacy": {
+      "states": 36,
+      "propertiesUnchanged": true,
+      "totals": {
+        "crime2020": 6601285,
+        "crime2021": 6096310,
+        "crime2022": 5824946,
+        "womenCrime": 445256
+      }
+    },
+    "complete": true,
+    "existingManagedNodes": 438,
+    "existingManagedRelationships": 1297,
+    "publishFrom": null,
+    "schema": {
+      "uniquenessConstraints": 13,
+      "periodIndexes": 2,
+      "requiredSchemaOnline": true
+    },
+    "role": "primary",
+    "activeRevisionId": "ci:revision:f112919415b1be7c92a73ef6a4bf071a",
+    "planSha256": "dde8af930d1a1173d7e2f5e29a3cf79e2d980219fb0147c4fce259014884f046"
+  },
+  "totalNodes": 474,
+  "totalRelationships": 1297,
+  "primaryContainsNoPost2022CrimeObservations": true,
+  "primaryContainsNoSyntheticFixtures": true,
+  "historicalMetrics": {
+    "averageChargesheetRate": null,
+    "averageCrimeRate": null,
+    "combinedHistoricalCrime": 18522541,
+    "coverage": {
+      "available": {
+        "crime2020": 36,
+        "crime2021": 36,
+        "crime2022": 36,
+        "population2022Persons": 36,
+        "womenCrime": 36
+      },
+      "complete": true,
+      "expected": 36,
+      "jurisdictions": 36
+    },
+    "derivedCrimeRate": 422.17707684056415,
+    "history": [
+      {
+        "name": "2020",
+        "unit": "registered cases",
+        "value": 6601285,
+        "year": 2020
+      },
+      {
+        "name": "2021",
+        "unit": "registered cases",
+        "value": 6096310,
+        "year": 2021
+      },
+      {
+        "name": "2022",
+        "unit": "registered cases",
+        "value": 5824946,
+        "year": 2022
+      }
+    ],
+    "limitations": [
+      "Repository reconciliation is not independent certification of official source accuracy.",
+      "Registered crimes are reported cases, not all actual crime incidence.",
+      "Historical coverage is 2020–2022; no current crime statistics are available."
+    ],
+    "metricNotes": {
+      "averageChargesheetRate": "National chargesheet denominator unavailable; state percentages are not averaged.",
+      "averageCrimeRate": "Unweighted state-rate average is not a national crime rate.",
+      "derivedCrimeRate": "2022 registered crimes / retained projected 2022 persons × 100000; not the source-published national rate."
+    },
+    "population2022Persons": 1379740000,
+    "referenceYear": 2022,
+    "source": "Retained historical NCRB-derived project dataset, reconciled during Phase 2",
+    "totalCrime": 5824946,
+    "totalWomenCrime": 445256
+  },
+  "experimentalModelSamples": {
+    "andhra pradesh": {
+      "classificationKind": "legacy-experimental",
+      "limitation": "Legacy experimental classification from historical 2020–2022 training assumptions; not validated future risk, predictive accuracy or individual criminality.",
+      "modelProbabilities": {
+        "High": 0.95,
+        "Low": 0.01,
+        "Medium": 0.04
+      },
+      "modelProbability": 0.95,
+      "modelSha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+      "name": "andhra pradesh",
+      "predictedTotalCrime": null,
+      "probabilityMeaning": "Classifier probability, not empirically validated predictive accuracy.",
+      "referencePeriod": "2020–2022",
+      "referenceYear": 2022,
+      "risk": "High",
+      "riskLevel": "High",
+      "riskScore": null,
+      "status": "experimental"
+    },
+    "delhi": {
+      "classificationKind": "legacy-experimental",
+      "limitation": "Legacy experimental classification from historical 2020–2022 training assumptions; not validated future risk, predictive accuracy or individual criminality.",
+      "modelProbabilities": {
+        "High": 0.84,
+        "Low": 0.1,
+        "Medium": 0.06
+      },
+      "modelProbability": 0.84,
+      "modelSha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+      "name": "delhi",
+      "predictedTotalCrime": null,
+      "probabilityMeaning": "Classifier probability, not empirically validated predictive accuracy.",
+      "referencePeriod": "2020–2022",
+      "referenceYear": 2022,
+      "risk": "High",
+      "riskLevel": "High",
+      "riskScore": null,
+      "status": "experimental"
+    },
+    "nagaland": {
+      "classificationKind": "legacy-experimental",
+      "limitation": "Legacy experimental classification from historical 2020–2022 training assumptions; not validated future risk, predictive accuracy or individual criminality.",
+      "modelProbabilities": {
+        "High": 0.0,
+        "Low": 0.99,
+        "Medium": 0.01
+      },
+      "modelProbability": 0.99,
+      "modelSha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+      "name": "nagaland",
+      "predictedTotalCrime": null,
+      "probabilityMeaning": "Classifier probability, not empirically validated predictive accuracy.",
+      "referencePeriod": "2020–2022",
+      "referenceYear": 2022,
+      "risk": "Low",
+      "riskLevel": "Low",
+      "riskScore": null,
+      "status": "experimental"
+    }
+  },
+  "primaryReadyStatus": 200
+}

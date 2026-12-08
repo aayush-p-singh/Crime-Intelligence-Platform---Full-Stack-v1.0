@@ -1,0 +1,13 @@
+{
+  "startupMechanism": "phase3/start.ps1",
+  "frontend": "http://127.0.0.1:5173",
+  "backend": "http://127.0.0.1:5000",
+  "databaseRole": "primary",
+  "readerMode": "temporal",
+  "readyStatus": "ready",
+  "primaryApiObserved": true,
+  "totalCrime": 5824946,
+  "genuineGraphAndSourceInspection": true,
+  "lazyGraphForceInitializationVerified": true,
+  "runtimeErrors": []
+}

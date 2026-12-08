@@ -1,0 +1,11 @@
+{
+  "archive": ".recovery-local/backups/phase4-logical-20261208T111856614446Z.zip",
+  "sha256": "04f3d54aed64f5a075fe91d3c4c883acbeeaeba71c8df6cd8a3a2f410464bcad",
+  "bytes": 1995430,
+  "membersVerified": 86,
+  "planSha256": "dde8af930d1a1173d7e2f5e29a3cf79e2d980219fb0147c4fce259014884f046",
+  "standaloneProtectedSourceReconstructionMatched": true,
+  "schemaVersion": 1,
+  "migrationVersion": "historical-temporal-1",
+  "reconstructedPlan": ".recovery-local\\phase4-logical-rehearsal-20261208T111856614446Z\\phase4\\artifacts\\temporal-plan.json"
+}

@@ -1,0 +1,5 @@
+{
+  "role": "test",
+  "running": false,
+  "graceful_shutdown": true
+}

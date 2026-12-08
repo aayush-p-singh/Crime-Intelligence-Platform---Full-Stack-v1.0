@@ -1,0 +1,298 @@
+[
+  {
+    "id": "ci:j:0001",
+    "canonicalName": "andhra pradesh",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0002",
+    "canonicalName": "arunachal pradesh",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0003",
+    "canonicalName": "assam",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0004",
+    "canonicalName": "bihar",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0005",
+    "canonicalName": "chhattisgarh",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0006",
+    "canonicalName": "goa",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0007",
+    "canonicalName": "gujarat",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0008",
+    "canonicalName": "haryana",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0009",
+    "canonicalName": "himachal pradesh",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0010",
+    "canonicalName": "jharkhand",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0011",
+    "canonicalName": "karnataka",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0012",
+    "canonicalName": "kerala",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0013",
+    "canonicalName": "madhya pradesh",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0014",
+    "canonicalName": "maharashtra",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0015",
+    "canonicalName": "manipur",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0016",
+    "canonicalName": "meghalaya",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0017",
+    "canonicalName": "mizoram",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0018",
+    "canonicalName": "nagaland",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0019",
+    "canonicalName": "odisha",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0020",
+    "canonicalName": "punjab",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0021",
+    "canonicalName": "rajasthan",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0022",
+    "canonicalName": "sikkim",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0023",
+    "canonicalName": "tamil nadu",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0024",
+    "canonicalName": "telangana",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0025",
+    "canonicalName": "tripura",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0026",
+    "canonicalName": "uttar pradesh",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0027",
+    "canonicalName": "uttarakhand",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0028",
+    "canonicalName": "west bengal",
+    "jurisdictionType": "state",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0029",
+    "canonicalName": "andaman & nicobar islands",
+    "jurisdictionType": "union-territory",
+    "countryId": "IN",
+    "aliases": [
+      "a&n islands",
+      "andaman and nicobar islands"
+    ],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0030",
+    "canonicalName": "chandigarh",
+    "jurisdictionType": "union-territory",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0031",
+    "canonicalName": "dadra & nagar haveli and daman & diu",
+    "jurisdictionType": "union-territory",
+    "countryId": "IN",
+    "aliases": [
+      "d&n haveli and daman & diu",
+      "dadra and nagar haveli and daman and diu"
+    ],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0032",
+    "canonicalName": "delhi",
+    "jurisdictionType": "union-territory",
+    "countryId": "IN",
+    "aliases": [
+      "nct of delhi"
+    ],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0033",
+    "canonicalName": "jammu & kashmir",
+    "jurisdictionType": "union-territory",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0034",
+    "canonicalName": "ladakh",
+    "jurisdictionType": "union-territory",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0035",
+    "canonicalName": "lakshadweep",
+    "jurisdictionType": "union-territory",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  },
+  {
+    "id": "ci:j:0036",
+    "canonicalName": "puducherry",
+    "jurisdictionType": "union-territory",
+    "countryId": "IN",
+    "aliases": [],
+    "identityStatus": "internal-curated-identity; official geographic code unverified"
+  }
+]

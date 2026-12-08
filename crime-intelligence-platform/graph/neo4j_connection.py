@@ -71,4 +71,5 @@ class Neo4jConnection:
 
 STATES_QUERY = "MATCH (s:State) RETURN properties(s) AS state ORDER BY s.name"
 RELATIONSHIPS_QUERY = "MATCH ()-[r]->() RETURN count(r) AS count"
-READ_QUERIES = frozenset({STATES_QUERY, RELATIONSHIPS_QUERY})
+from phase4.queries import READ_QUERIES as TEMPORAL_READ_QUERIES
+READ_QUERIES = frozenset({STATES_QUERY, RELATIONSHIPS_QUERY}) | TEMPORAL_READ_QUERIES

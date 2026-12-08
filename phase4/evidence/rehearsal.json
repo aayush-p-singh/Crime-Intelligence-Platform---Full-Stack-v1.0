@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "allRequiredChecksPassed": true,
+  "planSha256": "dde8af930d1a1173d7e2f5e29a3cf79e2d980219fb0147c4fce259014884f046",
+  "backendTests": {
+    "passed": 162,
+    "failed": 0,
+    "skipped": 0
+  },
+  "staging": {
+    "labels": {
+      "BoundaryVersion": 70,
+      "CrimeCategory": 2,
+      "CrimeObservation": 252,
+      "DatasetRevision": 1,
+      "GraphSchema": 1,
+      "Jurisdiction": 36,
+      "PopulationObservation": 72,
+      "SourceRelease": 4
+    },
+    "relationships": {
+      "APPLIES_TO_BOUNDARY": 322,
+      "BELONGS_TO_RELEASE": 4,
+      "CLASSIFIED_AS": 252,
+      "DERIVED_FROM": 324,
+      "HAS_ACCEPTED_REVISION": 1,
+      "HAS_BOUNDARY_VERSION": 70,
+      "HAS_CRIME_OBSERVATION": 252,
+      "HAS_POPULATION_OBSERVATION": 72
+    },
+    "managedNodes": 438,
+    "managedRelationships": 1297,
+    "legacy": {
+      "states": 36,
+      "propertiesUnchanged": true,
+      "totals": {
+        "crime2020": 6601285,
+        "crime2021": 6096310,
+        "crime2022": 5824946,
+        "womenCrime": 445256
+      }
+    },
+    "complete": true,
+    "existingManagedNodes": 438,
+    "existingManagedRelationships": 1297,
+    "publishFrom": null,
+    "schema": {
+      "uniquenessConstraints": 13,
+      "periodIndexes": 2,
+      "requiredSchemaOnline": true
+    },
+    "role": "staging",
+    "activeRevisionId": "ci:revision:f112919415b1be7c92a73ef6a4bf071a",
+    "planSha256": "dde8af930d1a1173d7e2f5e29a3cf79e2d980219fb0147c4fce259014884f046"
+  },
+  "transactionAndInterruptedRecoveryVerified": true,
+  "idempotencyVerified": true,
+  "conflictsAndInvalidPlansRejected": true,
+  "extraYearAndRevisionFixtureIsolated": true,
+  "logicalReconstructionVerified": true,
+  "explicitReaderRollbackVerified": true,
+  "primaryBefore": {
+    "nodes": 36,
+    "relationships": 0,
+    "totals": {
+      "crime2020": 6601285,
+      "crime2021": 6096310,
+      "crime2022": 5824946,
+      "womenCrime": 445256
+    },
+    "field_by_field_match": true,
+    "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64",
+    "constraint_verified": true,
+    "instance_role": "primary"
+  }
+}

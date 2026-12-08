@@ -1,0 +1,6 @@
+{
+  "transactionFailureRolledBack": true,
+  "knownPartialImportResumed": true,
+  "readerRefusedUnpublishedGraph": true,
+  "isolatedRollbackPreservedLegacyStates": true
+}

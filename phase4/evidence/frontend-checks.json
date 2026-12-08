@@ -1,0 +1,19 @@
+{
+  "node": "v24.14.0",
+  "unitTests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "typescriptExitCode": 0,
+  "productionBuildExitCode": 0,
+  "eslint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 29,
+    "baselineWarnings": 29,
+    "change": 0
+  },
+  "prettierChangedGraphRouteExitCode": 0,
+  "finalLazyGraphInitializationVerifiedOnPrimary": true
+}

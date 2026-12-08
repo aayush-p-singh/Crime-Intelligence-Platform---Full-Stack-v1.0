@@ -23,6 +23,7 @@ class ApplicationConfig:
     external_ai_enabled: bool = False
     origins: tuple = ("http://127.0.0.1:5173", "http://localhost:5173")
     request_limit: int = 20
+    reader_mode: str = "legacy"
 
     @classmethod
     def from_env(cls):
@@ -36,16 +37,20 @@ class ApplicationConfig:
                    query_timeout=float(os.getenv("CIP_QUERY_TIMEOUT", "10")), connection_timeout=float(os.getenv("CIP_CONNECTION_TIMEOUT", "3")),
                    auth_url=os.getenv("SUPABASE_URL") or auth.get("url"),
                    auth_public_key=os.getenv("SUPABASE_PUBLISHABLE_KEY") or auth.get("public_key"),
-                   external_ai_enabled=os.getenv("CIP_ENABLE_EXTERNAL_AI") == "true")
+                   external_ai_enabled=os.getenv("CIP_ENABLE_EXTERNAL_AI") == "true",
+                   reader_mode=os.getenv("CIP_READER_MODE", "legacy"))
 
     def database_target(self):
         from recovery.graph import read_config
         if self.environment not in {"development", "test"}:
             raise ValueError("Phase 3 only connects to isolated development/test databases")
+        if self.reader_mode not in {"legacy", "temporal"}:
+            raise ValueError("Explicit valid reader mode is required")
         if not self.recovery_config_path or not 0 < self.query_timeout <= 30 or not 0 < self.connection_timeout <= 10:
             raise ValueError("Explicit valid recovery database configuration is required")
         target = read_config(self.recovery_config_path)
-        if target["role"] != ("test" if self.environment == "test" else "primary"):
+        allowed = {"test", "temporal-test"} if self.environment == "test" else {"primary"}
+        if target["role"] not in allowed:
             raise ValueError("Application database role does not match environment")
         return target
 

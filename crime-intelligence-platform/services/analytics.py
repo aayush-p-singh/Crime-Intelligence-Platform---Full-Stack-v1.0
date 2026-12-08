@@ -35,8 +35,20 @@ class AnalyticsService:
     def __init__(self, database):
         self.database = database
 
+    @property
+    def reader_mode(self):
+        return getattr(getattr(self.database, "config", None), "reader_mode", "legacy")
+
+    def temporal_reader(self):
+        from phase4.reader import TemporalReader
+        return TemporalReader(self.database)
+
     def states(self):
-        states = [self.serialize(row["state"]) for row in self.database.run_query(STATES_QUERY)]
+        try:
+            raw = self.temporal_reader().compatibility_states() if self.reader_mode == "temporal" else [row["state"] for row in self.database.run_query(STATES_QUERY)]
+        except ValueError:
+            raise APIError("TEMPORAL_GRAPH_INVALID", "Accepted temporal evidence is unavailable or incomplete.", 503) from None
+        states = [self.serialize(record) for record in raw]
         names = [row["name"] for row in states]
         if len(names) != 36 or set(names) != set(EXPECTED_NAMES):
             raise APIError("INCOMPLETE_HISTORICAL_BASELINE", "Historical jurisdiction coverage is incomplete.", 503)
@@ -104,13 +116,20 @@ class AnalyticsService:
                 sorted((s for s in self.states() if s[metric] is not None), key=lambda s: (-s[metric], s["name"]))[:limit]]
 
     def graph(self, state):
+        if self.reader_mode == "temporal":
+            self.state(state)  # Same public jurisdiction validation and availability semantics.
+            try:
+                return self.temporal_reader().graph(state)
+            except ValueError:
+                raise APIError("TEMPORAL_GRAPH_INVALID", "Temporal graph neighborhood unavailable.", 503) from None
         record = self.state(state)
         count = self.database.run_query(RELATIONSHIPS_QUERY)[0]["count"]
         if count != 0:
-            raise APIError("UNEXPECTED_GRAPH_RELATIONSHIPS", "Stored graph differs from recovered baseline.", 503)
+            from phase4.graph import verify_compatible
+            verify_compatible(self.database.config.recovery_config_path, reader_mode='legacy')
         return {"nodes": [{"id": record["name"], "label": record["name"].title(), "group": "State", "type": "stored-jurisdiction", **record}],
-                "links": [], "persistedRelationshipCount": 0, "representation": "stored-state-node",
-                "notice": "The recovered database contains 36 State nodes and zero persisted relationships."}
+                "links": [], "persistedRelationshipCount": count, "representation": "stored-state-node", "readerMode": "legacy",
+                "notice": "The recovered database contains 36 State nodes and zero persisted relationships." if count == 0 else f"Legacy State projection selected; no links displayed. The database contains {count} additional persisted relationships, not validated by this legacy projection. Select temporal reader to validate and inspect statistical/provenance links."}
 
     def report(self, names=None):
         if names is None:

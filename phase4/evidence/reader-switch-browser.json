@@ -1,0 +1,16 @@
+[
+  {
+    "readerMode": "legacy",
+    "totalCrime": 5824946,
+    "graphLinks": 0,
+    "authRequired": true,
+    "runtimeErrors": []
+  },
+  {
+    "readerMode": "temporal",
+    "totalCrime": 5824946,
+    "graphLinks": 40,
+    "authRequired": true,
+    "runtimeErrors": []
+  }
+]

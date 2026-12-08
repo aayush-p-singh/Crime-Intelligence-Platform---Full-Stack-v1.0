@@ -1,0 +1,22 @@
+{
+  "phase": 4,
+  "schemaVersion": 0,
+  "migrationVersion": null,
+  "legacyStates": 36,
+  "relationships": 0,
+  "archive": ".recovery-local/backups/native-primary-20261208T100545104781Z/neo4j.dump",
+  "manifest": ".recovery-local/backups/native-primary-20261208T100545104781Z/manifest.json",
+  "sha256": "394c7423180eb8ac624ee542f6939aa7b45a399e3a615f26f7cde2e9424e8085",
+  "bytes": 23019,
+  "formatVersion": 1,
+  "neo4jVersion": "5.26.34",
+  "database": "neo4j",
+  "graphSchemaVersion": 0,
+  "stage": "pre",
+  "reconciliation": {
+    "crime2020": 6601285,
+    "crime2021": 6096310,
+    "crime2022": 5824946,
+    "womenCrime": 445256
+  }
+}

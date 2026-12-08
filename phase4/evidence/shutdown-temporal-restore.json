@@ -1,0 +1,5 @@
+{
+  "role": "temporal-restore",
+  "running": false,
+  "graceful_shutdown": true
+}

@@ -64,7 +64,11 @@ class CrimeOfficer:
             raise APIError("INVALID_MESSAGE", "Message must contain 1–2000 characters.")
         session = self.store.session(user_id, conversation_id)
         with session["lock"]:
-            return self._answer(message.strip(), session, conversation_id)
+            result = self._answer(message.strip(), session, conversation_id)
+            result['evidence']['readerMode'] = self.analytics.reader_mode
+            if self.analytics.reader_mode == 'temporal':
+                result['evidence']['acceptedRevisionId'] = self.analytics.temporal_reader().active()['revision']['id']
+            return result
 
     def _answer(self, message, session, conversation_id):
         text = message.lower()

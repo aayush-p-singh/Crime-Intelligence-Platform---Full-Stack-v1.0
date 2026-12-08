@@ -1,0 +1,5 @@
+{
+  "role": "staging",
+  "running": false,
+  "graceful_shutdown": true
+}

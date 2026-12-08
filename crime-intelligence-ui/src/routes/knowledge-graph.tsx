@@ -22,6 +22,7 @@ import {
   Link as LinkIcon,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import type { ForceGraphMethods } from "react-force-graph-2d";
 
 // --- Safe Client-Side Graph Loader ---
 function ClientSideForceGraph(props: any) {
@@ -50,19 +51,38 @@ function ClientSideForceGraph(props: any) {
 // --- Theme Constants ---
 const NODE_COLORS: Record<string, string> = {
   State: "#0891b2", // Cyan/Blue
+  Jurisdiction: "#0891b2",
+  CrimeObservation: "#0891b2",
+  PopulationObservation: "#64748b",
+  CrimeCategory: "#0891b2",
+  BoundaryVersion: "#64748b",
+  SourceRelease: "#64748b",
+  DatasetRevision: "#64748b",
   Unknown: "#64748b", // Slate
 };
 
 const NODE_SIZES: Record<string, number> = {
   State: 20,
-  Metric: 12,
-  AI: 14,
+  Jurisdiction: 20,
+  CrimeObservation: 12,
+  PopulationObservation: 12,
+  CrimeCategory: 14,
+  BoundaryVersion: 12,
+  SourceRelease: 14,
+  DatasetRevision: 14,
   Unknown: 10,
 };
 
 // --- Main Route Component ---
 function KnowledgeGraphComponent() {
   const fgRef = useRef<any>(null);
+  const attachGraph = useCallback((instance: ForceGraphMethods | null) => {
+    fgRef.current = instance;
+    // The lazy canvas may attach after the graph-data effect already ran.
+    // Apply the existing spacing when the real instance becomes available.
+    instance?.d3Force("charge")?.strength(-100);
+    instance?.d3Force("link")?.distance(100);
+  }, []);
   const containerRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
   const [selectedState, setSelectedState] = useState<string>("");
@@ -214,7 +234,7 @@ function KnowledgeGraphComponent() {
       }
 
       // Display labels prominently to fill empty space and provide immediate context
-      const isStateNode = node.group === "State";
+      const isStateNode = node.group === "State" || node.group === "Jurisdiction";
       const showLabel = isStateNode || isSelected || isHovered || !activeNode || isNeighbor;
       if (showLabel && !isDimmed) {
         const fontSize = isStateNode
@@ -249,7 +269,7 @@ function KnowledgeGraphComponent() {
   return (
     <AppShell
       title="Entity Network"
-      subtitle="Knowledge graph visualization of interconnected intelligence vectors."
+      subtitle="Historical statistical observations, geography and source lineage."
     >
       <div className="h-[calc(100vh-100px)] w-full flex flex-col pb-4 max-w-[1800px] mx-auto animate-in fade-in duration-500">
         {/* Controls Header */}
@@ -284,6 +304,29 @@ function KnowledgeGraphComponent() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
+            {searchQuery && filteredNodes.length > 0 && (
+              <div
+                role="listbox"
+                aria-label="Matching graph entities"
+                className="absolute top-full left-0 right-0 mt-1 bg-white border border-black/[0.08] rounded-lg shadow-sm max-h-64 overflow-auto z-30"
+              >
+                {filteredNodes.slice(0, 8).map((node) => (
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={selectedNode?.id === node.id}
+                    key={node.id}
+                    className="block w-full text-left px-3 py-2 text-xs text-[#111] hover:bg-black/[0.03]"
+                    onClick={() => {
+                      setSelectedNode(node);
+                      setSearchQuery("");
+                    }}
+                  >
+                    {node.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -313,10 +356,11 @@ function KnowledgeGraphComponent() {
               graphData && (
                 <div ref={containerRef} className="flex-1 w-full h-full cursor-crosshair">
                   <ClientSideForceGraph
-                    ref={fgRef}
+                    ref={attachGraph}
                     width={dimensions.width}
                     height={dimensions.height}
                     graphData={graphData}
+                    linkLabel={(link: GraphLink) => link.type}
                     nodeId="id"
                     nodeRelSize={6}
                     nodeCanvasObject={paintNode}
@@ -388,10 +432,11 @@ function KnowledgeGraphComponent() {
               <span className="text-[10px] text-[#888] font-mono font-bold uppercase tracking-[0.2em] mb-1 flex items-center">
                 <Layers className="h-3 w-3 mr-1.5 opacity-70" /> Taxonomy
               </span>
-              <div className="flex gap-4">
+              <div className="flex flex-wrap gap-4 max-w-[480px]">
                 {Object.entries(NODE_COLORS).map(
                   ([group, color]) =>
-                    group !== "Unknown" && (
+                    group !== "Unknown" &&
+                    graphData?.nodes.some((node) => node.group === group) && (
                       <div key={group} className="flex items-center gap-2">
                         <div
                           className="w-2.5 h-2.5 rounded-full border border-white/20"

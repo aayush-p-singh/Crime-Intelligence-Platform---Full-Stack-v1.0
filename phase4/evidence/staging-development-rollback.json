@@ -1,0 +1,13 @@
+{
+  "scope": "Exact verified first rehearsal plan IDs only; added revision coverage manifest before any primary migration",
+  "legacy": {
+    "states": 36,
+    "propertiesUnchanged": true,
+    "totals": {
+      "crime2020": 6601285,
+      "crime2021": 6096310,
+      "crime2022": 5824946,
+      "womenCrime": 445256
+    }
+  }
+}

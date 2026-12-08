@@ -1,0 +1,38 @@
+{
+  "results": [
+    {
+      "scope": "national",
+      "pages": 9,
+      "bytes": 44110,
+      "matchedDatabaseCounts": true,
+      "matchedAllStateRows": true,
+      "limitationsPresent": true,
+      "sha256": "5e9e973c44ce3a548af62c0f6409f885739d25ba029002071f5069d8df2918d0"
+    },
+    {
+      "scope": "delhi",
+      "pages": 2,
+      "bytes": 8469,
+      "matchedDatabaseCounts": true,
+      "matchedAllStateRows": true,
+      "limitationsPresent": true,
+      "sha256": "6325ed303802841d814539cf9fde2ffebee72b3ee88710b7dd4f16f691af93c9"
+    },
+    {
+      "scope": "comparison",
+      "pages": 3,
+      "bytes": 9805,
+      "matchedDatabaseCounts": true,
+      "matchedAllStateRows": true,
+      "limitationsPresent": true,
+      "sha256": "74fea5af73eafc2f8ba0fa272ed55a1c76a288a1eaf7b46c72c994db8e631411"
+    }
+  ],
+  "visualReview": {
+    "pagesRenderedAndInspected": 14,
+    "allThreeScopesReviewed": true,
+    "renderer": "Poppler pdftoppm",
+    "clippingOrOverlapObserved": false,
+    "fontFallbackNotices": "Symbol/ArialUnicode; inspected Latin report text renders correctly"
+  }
+}

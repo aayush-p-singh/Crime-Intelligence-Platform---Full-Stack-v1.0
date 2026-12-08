@@ -1,0 +1,5 @@
+{
+  "role": "temporal-test",
+  "running": false,
+  "graceful_shutdown": true
+}
