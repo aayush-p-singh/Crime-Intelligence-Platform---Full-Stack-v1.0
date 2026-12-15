@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "../components/AppShell";
 import { ArchitecturalBackground } from "../components/ArchitecturalBackground";
+import { PopulationClockCard } from "../components/PopulationClock";
 import { api } from "../lib/api";
 
 // --- Animated Counter ---
@@ -372,7 +373,8 @@ function HomeComponent() {
           </motion.div>
 
           {/* Live Intelligence Metrics */}
-          <div className="mt-12 mb-24">
+          <div className="mt-12 mb-24 space-y-6">
+            <PopulationClockCard scope="national" />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <MetricBox
                 title={`Registered Crimes (${historical?.referenceYear ?? "?"})`}

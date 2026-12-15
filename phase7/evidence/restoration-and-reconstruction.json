@@ -1,0 +1,266 @@
+{
+  "timestamp": "2026-12-15T12:00:00+00:00",
+  "primary": {
+    "mohfwNational": 1434271717.1634,
+    "unWppNational": 1482387818.1467,
+    "maharashtra": 129964525.1104
+  },
+  "nativeRestore": {
+    "role": "phase7-restore",
+    "verifyPhase4": {
+      "readerAvailable": "temporal",
+      "temporal": {
+        "labels": {
+          "BoundaryVersion": 106,
+          "CrimeCategory": 14,
+          "CrimeObservation": 1476,
+          "DatasetRevision": 2,
+          "GraphSchema": 2,
+          "Jurisdiction": 36,
+          "PopulationObservation": 180,
+          "SourceRelease": 11
+        },
+        "relationships": {
+          "APPLIES_TO_BOUNDARY": 1652,
+          "BELONGS_TO_RELEASE": 15,
+          "CLASSIFIED_AS": 1476,
+          "DERIVED_FROM": 1656,
+          "HAS_ACCEPTED_REVISION": 2,
+          "HAS_BOUNDARY_VERSION": 106,
+          "HAS_CRIME_OBSERVATION": 1476,
+          "HAS_POPULATION_OBSERVATION": 180,
+          "SUPERSEDES": 1
+        },
+        "managedNodes": 1827,
+        "managedRelationships": 6564,
+        "legacy": {
+          "states": 36,
+          "propertiesUnchanged": true,
+          "totals": {
+            "crime2020": 6601285,
+            "crime2021": 6096310,
+            "crime2022": 5824946,
+            "womenCrime": 445256
+          }
+        },
+        "complete": true,
+        "existingManagedNodes": 1827,
+        "existingManagedRelationships": 6564,
+        "publishFrom": null,
+        "stage": "published",
+        "schema": {
+          "uniquenessConstraints": 13,
+          "periodIndexes": 2,
+          "requiredSchemaOnline": true
+        },
+        "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+        "acceptedRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+        "totalNodes": 1863,
+        "role": "phase7-restore"
+      },
+      "demographic": {
+        "complete": true,
+        "managedDemographicNodes": 2984,
+        "managedDemographicRelationships": 11799,
+        "publishFrom": null,
+        "schema": {
+          "constraints": 1,
+          "indexes": 2,
+          "online": true
+        },
+        "acceptedDemographicRevisionId": "ci7:revision:66803a711029a291f28f254253641bb1",
+        "planSha256": "471cc864ff561316426180cb8e88ed6abf668f8ce0cd56dd19f8925ad3cd71f5",
+        "role": "phase7-restore"
+      }
+    },
+    "verifyPhase7": {
+      "complete": true,
+      "managedDemographicNodes": 2984,
+      "managedDemographicRelationships": 11799,
+      "publishFrom": null,
+      "schema": {
+        "constraints": 1,
+        "indexes": 2,
+        "online": true
+      },
+      "acceptedDemographicRevisionId": "ci7:revision:66803a711029a291f28f254253641bb1",
+      "planSha256": "471cc864ff561316426180cb8e88ed6abf668f8ce0cd56dd19f8925ad3cd71f5",
+      "role": "phase7-restore"
+    },
+    "mohfwNational": 1434271717.1634,
+    "unWppNational": 1482387818.1467,
+    "maharashtra": 129964525.1104
+  },
+  "logicalReconstruct": {
+    "role": "phase7-logical",
+    "crime": {
+      "nativeDumpUsed": false,
+      "standalonePackagedCodeVerified": true,
+      "membersVerified": 388,
+      "graph": {
+        "labels": {
+          "BoundaryVersion": 106,
+          "CrimeCategory": 14,
+          "CrimeObservation": 1476,
+          "DatasetRevision": 2,
+          "GraphSchema": 2,
+          "Jurisdiction": 36,
+          "PopulationObservation": 180,
+          "SourceRelease": 11
+        },
+        "relationships": {
+          "APPLIES_TO_BOUNDARY": 1652,
+          "BELONGS_TO_RELEASE": 15,
+          "CLASSIFIED_AS": 1476,
+          "DERIVED_FROM": 1656,
+          "HAS_ACCEPTED_REVISION": 2,
+          "HAS_BOUNDARY_VERSION": 106,
+          "HAS_CRIME_OBSERVATION": 1476,
+          "HAS_POPULATION_OBSERVATION": 180,
+          "SUPERSEDES": 1
+        },
+        "managedNodes": 1827,
+        "managedRelationships": 6564,
+        "legacy": {
+          "states": 36,
+          "propertiesUnchanged": true,
+          "totals": {
+            "crime2020": 6601285,
+            "crime2021": 6096310,
+            "crime2022": 5824946,
+            "womenCrime": 445256
+          }
+        },
+        "complete": true,
+        "existingManagedNodes": 1827,
+        "existingManagedRelationships": 6564,
+        "publishFrom": null,
+        "schema": {
+          "uniquenessConstraints": 13,
+          "periodIndexes": 2,
+          "requiredSchemaOnline": true
+        },
+        "acceptedRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+        "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+        "totalNodes": 1863
+      }
+    },
+    "demographic": {
+      "mode": "apply",
+      "writes": true,
+      "role": "phase7-logical",
+      "planSha256": "471cc864ff561316426180cb8e88ed6abf668f8ce0cd56dd19f8925ad3cd71f5",
+      "demographicRevisionId": "ci7:revision:66803a711029a291f28f254253641bb1",
+      "before": {
+        "complete": false,
+        "managedDemographicNodes": 0,
+        "managedDemographicRelationships": 0,
+        "publishFrom": null
+      },
+      "idempotent": false,
+      "stage": "published",
+      "after": {
+        "complete": true,
+        "managedDemographicNodes": 2984,
+        "managedDemographicRelationships": 11799,
+        "publishFrom": null
+      }
+    },
+    "verifyPhase4": {
+      "readerAvailable": "temporal",
+      "temporal": {
+        "labels": {
+          "BoundaryVersion": 106,
+          "CrimeCategory": 14,
+          "CrimeObservation": 1476,
+          "DatasetRevision": 2,
+          "GraphSchema": 2,
+          "Jurisdiction": 36,
+          "PopulationObservation": 180,
+          "SourceRelease": 11
+        },
+        "relationships": {
+          "APPLIES_TO_BOUNDARY": 1652,
+          "BELONGS_TO_RELEASE": 15,
+          "CLASSIFIED_AS": 1476,
+          "DERIVED_FROM": 1656,
+          "HAS_ACCEPTED_REVISION": 2,
+          "HAS_BOUNDARY_VERSION": 106,
+          "HAS_CRIME_OBSERVATION": 1476,
+          "HAS_POPULATION_OBSERVATION": 180,
+          "SUPERSEDES": 1
+        },
+        "managedNodes": 1827,
+        "managedRelationships": 6564,
+        "legacy": {
+          "states": 36,
+          "propertiesUnchanged": true,
+          "totals": {
+            "crime2020": 6601285,
+            "crime2021": 6096310,
+            "crime2022": 5824946,
+            "womenCrime": 445256
+          }
+        },
+        "complete": true,
+        "existingManagedNodes": 1827,
+        "existingManagedRelationships": 6564,
+        "publishFrom": null,
+        "stage": "published",
+        "schema": {
+          "uniquenessConstraints": 13,
+          "periodIndexes": 2,
+          "requiredSchemaOnline": true
+        },
+        "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+        "acceptedRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+        "totalNodes": 1863,
+        "role": "phase7-logical"
+      },
+      "demographic": {
+        "complete": true,
+        "managedDemographicNodes": 2984,
+        "managedDemographicRelationships": 11799,
+        "publishFrom": null,
+        "schema": {
+          "constraints": 1,
+          "indexes": 2,
+          "online": true
+        },
+        "acceptedDemographicRevisionId": "ci7:revision:66803a711029a291f28f254253641bb1",
+        "planSha256": "471cc864ff561316426180cb8e88ed6abf668f8ce0cd56dd19f8925ad3cd71f5",
+        "role": "phase7-logical"
+      }
+    },
+    "verifyPhase7": {
+      "complete": true,
+      "managedDemographicNodes": 2984,
+      "managedDemographicRelationships": 11799,
+      "publishFrom": null,
+      "schema": {
+        "constraints": 1,
+        "indexes": 2,
+        "online": true
+      },
+      "acceptedDemographicRevisionId": "ci7:revision:66803a711029a291f28f254253641bb1",
+      "planSha256": "471cc864ff561316426180cb8e88ed6abf668f8ce0cd56dd19f8925ad3cd71f5",
+      "role": "phase7-logical"
+    },
+    "mohfwNational": 1434271717.1634,
+    "unWppNational": 1482387818.1467,
+    "maharashtra": 129964525.1104
+  },
+  "primaryDryRunAfterPublication": {
+    "mode": "dry-run",
+    "writes": false,
+    "role": "primary",
+    "planSha256": "471cc864ff561316426180cb8e88ed6abf668f8ce0cd56dd19f8925ad3cd71f5",
+    "demographicRevisionId": "ci7:revision:66803a711029a291f28f254253641bb1",
+    "before": {
+      "complete": true,
+      "managedDemographicNodes": 2984,
+      "managedDemographicRelationships": 11799,
+      "publishFrom": null
+    }
+  }
+}

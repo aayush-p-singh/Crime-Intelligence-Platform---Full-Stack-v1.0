@@ -20,7 +20,8 @@ def package(state, plan):
         for name in z.namelist():
             if name!='phase5-logical-manifest.json':payload[name]=z.read(name)
     # Refresh project-owned code, including the CADE delta. Never include env/runtime state.
-    for folder in ('recovery','phase3','phase4','phase5','phase6','crime-intelligence-platform','crime-intelligence-ui/src'):
+    for folder in ('recovery','phase3','phase4','phase5','phase6','phase7','crime-intelligence-platform','crime-intelligence-ui/src'):
+        if not (ROOT/folder).exists():continue
         for p in (ROOT/folder).rglob('*'):
             if p.is_file() and p.suffix in ('.py','.ps1','.java','.json','.md','.in','.lock','.cypher','.tsx','.ts','.cjs') and not any(s in ('.venv','__pycache__','node_modules','evidence','logs') for s in p.parts):
                 payload[p.relative_to(ROOT).as_posix()]=p.read_bytes()
@@ -62,7 +63,7 @@ def reconstruct(archive, expected, config_path, *, home):
     from phase6.graph import bootstrap,target
     from recovery.graph import run_loader
     manifest=verify_package(archive,expected)
-    if target(config_path)['role']!='cade-logical':raise ValueError('Dedicated empty logical role required')
+    if target(config_path)['role'] not in ('cade-logical', 'phase7-logical'):raise ValueError('Dedicated empty logical role required')
     destination=Path(home)/('reconstructed-'+timestamp());destination.mkdir()
     with zipfile.ZipFile(archive) as z:
         for name in z.namelist():

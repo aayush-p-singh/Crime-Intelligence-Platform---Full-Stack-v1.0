@@ -1,0 +1,81 @@
+{
+  "collected": 14,
+  "exitCode": 0,
+  "passed": 14,
+  "failed": 0,
+  "skipped": 0,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "phase7/tests/test_acquisition_and_extraction.py::test_trusted_hosts_and_signatures",
+      "outcome": "passed",
+      "seconds": 0.0012
+    },
+    {
+      "test": "phase7/tests/test_acquisition_and_extraction.py::test_mohfw_and_un_wpp_extraction_and_reconciliation",
+      "outcome": "passed",
+      "seconds": 5.1132
+    },
+    {
+      "test": "phase7/tests/test_acquisition_and_extraction.py::test_deterministic_plan_counts_and_validation",
+      "outcome": "passed",
+      "seconds": 0.8802
+    },
+    {
+      "test": "phase7/tests/test_api_and_cio.py::test_population_endpoints_and_coverage_qualifications",
+      "outcome": "passed",
+      "seconds": 3.5334
+    },
+    {
+      "test": "phase7/tests/test_api_and_cio.py::test_historical_crime_denominators_unchanged",
+      "outcome": "passed",
+      "seconds": 2.729
+    },
+    {
+      "test": "phase7/tests/test_api_and_cio.py::test_cio_distinguishes_census_current_estimate_future_and_unsupported",
+      "outcome": "passed",
+      "seconds": 1.3496
+    },
+    {
+      "test": "phase7/tests/test_graph_and_cade.py::test_dry_run_failure_publish_idempotency_and_preservation",
+      "outcome": "passed",
+      "seconds": 24.7145
+    },
+    {
+      "test": "phase7/tests/test_graph_and_cade.py::test_primary_rejects_synthetic_and_cleanup_prohibited",
+      "outcome": "passed",
+      "seconds": 0.9611
+    },
+    {
+      "test": "phase7/tests/test_graph_and_cade.py::test_demographic_successor_and_rollback",
+      "outcome": "passed",
+      "seconds": 33.701
+    },
+    {
+      "test": "phase7/tests/test_graph_and_cade.py::test_cade_demographic_scheduling_unchanged_changed_and_quarantine",
+      "outcome": "passed",
+      "seconds": 19.4801
+    },
+    {
+      "test": "phase7/tests/test_model.py::test_exact_endpoints_and_midpoint",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase7/tests/test_model.py::test_timezone_equivalence_and_determinism",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "phase7/tests/test_model.py::test_zero_and_negative_growth_and_continuity",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "phase7/tests/test_model.py::test_out_of_coverage_refuses_extrapolation",
+      "outcome": "passed",
+      "seconds": 0.0003
+    }
+  ]
+}

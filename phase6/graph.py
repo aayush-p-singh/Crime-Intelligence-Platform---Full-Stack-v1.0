@@ -17,7 +17,7 @@ from phase6.state import LOCAL
 
 def target(path):
     config=read_config(path)
-    if config['role'] not in ('primary','cade-test','cade-rehearsal','cade-restore','cade-logical') or config_for_role(config['role'])[1]!=config:
+    if config['role'] not in ('primary','cade-test','cade-rehearsal','cade-restore','cade-logical','phase7-restore','phase7-logical') or config_for_role(config['role'])[1]!=config:
         raise ValueError('CADE target enrollment rejected')
     return config
 
@@ -101,7 +101,7 @@ def transact(config_path, base, plan, *, check=lambda:None, rehearsal=False, fai
 def bootstrap(config_path, plan, *, home=LOCAL):
     """Logical reconstruction into an EMPTY isolated temporal graph; never primary."""
     config=target(config_path)
-    if config['role'] not in ('cade-test','cade-rehearsal','cade-logical'):
+    if config['role'] not in ('cade-test','cade-rehearsal','cade-logical','phase7-logical'):
         raise ValueError('Logical reconstruction requires an isolated target')
     with connect(config) as driver,driver.session(database='neo4j') as session:
         verify_identity(session,config);legacy_integrity(session)

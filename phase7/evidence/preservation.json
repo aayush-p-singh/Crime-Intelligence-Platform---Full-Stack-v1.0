@@ -1,0 +1,74 @@
+{
+  "protectedOriginals": {
+    "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+    "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+    "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+    "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+    "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+    "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+  },
+  "verifiedNativeArchivesCount": 11,
+  "verifiedNativeArchives": [
+    {
+      "archive": ".recovery-local/backups/native-cade-test-20261215T163742844341Z/neo4j.dump",
+      "sha256": "401cc0620220f5ef4a520fb2ba9b35da729c3f6bc6aae3f7462203f0857c1cef"
+    },
+    {
+      "archive": ".recovery-local/backups/native-cade-test-20261215T164007335720Z/neo4j.dump",
+      "sha256": "f3701845b841102509728b9e582682071e986ac51edcdb6ac4a1be3d6906dfc5"
+    },
+    {
+      "archive": ".recovery-local/backups/native-cade-test-20261215T164214620367Z/neo4j.dump",
+      "sha256": "c550eaa96041a3fe03cd31c550df21c95c84e84fb2c97a4385ce1e741a5a86be"
+    },
+    {
+      "archive": ".recovery-local/backups/native-cade-test-20261215T170000140904Z/neo4j.dump",
+      "sha256": "7168090a3c56cd8f20dee689e14a030afd21042fd137de03a6a72b3117ea26fd"
+    },
+    {
+      "archive": ".recovery-local/backups/native-primary-20261207T193746009654Z/neo4j.dump",
+      "sha256": "bd416cec438e133505cc783ef2c7fa8823111f586fc8a7686e37f5c0201640b0"
+    },
+    {
+      "archive": ".recovery-local/backups/native-primary-20261208T100545104781Z/neo4j.dump",
+      "sha256": "394c7423180eb8ac624ee542f6939aa7b45a399e3a615f26f7cde2e9424e8085"
+    },
+    {
+      "archive": ".recovery-local/backups/native-primary-20261208T104810593969Z/neo4j.dump",
+      "sha256": "d9182063882b93577f49b70e147b47f24c22cc3c386a90cd9d7f4e15587d0616"
+    },
+    {
+      "archive": ".recovery-local/backups/native-primary-20261215T131547593559Z/neo4j.dump",
+      "sha256": "735edaff5a53cf8ae30f6b1d31bd27296edaf043156444923ea1c63bb4f40f27"
+    },
+    {
+      "archive": ".recovery-local/backups/native-primary-20261215T140227250513Z/neo4j.dump",
+      "sha256": "e8d2e0b155453a48e11c5b07fb7ff44040a3d72e09a3d22a8fc259225227c3bd"
+    },
+    {
+      "archive": ".recovery-local/backups/native-primary-20261215T185832582709Z/neo4j.dump",
+      "sha256": "37a24f2507bc885a6755d7828e2ae84fb36be245de7259d978908c98174c33b3"
+    },
+    {
+      "archive": ".recovery-local/backups/native-primary-20261215T190021089616Z/neo4j.dump",
+      "sha256": "41217ce255e6a9556a2517994889c7e01071bca79080f9fbaefe867418334e71"
+    }
+  ],
+  "secretScanHits": [],
+  "acquiredSources": [
+    {
+      "id": "mohfw-ncp-2011-2036",
+      "sha256": "bf867a344d5eead958235dd03c75a3fc2a39187072f6ddedcbab3cc3720e8417",
+      "bytes": 21818044,
+      "retrievedAt": "2026-12-15T18:21:22+00:00",
+      "url": "https://www.mohfw-dohfw.gov.in/static/uploads/2025/10/1c3c2048814bd3747f44e661f8547055.pdf"
+    },
+    {
+      "id": "un-wpp-2024-medium-indicators",
+      "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+      "bytes": 16557272,
+      "retrievedAt": "2026-12-15T18:21:22+00:00",
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz"
+    }
+  ]
+}

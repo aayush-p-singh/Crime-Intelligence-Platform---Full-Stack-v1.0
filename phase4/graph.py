@@ -30,10 +30,15 @@ def legacy_integrity(tx):
 
 
 def stored_graph(tx):
+    from phase7.schema import OWNER_P7, LABELS_P7
     nodes=[]
     for row in tx.run('MATCH (n) WHERE n:TemporalEntity OR n.owner=$owner RETURN labels(n) AS labels, properties(n) AS properties',owner=OWNER):
-        p=dict(row['properties']);labels=set(row['labels'])
-        if p.get('owner')!=OWNER or 'TemporalEntity' not in labels or len(labels)!=2 or len(labels.intersection(LABELS))!=1:
+        p=dict(row['properties']);labels=set(row['labels']);owner=p.get('owner')
+        if owner==OWNER_P7:
+            if 'TemporalEntity' not in labels or len(labels)!=2 or len(labels.intersection(LABELS_P7))!=1:
+                raise ValueError('Foreign or invalid managed graph entity')
+            continue
+        if owner!=OWNER or 'TemporalEntity' not in labels or len(labels)!=2 or len(labels.intersection(LABELS))!=1:
             raise ValueError('Foreign or invalid managed graph entity')
         label=next(iter(labels.intersection(LABELS)))
         if 'ingestedAt' not in p or label=='DatasetRevision' and 'revisionCreatedAt' not in p or label=='GraphSchema' and 'publishedAt' not in p:
@@ -45,6 +50,9 @@ def stored_graph(tx):
     edges=[]
     for row in tx.run('MATCH (a)-[r]->(b) WHERE a:TemporalEntity OR b:TemporalEntity OR r.owner=$owner RETURN a.id AS source, b.id AS target, type(r) AS type, properties(r) AS properties',owner=OWNER):
         props=dict(row['properties'])
+        if props.get('owner')==OWNER_P7:
+            if set(props)!={'id','owner'}:raise ValueError('Invalid relationship ownership/properties')
+            continue
         if set(props)!={'id','owner'} or props['owner']!=OWNER:raise ValueError('Invalid relationship ownership/properties')
         edges.append({'source':row['source'],'target':row['target'],'type':row['type'],**props})
     return nodes,edges
@@ -188,12 +196,20 @@ def verify_compatible(config_path,*,require_temporal=False,reader_mode=None):
     # explicitly published official snapshot. Exact expanded integrity is required.
     with connect(config) as driver, driver.session(database=config['database']) as session:
         modern = session.run('MATCH (s:GraphSchema {id:$id,owner:$owner}) RETURN s.id AS id', id='ci:official-data-schema', owner=OWNER).single()
+        demographic = session.run('MATCH (s:GraphSchema {id:$id,owner:$owner}) RETURN s.id AS id', id='ci:demographic-schema', owner='crime-intel-phase7-v1').single()
+    result = None
     if modern:
         with connect(config) as driver, driver.session(database=config['database']) as session:
             cade = session.run('MATCH (s:GraphSchema {id:$id,owner:$owner,migrationVersion:"cade-v1"}) RETURN s.id AS id',id='ci:official-data-schema',owner=OWNER).single()
         if cade:
             from phase6.graph import verify as verify_cade
-            return {'readerAvailable':'temporal','temporal':verify_cade(config_path)}
-        from phase5.graph import verify as verify_official
-        return {'readerAvailable':'temporal','temporal':verify_official(config_path)}
-    return {'readerAvailable':'temporal','temporal':verify(config_path)}
+            result = {'readerAvailable':'temporal','temporal':verify_cade(config_path)}
+        else:
+            from phase5.graph import verify as verify_official
+            result = {'readerAvailable':'temporal','temporal':verify_official(config_path)}
+    else:
+        result = {'readerAvailable':'temporal','temporal':verify(config_path)}
+    if demographic:
+        from phase7.graph import verify as verify_demographic
+        result['demographic'] = verify_demographic(config_path)
+    return result

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StateComparisonRouteImport } from './routes/state-comparison'
+import { Route as PopulationRouteImport } from './routes/population'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as KnowledgeGraphRouteImport } from './routes/knowledge-graph'
 import { Route as IndiaMapRouteImport } from './routes/india-map'
@@ -22,6 +23,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const StateComparisonRoute = StateComparisonRouteImport.update({
   id: '/state-comparison',
   path: '/state-comparison',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PopulationRoute = PopulationRouteImport.update({
+  id: '/population',
+  path: '/population',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/india-map': typeof IndiaMapRoute
   '/knowledge-graph': typeof KnowledgeGraphRoute
   '/login': typeof LoginRoute
+  '/population': typeof PopulationRoute
   '/state-comparison': typeof StateComparisonRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/india-map': typeof IndiaMapRoute
   '/knowledge-graph': typeof KnowledgeGraphRoute
   '/login': typeof LoginRoute
+  '/population': typeof PopulationRoute
   '/state-comparison': typeof StateComparisonRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/india-map': typeof IndiaMapRoute
   '/knowledge-graph': typeof KnowledgeGraphRoute
   '/login': typeof LoginRoute
+  '/population': typeof PopulationRoute
   '/state-comparison': typeof StateComparisonRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/india-map'
     | '/knowledge-graph'
     | '/login'
+    | '/population'
     | '/state-comparison'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/india-map'
     | '/knowledge-graph'
     | '/login'
+    | '/population'
     | '/state-comparison'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/india-map'
     | '/knowledge-graph'
     | '/login'
+    | '/population'
     | '/state-comparison'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   IndiaMapRoute: typeof IndiaMapRoute
   KnowledgeGraphRoute: typeof KnowledgeGraphRoute
   LoginRoute: typeof LoginRoute
+  PopulationRoute: typeof PopulationRoute
   StateComparisonRoute: typeof StateComparisonRoute
 }
 
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/state-comparison'
       fullPath: '/state-comparison'
       preLoaderRoute: typeof StateComparisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/population': {
+      id: '/population'
+      path: '/population'
+      fullPath: '/population'
+      preLoaderRoute: typeof PopulationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndiaMapRoute: IndiaMapRoute,
   KnowledgeGraphRoute: KnowledgeGraphRoute,
   LoginRoute: LoginRoute,
+  PopulationRoute: PopulationRoute,
   StateComparisonRoute: StateComparisonRoute,
 }
 export const routeTree = rootRouteImport

@@ -33,6 +33,7 @@ import {
 } from "recharts";
 import { AppShell } from "../components/AppShell";
 import { ExecutiveIntelligenceCenter } from "../components/ExecutiveIntelligenceCenter";
+import { PopulationClockCard } from "../components/PopulationClock";
 import { api, type ExecutiveBriefing } from "../lib/api";
 import { formatMetric } from "../lib/metrics";
 import { buildHistoricalReport } from "../lib/report";
@@ -657,6 +658,13 @@ function DashboardComponent() {
                     </span>
                   )}
                 </div>
+              </div>
+
+              <div className="mb-2">
+                <PopulationClockCard
+                  scope={selectedRegion === "All" ? "national" : selectedRegion}
+                  compact
+                />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">

@@ -17,7 +17,7 @@ from recovery.graph import LOCAL, MARKER, SERVER_VERSION
 PORTS = {"primary": (17687, 17474), "test": (17688, 17475), "restore": (17689, 17476)}
 # Separate Phase 4 homes retain the original three instances and flat regression target.
 PORTS.update({"staging": (17690, 17477), "temporal-test": (17691, 17478), "temporal-restore": (17692, 17479), "phase5-restore": (17693, 17480), "phase5-logical": (17694, 17481)})
-PORTS.update({'cade-test':(17695,17482),'cade-rehearsal':(17696,17483),'cade-restore':(17697,17484),'cade-logical':(17698,17485)})
+PORTS.update({'cade-test':(17695,17482),'cade-rehearsal':(17696,17483),'cade-restore':(17697,17484),'cade-logical':(17698,17485),'phase7-restore':(17699,17486),'phase7-logical':(17700,17487)})
 
 
 def java_home():
@@ -77,6 +77,8 @@ def prepare(role):
     write_json(home / "recovery-instance.json", {"environment": MARKER, "role": role,
                "instance_id": instance_id, "bolt_port": bolt, "http_port": http, "server_version": SERVER_VERSION})
     password = secrets.token_urlsafe(32)
+    while password.startswith("-"):
+        password = secrets.token_urlsafe(32)
     admin(home, ["dbms", "set-initial-password", password])
     write_json(config_path, {"environment": MARKER, "role": role, "instance_id": instance_id,
                "home": str(home), "uri": f"bolt://127.0.0.1:{bolt}", "database": "neo4j",

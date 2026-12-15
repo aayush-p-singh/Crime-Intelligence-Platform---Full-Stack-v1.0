@@ -1,0 +1,57 @@
+{
+  "contentSha256": "b04c1a806dd1bd5a79ff2eb9e78396421435446cf95d1ab532bc42a0024b7817",
+  "fileSha256": "529bb4573006716c7b35b77e5407a4210883994e05fca8886ecbb5ea3dc8e210",
+  "primaryNationalSeries": "mohfw-ncp-2020",
+  "comparisonNationalSeries": "un-wpp-2024-medium",
+  "mohfwScopes": 37,
+  "mohfwPointsPerScope": 78,
+  "mohfwReconciliation": {
+    "table-8": {
+      "referenceMonthDay": "03-01",
+      "entities": 38,
+      "maxNationalVsStateSumDiffThousands": 5
+    },
+    "table-11": {
+      "referenceMonthDay": "07-01",
+      "entities": 38,
+      "maxNationalVsStateSumDiffThousands": 7
+    },
+    "table-14": {
+      "referenceMonthDay": "10-01",
+      "entities": 38,
+      "maxNationalVsStateSumDiffThousands": 5
+    }
+  },
+  "ncrb2024Comparison": {
+    "checked": true,
+    "jurisdictionsChecked": 36,
+    "maxDiffLakh": 0.1
+  },
+  "unWppIndiaPoints": 53,
+  "sources": [
+    {
+      "id": "mohfw-ncp-2011-2036",
+      "seriesId": "mohfw-ncp-2020",
+      "url": "https://www.mohfw-dohfw.gov.in/static/uploads/2025/10/1c3c2048814bd3747f44e661f8547055.pdf",
+      "publisher": "National Commission on Population, Ministry of Health and Family Welfare, Government of India",
+      "title": "Population Projections for India and States 2011-2036 (Report of the Technical Group on Population Projections)",
+      "edition": "July 2020",
+      "publicationDate": "2020-07-09",
+      "sha256": "bf867a344d5eead958235dd03c75a3fc2a39187072f6ddedcbab3cc3720e8417",
+      "bytes": 21818044,
+      "retrievedAt": "2026-12-15T18:21:22+00:00"
+    },
+    {
+      "id": "un-wpp-2024-medium-indicators",
+      "seriesId": "un-wpp-2024-medium",
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "title": "World Population Prospects 2024 — Demographic Indicators (Medium Variant)",
+      "edition": "2024 Revision (28th Edition)",
+      "publicationDate": "2024-07-11",
+      "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+      "bytes": 16557272,
+      "retrievedAt": "2026-12-15T18:21:22+00:00"
+    }
+  ]
+}

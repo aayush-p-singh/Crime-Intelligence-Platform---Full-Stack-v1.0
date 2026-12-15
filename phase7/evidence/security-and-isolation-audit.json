@@ -1,0 +1,15 @@
+{
+  "targetIsolation": {
+    "phase7-restore": "verified-loopback-marker-and-fail-closed",
+    "phase7-logical": "verified-loopback-marker-and-fail-closed"
+  },
+  "primaryWriteProtection": "verified-restore-and-reconstruct-rejected-on-primary",
+  "cadeSafetySwitches": {
+    "automaticPublication": false,
+    "maintenanceAllowed": false,
+    "demographicEnabled": true
+  },
+  "secretScanHits": [],
+  "oversizedJsonInPhase7": [],
+  "protectedOriginalsCount": 6
+}

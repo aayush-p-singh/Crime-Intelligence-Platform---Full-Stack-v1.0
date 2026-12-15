@@ -54,10 +54,11 @@ def sarvam_explanation(messages):
 
 
 class CrimeOfficer:
-    def __init__(self, analytics, *, provider=None, external_enabled=False):
+    def __init__(self, analytics, *, provider=None, external_enabled=False, population=None):
         self.analytics, self.store = analytics, ConversationStore()
         self.provider = provider or sarvam_explanation
         self.external_enabled = external_enabled
+        self.population = population
 
     def chat_with_metadata(self, message, *, user_id, conversation_id):
         if not isinstance(message, str) or not 1 <= len(message.strip()) <= 2000:
@@ -171,6 +172,48 @@ class CrimeOfficer:
             result['evidence'].update(referenceYears=[2011], sourceUrls=[], source='Retained Census 2011 repository join; not independently government-source-certified', limitations=['Historical Census boundary qualifications apply; unavailable joins are not zero.'])
             session['states'] = names
             return result
+        if self.population is not None and ('population' in text or 'census' in text) and 'crime' not in text and 'rate' not in text and (
+            not years or any(y not in available for y in years) or re.search(r'\b(current|live|today|now|estimate|projected|projection|growth|births|deaths)\b', text)
+        ):
+            if re.search(r'\b(births|deaths)\b', text) and re.search(r'\b(live|today|now|right now)\b', text):
+                result = self._finish('Real-time birth and death counts are unavailable; the population engine evaluates official projection models deterministically and does not invent live birth or death events.', message, session, conversation_id, 'UNSUPPORTED_DEMOGRAPHIC', {}, available=False)
+                result['evidence'].update(source='Phase 7 Population Intelligence policy', limitations=['No live vital-registration sensor is connected.'])
+                return result
+            jurisdictions = modern.reader.jurisdictions()
+            names = [j['canonicalName'] for j in jurisdictions if re.search(r"(?<![a-z])" + re.escape(j['canonicalName']) + r"(?![a-z])", text)]
+            try:
+                target_at = f"{years[-1]}-07-01T00:00:00+05:30" if years else None
+                if names:
+                    est = self.population.jurisdiction_estimate(names[0], at=target_at)
+                    scope_label = est['jurisdictionName'].title()
+                else:
+                    req_src = 'mohfw-ncp-2020' if 'mohfw' in text else ('un-wpp-2024-medium' if ('wpp' in text or 'united nations' in text) else None)
+                    est = self.population.national_estimate(source=req_src, at=target_at)
+                    scope_label = 'India'
+                cls_label = 'projected population' if est['estimateClassification'] == 'projected-future-population' else 'model-estimated population'
+                comp = est.get('comparisonSeries')
+                comp_note = f" Alternative nationally consistent GoI series ({comp['sourceSeries']}): {comp['estimatedPopulationRounded']:,} persons." if comp else ''
+                reply = (
+                    f"{scope_label} {cls_label} [{est['estimateClassification']}] at {est['estimationTimestamp']}: {est['estimatedPopulationRounded']:,} persons "
+                    f"(net model change {est['netChangePerDay']:+,.1f}/day, {est['slopePerSecond']:+.4f}/sec). "
+                    f"Source: {est['sourceSeries']} ({est['sourceEdition']}); methodology: {est['modelName']} ({est['interpolationMethod']}), "
+                    f"interval {est['interval']['startDate'][:10]} to {est['interval']['endDate'][:10]}. "
+                    f"Qualification: {est['coverageQualification']}.{comp_note} "
+                    f"This is a demographic projection estimate, not a live Census count or evidence of crime causation."
+                )
+                result = self._finish(reply, message, session, conversation_id, 'POPULATION_PROJECTION', {'populationEstimate': est}, available=True)
+                result['evidence'].update(
+                    referenceYears=list(range(2011, 2037)),
+                    sourceUrls=[u for u in [est['provenance'].get('url')] if u],
+                    source=f"{est['sourceSeries']} ({est['sourceEdition']})",
+                    limitations=est['limitations'],
+                )
+                session['states'] = names
+                return result
+            except APIError as err:
+                result = self._finish(f"Demographic estimate unavailable: {err.message}", message, session, conversation_id, 'UNSUPPORTED_DEMOGRAPHIC', {}, available=False)
+                result['evidence'].update(source='Phase 7 Population Intelligence Engine', limitations=['Unsupported timestamps or missing snapshots are not extrapolated.'])
+                return result
         if any(y not in available for y in years) or re.search(r'\b(live|today|news|right now)\b', text):
             result = self._finish(f'Latest accepted annual reporting year: {max(available)}. Current events and requested newer periods are unavailable; no extrapolation is provided.', message, session, conversation_id, 'UNAVAILABLE_YEAR', {}, available=False)
         else:

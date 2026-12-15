@@ -17,6 +17,7 @@ import {
   X,
   Shield,
   Loader2,
+  Users,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ReportingPeriod } from "./ReportingPeriod";
@@ -32,6 +33,7 @@ interface AppShellProps {
 const navItems = [
   { path: "/home", label: "Overview", icon: Layers, code: "OV" },
   { path: "/dashboard", label: "Command Center", icon: LayoutDashboard, code: "CC" },
+  { path: "/population", label: "Population Intel", icon: Users, code: "PI" },
   { path: "/india-map", label: "Geospatial Intel", icon: MapIcon, code: "GI" },
   { path: "/state-comparison", label: "Comparative Matrix", icon: BarChart3, code: "CM" },
   { path: "/knowledge-graph", label: "Entity Network", icon: Network, code: "EN" },

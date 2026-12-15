@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { AppShell } from "../components/AppShell";
+import { PopulationClockCard } from "../components/PopulationClock";
 import { formatMetric } from "../lib/metrics";
 import { api, StateData, ThreatFilter, ThreatStateAssessment } from "../lib/api";
 
@@ -703,7 +704,19 @@ function IndiaMapComponent() {
                     label="Total Incidents"
                     value={formatMetric(selectedStateDetails.totalCrime)}
                   />
+                  <MetricRow
+                    icon={Users}
+                    label={`Historical Denominator (${selectedStateDetails.referenceYear})`}
+                    value={formatMetric(
+                      selectedStateDetails.populationPersons ??
+                        (selectedStateDetails.referenceYear === 2022
+                          ? selectedStateDetails.population2022Persons
+                          : null),
+                    )}
+                  />
                 </div>
+
+                <PopulationClockCard scope={selectedStateDetails.name} compact />
 
                 <div className="mt-6 bg-blue-900/20 border border-blue-500/30 rounded-xl p-4">
                   <div className="flex items-center space-x-2 mb-2">

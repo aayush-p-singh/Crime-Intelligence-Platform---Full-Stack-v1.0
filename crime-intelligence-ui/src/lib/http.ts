@@ -9,6 +9,12 @@ export class ApiError extends Error {
   }
 }
 
+export function isStatisticalEndpoint(endpoint: string): boolean {
+  return /^\/(map-data|states|state\/|compare\/|api\/(dashboard|charts|state\/|graph\/|report|predict\/|threat-intelligence|executive-briefing|officer))/.test(
+    endpoint,
+  );
+}
+
 export interface SessionAdapter {
   token: () => Promise<string | null>;
   refresh: () => Promise<string | null>;

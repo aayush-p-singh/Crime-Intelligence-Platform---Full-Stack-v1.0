@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import { createApiClient } from "./http";
+import { createApiClient, isStatisticalEndpoint } from "./http";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
@@ -20,10 +20,7 @@ function request<T>(
   protectedRoute = false,
   binary = false,
 ): Promise<T> {
-  const statistical =
-    /^\/(map-data|states|state\/|compare\/|api\/(dashboard|charts|state\/|graph\/|report|predict\/|threat-intelligence|executive-briefing|officer))/.test(
-      endpoint,
-    );
+  const statistical = isStatisticalEndpoint(endpoint);
   const year = typeof window !== "undefined" ? localStorage.getItem("crime-intel:year") : null;
   const selected =
     statistical && year && /^\d{4}$/.test(year)
@@ -198,6 +195,191 @@ export interface ExecutiveBriefing {
   }>;
   severityMatrix?: Array<{ category: string; score: number; evidenceCount: number }>;
 }
+export interface PopulationEstimate {
+  jurisdictionId: string;
+  jurisdictionName: string;
+  jurisdictionType: string;
+  seriesId: string;
+  sourceSeries: string;
+  sourceEdition: string;
+  projectionVariant: string;
+  modelId: string;
+  modelName: string;
+  interpolationMethod: string;
+  methodology: string;
+  coverageQualification: string;
+  coverageDescription: string;
+  dataAvailable: boolean;
+  unit: string;
+  acceptedDemographicRevisionId: string;
+  estimatedPopulation: number;
+  estimatedPopulationRounded: number;
+  estimationTimestamp: string;
+  serverTimestamp: string;
+  interpolationStatus: string;
+  estimateClassification: string;
+  isLiveMeasurement: boolean;
+  isProjectionEstimate: boolean;
+  slopePerSecond: number;
+  netChangePerHour: number;
+  netChangePerDay: number;
+  netChangePerYear: number;
+  annualizedGrowthPercent: number | null;
+  interval: {
+    startDate: string;
+    startPopulation: number;
+    endDate: string;
+    endPopulation: number;
+    elapsedSeconds: number;
+    intervalSeconds: number;
+  };
+  validityBounds: {
+    validFrom: string;
+    validUntil: string;
+  };
+  provenance: {
+    title: string | null;
+    publisher: string | null;
+    edition: string | null;
+    url: string | null;
+    publicationDate: string | null;
+    retrievedAt: string | null;
+    contentSha256: string | null;
+    sourceAuthority: string | null;
+  };
+  uncertaintyDisclosure: string;
+  limitations: string[];
+  comparisonSeries?: {
+    seriesId: string;
+    sourceSeries: string;
+    sourceEdition: string;
+    estimatedPopulationRounded: number;
+    netChangePerDay: number;
+    slopePerSecond: number;
+    differenceFromPrimary: number;
+    methodologicalNote: string;
+  };
+  historicalDenominators?: Array<{
+    year: number;
+    populationPersons: number | null;
+    femalePopulationPersons?: number | null;
+    availability?: string;
+    classification: string;
+    derivedCrimeRatePer100k?: number;
+    source?: string;
+    qualityFlags?: string[];
+    unavailableReason?: string | null;
+  }>;
+}
+
+export interface PopulationJurisdictionsResponse {
+  jurisdictions: Array<{
+    jurisdictionId: string;
+    name: string;
+    jurisdictionType: string;
+    estimatedPopulation: number;
+    estimatedPopulationRounded: number;
+    slopePerSecond: number;
+    netChangePerDay: number;
+    netChangePerYear: number;
+    annualizedGrowthPercent: number | null;
+    coverageQualification: string;
+    coverageDescription: string;
+    interval: PopulationEstimate["interval"];
+    estimationTimestamp: string;
+    serverTimestamp: string;
+  }>;
+  count: number;
+  seriesId: string;
+  acceptedDemographicRevisionId: string;
+  serverTimestamp: string;
+  limitations: string[];
+}
+
+export interface PopulationSeriesResponse {
+  jurisdictionId: string;
+  jurisdictionName: string;
+  jurisdictionType: string;
+  seriesId: string;
+  sourceSeries: string;
+  sourceEdition: string;
+  modelId: string;
+  coverageQualification: string;
+  historicalAnchors: Array<{
+    referenceDate: string;
+    referenceYear: number;
+    value: number;
+    maleValue?: number | null;
+    femaleValue?: number | null;
+    originalValue: number;
+    originalUnit: string;
+    observationId: string;
+    classification: string;
+  }>;
+  futureProjections: Array<{
+    referenceDate: string;
+    referenceYear: number;
+    value: number;
+    maleValue?: number | null;
+    femaleValue?: number | null;
+    originalValue: number;
+    originalUnit: string;
+    observationId: string;
+    classification: string;
+  }>;
+  historicalDenominators: PopulationEstimate["historicalDenominators"];
+  limitations: string[];
+}
+
+export interface PopulationMetadataResponse {
+  acceptedDemographicRevisionId: string;
+  publicationSequence: number;
+  publishedAt: string | null;
+  primaryNationalSeries: string;
+  comparisonNationalSeries: string;
+  models: Array<{
+    id: string;
+    modelName: string;
+    seriesId: string;
+    sourceSeries: string;
+    sourceEdition: string;
+    projectionVariant: string;
+    methodology: string;
+    interpolationMethod: string;
+    validFrom: string;
+    validUntil: string;
+    uncertaintyDisclosure: string;
+  }>;
+  sources: Array<{
+    id: string;
+    title: string;
+    publisher: string;
+    edition: string;
+    url: string;
+    publicationDate?: string | null;
+    retrievedAt?: string | null;
+    contentSha256: string;
+    sourceAuthority: string;
+  }>;
+  jurisdictionCoverageSummary: {
+    totalJurisdictions: number;
+    supported: number;
+    byQualification: Record<string, number>;
+  };
+  synchronization: {
+    state: string;
+    cadenceSeconds: number;
+    automaticPublicationEnabled: boolean;
+    lastAttemptedCheck: string | null;
+    lastSuccessfulCheck: string | null;
+    nextScheduledCheck: string | null;
+    lastFailureClassification: string | null;
+    pendingDemographicReviewCount: number;
+    sources: Array<{ id: string; status: string }>;
+  };
+  limitations: string[];
+}
+
 export interface ReportPacket {
   sourceMetadata?: Array<{
     title: string;
@@ -287,5 +469,32 @@ export const api = {
       { method: "POST", body: JSON.stringify({ text }) },
       true,
       true,
+    ),
+  getNationalPopulation: (source?: string, at?: string) => {
+    const params = new URLSearchParams();
+    if (source) params.set("source", source);
+    if (at) params.set("at", at);
+    const qs = params.toString();
+    return request<PopulationEstimate>(`/api/population/national${qs ? `?${qs}` : ""}`);
+  },
+  getJurisdictionPopulations: (at?: string) =>
+    request<PopulationJurisdictionsResponse>(
+      `/api/population/jurisdictions${at ? `?at=${encodeURIComponent(at)}` : ""}`,
+    ),
+  getJurisdictionPopulation: (state: string, at?: string) =>
+    request<PopulationEstimate>(
+      `/api/population/jurisdiction/${encodeURIComponent(state)}${at ? `?at=${encodeURIComponent(at)}` : ""}`,
+    ),
+  getPopulationSeries: (scope: string, source?: string, fromYear = 2011, toYear = 2036) => {
+    const params = new URLSearchParams({ fromYear: String(fromYear), toYear: String(toYear) });
+    if (source) params.set("source", source);
+    return request<PopulationSeriesResponse>(
+      `/api/population/series/${encodeURIComponent(scope)}?${params.toString()}`,
+    );
+  },
+  getPopulationMetadata: () => request<PopulationMetadataResponse>("/api/population/metadata"),
+  getPopulationGraph: (scope: string, source?: string) =>
+    request<KnowledgeGraphData>(
+      `/api/population/graph/${encodeURIComponent(scope)}${source ? `?source=${encodeURIComponent(source)}` : ""}`,
     ),
 };

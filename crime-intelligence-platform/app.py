@@ -14,6 +14,7 @@ from services.legacy_model import LegacyModel
 from services.crime_officer import CrimeOfficer
 from services.threats.threat_intelligence_service import ThreatIntelligenceService
 from phase4.reader import TemporalIntegrityError
+from phase7.service import PopulationIntelligenceService
 from security import SupabaseVerifier, RequestLimiter
 
 PROTECTED = {"officer_chat", "insight", "predict", "voice_transcribe", "voice_synthesize"}
@@ -29,11 +30,12 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
     CORS(application, origins=list(config.origins), allow_headers=["Content-Type", "Authorization"], supports_credentials=False)
     db = database or Neo4jConnection(config)
     analytics, model = AnalyticsService(db), LegacyModel()
+    population = PopulationIntelligenceService(db)
     threats = ThreatIntelligenceService(analytics, model)
     verifier = auth_verifier or SupabaseVerifier(config)
-    officer = CrimeOfficer(analytics, provider=ai_provider, external_enabled=config.external_ai_enabled)
+    officer = CrimeOfficer(analytics, provider=ai_provider, external_enabled=config.external_ai_enabled, population=population)
     limiter = RequestLimiter(config.request_limit)
-    application.extensions.update(analytics=analytics, database=db, legacy_model=model, officer=officer, app_config=config)
+    application.extensions.update(analytics=analytics, database=db, legacy_model=model, officer=officer, population=population, app_config=config)
 
     @application.before_request
     def authorize():
@@ -235,6 +237,51 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
         try:
             return jsonify({**temporal().trend(state,category=filters['category'] or 'ci:category:ipc-sll-total',revision=filters['revision']),'readerMode':'temporal'})
         except ValueError:raise APIError("INVALID_TEMPORAL_QUERY", "Invalid temporal trend filter.") from None
+
+    def population_service():
+        if config.reader_mode != "temporal":
+            raise APIError("TEMPORAL_READER_NOT_SELECTED", "Select the validated temporal reader to access demographic projections.", 409)
+        return population
+
+    @application.get("/api/population/national")
+    def population_national():
+        if set(request.args) - {"source", "at"}:
+            raise APIError("INVALID_QUERY", "Unsupported population query parameter.")
+        return jsonify(population_service().national_estimate(source=request.args.get("source"), at=request.args.get("at")))
+
+    @application.get("/api/population/jurisdictions")
+    def population_jurisdictions():
+        if set(request.args) - {"at"}:
+            raise APIError("INVALID_QUERY", "Unsupported population query parameter.")
+        return jsonify(population_service().all_jurisdictions_estimates(at=request.args.get("at")))
+
+    @application.get("/api/population/jurisdiction/<state_name>")
+    def population_jurisdiction(state_name):
+        if set(request.args) - {"at"}:
+            raise APIError("INVALID_QUERY", "Unsupported population query parameter.")
+        return jsonify(population_service().jurisdiction_estimate(state_name, at=request.args.get("at")))
+
+    @application.get("/api/population/series/<scope>")
+    def population_series(scope):
+        if set(request.args) - {"source", "fromYear", "toYear"}:
+            raise APIError("INVALID_QUERY", "Unsupported population series query parameter.")
+        try:
+            from_year = int(request.args.get("fromYear", 2011))
+            to_year = int(request.args.get("toYear", 2036))
+        except (ValueError, TypeError):
+            raise APIError("INVALID_YEAR_RANGE", "fromYear and toYear must be integers.") from None
+        return jsonify(population_service().series(scope, source=request.args.get("source"), from_year=from_year, to_year=to_year))
+
+    @application.get("/api/population/metadata")
+    @application.get("/api/population/sources")
+    def population_metadata():
+        return jsonify(population_service().metadata())
+
+    @application.get("/api/population/graph/<scope>")
+    def population_graph(scope):
+        if set(request.args) - {"source"}:
+            raise APIError("INVALID_QUERY", "Unsupported population graph parameter.")
+        return jsonify(population_service().graph_neighborhood(scope, series_id=request.args.get("source") or "mohfw-ncp-2020"))
 
     @application.get("/api/report")
     def report_data():

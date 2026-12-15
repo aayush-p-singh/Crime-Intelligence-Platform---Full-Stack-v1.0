@@ -1,0 +1,108 @@
+{
+  "endpoints": {
+    "national_mohfw": {
+      "samplesMs": [
+        16.36,
+        32.51,
+        16.59,
+        28.46,
+        19.94,
+        25.92,
+        34.49,
+        20.49,
+        43.21,
+        21.31
+      ],
+      "medianMs": 25.92,
+      "p95Ms": 43.21,
+      "responseBytes": 4059
+    },
+    "national_un": {
+      "samplesMs": [
+        36.4,
+        31.1,
+        29.63,
+        30.77,
+        15.32,
+        32.09,
+        31.9,
+        43.91,
+        32.45,
+        28.35
+      ],
+      "medianMs": 31.9,
+      "p95Ms": 43.91,
+      "responseBytes": 3884
+    },
+    "jurisdictions_all": {
+      "samplesMs": [
+        21.52,
+        34.16,
+        27.76,
+        30.21,
+        28.29,
+        49.83,
+        22.49,
+        24.96,
+        22.76,
+        21.26
+      ],
+      "medianMs": 27.76,
+      "p95Ms": 49.83,
+      "responseBytes": 27448
+    },
+    "jurisdiction_maharashtra": {
+      "samplesMs": [
+        77.78,
+        88.34,
+        80.48,
+        188.35,
+        104.08,
+        90.07,
+        87.8,
+        86.75,
+        89.65,
+        93.6
+      ],
+      "medianMs": 89.65,
+      "p95Ms": 188.35,
+      "responseBytes": 4417
+    },
+    "series_national": {
+      "samplesMs": [
+        66.26,
+        44.35,
+        72.42,
+        66.43,
+        64.29,
+        64.55,
+        65.45,
+        48.68,
+        74.65,
+        49.35
+      ],
+      "medianMs": 65.45,
+      "p95Ms": 74.65,
+      "responseBytes": 24491
+    },
+    "metadata": {
+      "samplesMs": [
+        76.22,
+        38.12,
+        67.45,
+        37.73,
+        37.02,
+        39.36,
+        49.16,
+        63.27,
+        39.1,
+        57.71
+      ],
+      "medianMs": 49.16,
+      "p95Ms": 76.22,
+      "responseBytes": 132869
+    }
+  },
+  "originalsVerified": 6,
+  "preservationFileChecked": true
+}

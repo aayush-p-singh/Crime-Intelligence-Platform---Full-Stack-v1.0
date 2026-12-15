@@ -215,6 +215,12 @@ class Engine:
         if not self.due():return {'outcome':'not-due'}
         return self.run('sync' if self.state.get('automaticPublication',False) else 'dry-run',scheduled=True,force_revision=bool(self.state.get('lastFailure')))
 
+    def tick_demographic(self):
+        if not self.state.get('schedulingEnabled',False) or self.state.get('emergencyStop',False):return {'outcome':'automation-disabled'}
+        if not self.state.get('demographicEnabled',False):return {'outcome':'demographic-disabled'}
+        from phase7.cade_demographic import check_demographic_sources
+        return check_demographic_sources(self.state,config_path=self.config,session=self.session,clock=self.clock)
+
 
 def status(home=LOCAL):
     """Public allowlist; reading absent state does not create a scheduler/database."""
@@ -228,22 +234,27 @@ def status(home=LOCAL):
         state=State(home)
         history=state.history(1)
         beat=state.get('workerHeartbeat',0)
+        crime_sources=[r for r in state.rows('sources') if not str(r.get('id','')).startswith('demo:')]
+        crime_candidates=[r for r in state.rows('candidates') if r.get('kind') not in ('demographic-projection','invalid-demographic-source')]
         defaults.update(state=state.get('status','automation-disabled') if state.get('schedulingEnabled',False) else 'automation-disabled',
             workerStatus='running' if state.get('workerPid') and time.time()-beat<90 else 'stopped',automaticPublicationEnabled=state.get('automaticPublication',False),
             lastAttemptedSourceCheck=now_text(state.get('lastAttempt')),lastSuccessfulSourceCheck=now_text(state.get('lastSuccessfulCheck')),
             lastSuccessfulIngestion=now_text(state.get('lastIngestion')),lastAcceptedPublication=now_text(state.get('lastPublication')),
             nextScheduledCheck=now_text(state.get('retryAt') or state.get('nextCheck')) if state.get('schedulingEnabled',False) and not state.get('emergencyStop',False) else None,
-            pendingReviewCount=sum(r['status']=='awaiting-review' for r in state.rows('candidates')),
-            lastFailureClassification=state.get('lastFailure'),sourceAvailability=[{'id':r['id'],'status':r['status']} for r in state.rows('sources')],
+            pendingReviewCount=sum(r['status']=='awaiting-review' for r in crime_candidates),
+            lastFailureClassification=state.get('lastFailure'),sourceAvailability=[{'id':r['id'],'status':r['status']} for r in crime_sources],
             currentStage=history[0]['stage'] if history and history[0]['finished'] is None else None)
         paused=not state.get('schedulingEnabled',False) or state.get('emergencyStop',False) or state.get('cancel',False)
-        defaults['pendingReviewCount']=sum(r['status'] in ('awaiting-review','quarantined') for r in state.rows('candidates'))
+        defaults['pendingReviewCount']=sum(r['status'] in ('awaiting-review','quarantined') for r in crime_candidates)
         defaults['state']=({'unchanged':'up-to-date-with-last-verified-source','formatting-only-change':'up-to-date-with-last-verified-source',
             'validated':'new-release-available','invalid-artifact-or-layout':'synchronization-failed'}.get(defaults['state'],defaults['state']))
         if paused:
             defaults.update(state='automation-disabled',nextScheduledCheck=None,automaticPublicationEnabled=False)
         elif defaults['currentStage']:defaults['state']='checking'
         elif defaults['pendingReviewCount']:defaults['state']='awaiting-review'
+        if state.get('demographicEnabled',False) or any(str(r.get('id','')).startswith('demo:') for r in state.rows('sources')):
+            from phase7.cade_demographic import demographic_status
+            defaults['demographic']=demographic_status(home)
     except Exception:
         defaults.update(state='synchronization-failed',lastFailureClassification='state-unavailable')
     return defaults
@@ -276,6 +287,9 @@ def _worker(engine, *, once=False):
             try:engine.tick()
             except Busy:pass
             except Exception as error:engine.state.event('worker-run-error',classification=classify(error))
+            try:engine.tick_demographic()
+            except Busy:pass
+            except Exception as error:engine.state.event('demographic-worker-error',classification=classify(error))
             if once:break
             for _ in range(30):
                 if stopping or engine.state.get('cancel',False) or engine.state.get('emergencyStop',False):return
