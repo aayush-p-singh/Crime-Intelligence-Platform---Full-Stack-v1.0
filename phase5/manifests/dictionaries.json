@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "metricDictionary": [
+    {
+      "id": "registered_cases",
+      "sourceNames": [
+        "cases registered",
+        "incidence",
+        "number of FIRs"
+      ],
+      "unit": "registered-cases",
+      "definition": "NCRB principal offence rule; one most serious offence per FIR",
+      "aggregation": "Mutually exclusive State/UT rows of identical year/definition only; no sum across overlapping categories",
+      "numerator": "registered FIRs",
+      "denominator": "none"
+    },
+    {
+      "id": "published_crime_rate",
+      "unit": "cases-per-100000-persons",
+      "definition": "Source-published registered FIR rate",
+      "numerator": "registered cases in named category/year",
+      "denominator": "projected total population, or female population for crimes against women",
+      "aggregation": "Never sum or average State rates; national rate requires its own official source or a separately labelled derived rate"
+    },
+    {
+      "id": "chargesheet_rate",
+      "unit": "percent",
+      "definition": "Cases chargesheeted out of cases disposed of by police during year",
+      "numerator": "cases chargesheeted during year",
+      "denominator": "cases disposed of by police during year; not newly registered cases",
+      "aggregation": "No unweighted national average"
+    },
+    {
+      "id": "population",
+      "unit": "persons",
+      "originalUnit": "lakh",
+      "normalization": "original decimal lakh * 100000",
+      "method": "Technical Group on Population Projections July 2020, National Commission on Population, MoHFW",
+      "referenceYears": [
+        2024
+      ],
+      "aggregation": "Disjoint State/UT population contexts only; rounded denominators may not reproduce published rates exactly"
+    }
+  ],
+  "classifications": [
+    {
+      "system": "IPC and SLL",
+      "periods": [
+        2022,
+        2023
+      ],
+      "mapping": "comparable with qualification",
+      "evidence": [
+        "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A12.pdf",
+        "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A22.pdf",
+        "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A32.pdf"
+      ],
+      "limitations": "Different case definitions/reporting practices remain; old retained source definition is independently qualified"
+    },
+    {
+      "system": "IPC/BNS and SLL",
+      "periods": [
+        2024
+      ],
+      "mapping": "not directly comparable",
+      "ipcComponent": 1903047,
+      "bnsComponent": 1641561,
+      "combinedComponent": 3544608,
+      "evidence": "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A12.pdf",
+      "limitations": "Separate source IPC/BNS columns preserved; no one-to-one conversion; SLL is not added to women/cyber aggregates"
+    },
+    {
+      "system": "women aggregate",
+      "periods": [
+        2022,
+        2023,
+        2024
+      ],
+      "sourceTitle": "Crime against Women (IPC+SLL)",
+      "mapping": "qualified within source; cross-2024 legal equivalence unresolved",
+      "denominator": "female projected population in 2024; not total population"
+    },
+    {
+      "system": "cybercrime aggregate",
+      "periods": [
+        2022,
+        2023,
+        2024
+      ],
+      "mapping": "cross-2024 comparability qualified/unresolved",
+      "limitations": "Cases involving communication devices as medium/target; overlaps general crime totals"
+    }
+  ],
+  "statutoryCommencement": {
+    "date": "2024-07-01",
+    "exception": "BNS section 106(2)",
+    "evidence": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2036414&lang=2&reg=48",
+    "policy": "Commencement alone does not establish statistical category equivalence"
+  },
+  "geography": {
+    "registry": "phase4/jurisdictions.json",
+    "geographicLevel": "State/UT; 36 distinct identities",
+    "sourceAliasRules": "phase5/extraction.py:alias",
+    "boundaryContext": "official-state-ut-reporting-2022-2024",
+    "specialCases": {
+      "Delhi": "Full UT including rural areas, not metropolitan city",
+      "AP/Telangana/JK/Ladakh": "Retained separate identities; Census boundary equivalence not inferred",
+      "Dadra Nagar Haveli and Daman Diu": "Publication merged-UT row maps to existing merged identity; no artificial allocation"
+    },
+    "effectiveDates": "unresolved, not invented"
+  },
+  "populationDenominators": {
+    "availableStateYears": [
+      2024
+    ],
+    "unavailableNewStateYears": [
+      2023
+    ],
+    "womenUnit": "lakh females; preserved on women-rate observation",
+    "inheritedHistoricalPopulation": "2022 retained projections and boundary-qualified Census 2011; never re-labelled as a newer-year denominator",
+    "roundingPolicy": "preserve source rounded numbers; no adjustment to force rate agreement"
+  },
+  "sourceQualityFindings": [
+    "2024 methodology first paragraph refers to 2023 while collection year says January 2025; treated as an internal publication typo/ambiguity and not used to establish data reporting year. Table headings independently establish 2022-2024.",
+    "Exact CII publication date unresolved; verified PIB statement date is 21 July 2026 and is not the CII publication date."
+  ],
+  "licensePolicy": {
+    "url": "https://www.ncrb.mha.gov.in/copyright-statement",
+    "originalArtifacts": "owner-local only; no automatic redistribution permission assumed",
+    "normalizedValues": "owner-local; source checksums/locators/manifests and analytical verification summaries are reviewable"
+  }
+}

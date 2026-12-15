@@ -208,7 +208,7 @@ function IndiaMapComponent() {
   return (
     <AppShell
       title="Geospatial Map"
-      subtitle="Historical registered crimes - source-published rates - 2022."
+      subtitle="Selected-year registered crimes and source-published rates."
     >
       <div className="min-w-0 p-4 md:p-8 space-y-4 md:space-y-6 animate-in fade-in duration-500 h-[calc(100vh-100px)] flex flex-col">
         {/* Controls Header */}
@@ -216,7 +216,7 @@ function IndiaMapComponent() {
           <div className="flex items-center space-x-2">
             <MapIcon className="h-5 w-5 text-[#0891b2]" />
             <div>
-              <h2 className="text-lg font-semibold text-[#111]">Historical Crime Map (2022)</h2>
+              <h2 className="text-lg font-semibold text-[#111]">Selected-year Crime Map</h2>
               <p className="text-xs text-[#888]">
                 Retained registered-crime data - experimental classifications - no live intelligence
               </p>
@@ -492,7 +492,7 @@ function IndiaMapComponent() {
                       <div className="rounded-lg border border-black/[0.06] bg-[#f8f8f8] p-3">
                         <div className="mb-2 flex items-center justify-between">
                           <h4 className="text-[10px] font-bold uppercase tracking-wider text-[#888]">
-                            Crime Trend
+                            Retained history (2020-2022)
                           </h4>
                           <span className="text-xs font-semibold text-[#0891b2]">
                             {String(selectedThreat.prediction.trend || "Unavailable")}
@@ -517,7 +517,7 @@ function IndiaMapComponent() {
                       />
                       <MetricRow
                         icon={Clock}
-                        label="Response generated (historical 2022 data)"
+                        label="Response generated (selected annual data)"
                         value={new Date(selectedThreat.lastUpdated).toLocaleString()}
                       />
                       <MetricRow

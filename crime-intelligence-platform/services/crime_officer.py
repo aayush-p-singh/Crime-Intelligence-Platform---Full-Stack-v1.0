@@ -71,6 +71,9 @@ class CrimeOfficer:
             return result
 
     def _answer(self, message, session, conversation_id):
+        modern = self.analytics.modern()
+        if modern:
+            return self._official_answer(message, session, conversation_id, modern)
         text = message.lower()
         years = sorted(set(int(y) for y in re.findall(r"\b(?:19|20)\d{2}\b", text)))
         latest = bool(re.search(r"\b(latest|current|today|live|recent|news|now)\b", text))
@@ -147,6 +150,55 @@ class CrimeOfficer:
             explanation = self.provider(messages)
         result = self._finish(reply, message, session, conversation_id, intent, context)
         result["aiExplanation"] = {"text": explanation, "verified": False, "kind": "optional-model-generated-explanation"} if explanation else None
+        return result
+
+    def _official_answer(self, message, session, conversation_id, modern):
+        from phase5.reader import ModernAnalytics, LIMITS
+        text = message.lower()
+        years = sorted({int(y) for y in re.findall(r'\b(?:19|20)\d{2}\b', text)})
+        available = modern.years()
+        if years == [2011] and ('population' in text or 'census' in text):
+            jurisdictions = modern.reader.jurisdictions()
+            population = {o['jurisdictionId']:o for o in modern.reader.population(year=2011)}
+            names = [j['canonicalName'] for j in jurisdictions if j['canonicalName'] in text]
+            rows = [{'name':j['canonicalName'], 'population2011':population[j['id']].get('value'), 'quality':population[j['id']]['qualityFlags']} for j in jurisdictions if j['canonicalName'] in names]
+            if rows:
+                reply = '; '.join(r['name'].title() + ': ' + (format(r['population2011'], ',') if r['population2011'] is not None else 'Unavailable') for r in rows)
+            else:
+                reply = 'A complete compatible national Census aggregation is unavailable from this retained State join'
+            reply += ' (Census reference year 2011). Retained repository Census join; historical boundaries apply, not a denominator for newer-year crime rates.'
+            result = self._finish(reply, message, session, conversation_id, 'STATE_DATA' if rows else 'UNAVAILABLE_METRIC', {'states':rows,'referenceYear':2011}, available=bool(rows) and all(r['population2011'] is not None for r in rows))
+            result['evidence'].update(referenceYears=[2011], sourceUrls=[], source='Retained Census 2011 repository join; not independently government-source-certified', limitations=['Historical Census boundary qualifications apply; unavailable joins are not zero.'])
+            session['states'] = names
+            return result
+        if any(y not in available for y in years) or re.search(r'\b(live|today|news|right now)\b', text):
+            result = self._finish(f'Latest accepted annual reporting year: {max(available)}. Current events and requested newer periods are unavailable; no extrapolation is provided.', message, session, conversation_id, 'UNAVAILABLE_YEAR', {}, available=False)
+        else:
+            year = years[-1] if years else max(available) if re.search(r'\b(latest|current|recent)\b', text) else modern.selected_year()
+            selected = ModernAnalytics(self.analytics, year)
+            states = selected.states()
+            names = [s['name'] for s in states if s['name'] in text]
+            if not names and re.match(r'^(and|what about|how about|same)', text): names = session.get('states', [])
+            session['states'] = names
+            metric = 'cyberCrime' if 'cyber' in text else 'womenCrime' if 'women' in text else 'chargesheetRate' if 'chargesheet' in text else 'crimeRate' if 'rate' in text else 'populationPersons' if 'population' in text else 'totalCrime'
+            if any(term in text for term in ('murder', 'rape', 'burglary', 'conviction', 'arrests')):
+                result = self._finish('This category or measure has not been independently ingested; values are unavailable.', message, session, conversation_id, 'UNAVAILABLE_METRIC', {}, available=False)
+            else:
+                if names:
+                    rows = [s for s in states if s['name'] in names]
+                    context = {'states':rows, 'referenceYear':year}
+                    reply = '; '.join(s['name'].title() + ': ' + (format(s[metric], ',.2f') if s.get(metric) is not None else 'Unavailable') for s in rows)
+                else:
+                    summary = selected.national()
+                    key = {'womenCrime':'totalWomenCrime','cyberCrime':'totalCyberCrime','crimeRate':'derivedCrimeRate','populationPersons':'populationPersons','totalCrime':'totalCrime'}.get(metric)
+                    value = summary.get(key) if key else None
+                    context = {'metrics':summary, 'referenceYear':year}
+                    reply = 'India: ' + (format(value, ',.2f') if value is not None else 'Unavailable')
+                reply += f' ({metric}, reporting year {year}). ' + ('Published 2024 rates use their stated population denominators. ' if 'rate' in metric.lower() else '')
+                reply += LIMITS[1] if year == 2024 else 'Historical annual registered cases; no live crime activity is inferred.'
+                result = self._finish(reply, message, session, conversation_id, 'STATE_DATA' if names else 'NATIONAL_DATA', context)
+        metadata = modern.metadata()
+        result['evidence'].update(referenceYears=available, sourceUrls=[s['url'] for s in metadata['sources'] if s.get('url')], limitations=LIMITS, source='Accepted graph evidence; official NCRB additions and qualified retained history')
         return result
 
     @staticmethod

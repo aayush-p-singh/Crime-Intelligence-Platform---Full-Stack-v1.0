@@ -1,0 +1,67 @@
+{
+  "collected": 11,
+  "exitCode": 0,
+  "passed": 11,
+  "failed": 0,
+  "skipped": 0,
+  "preservedLegacyTests": 0,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "phase5/tests/test_official_integration.py::test_atomic_candidate_and_publication_failure",
+      "outcome": "passed",
+      "seconds": 63.2992
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2020-6601285-None]",
+      "outcome": "passed",
+      "seconds": 0.3712
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2021-6096310-None]",
+      "outcome": "passed",
+      "seconds": 0.2533
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2022-5824946-445256]",
+      "outcome": "passed",
+      "seconds": 0.2477
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2023-6241569-448211]",
+      "outcome": "passed",
+      "seconds": 0.2775
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2024-5885867-441534]",
+      "outcome": "passed",
+      "seconds": 0.2623
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_latest_metadata_lineage_graph_and_filters",
+      "outcome": "passed",
+      "seconds": 0.907
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_reports_and_model_protection",
+      "outcome": "passed",
+      "seconds": 4.1551
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_cio_selected_latest_and_unavailable",
+      "outcome": "passed",
+      "seconds": 1.2295
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_explicit_rollback_retains_evidence",
+      "outcome": "passed",
+      "seconds": 20.6478
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_conflicting_stored_revision_cannot_be_reapplied",
+      "outcome": "passed",
+      "seconds": 10.6777
+    }
+  ]
+}

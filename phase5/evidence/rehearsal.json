@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+  "failureIsolationVerified": true,
+  "distinctBackendTestsPassed": 208,
+  "candidateNotVisibleBeforePublication": true,
+  "idempotencyVerified": true,
+  "rollbackVerified": true,
+  "stagingExactGraphVerified": true,
+  "sourcePagesVisuallyReviewed": 8
+}

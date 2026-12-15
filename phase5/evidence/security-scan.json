@@ -1,0 +1,46 @@
+{
+  "proposedFilesScanned": 87,
+  "modifiedFiles": 17,
+  "createdFiles": 70,
+  "configuredSecretValuesChecked": 13,
+  "findings": [],
+  "reviewedNonLiveFixtures": [
+    {
+      "scope": "proposed-source",
+      "file": "phase5/e2e_server.py",
+      "line": 17,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "logical-package",
+      "file": "phase3/e2e_server.py",
+      "line": 16,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "logical-package",
+      "file": "phase4/e2e_server.py",
+      "line": 17,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "logical-package",
+      "file": "phase5/e2e_server.py",
+      "line": 17,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "logical-package",
+      "file": "recovery/tests/test_data.py",
+      "line": 150,
+      "classification": "Temporary isolated target-validation fixture password"
+    }
+  ],
+  "oversizedProposedArtifacts": [],
+  "unrelatedChanges": [],
+  "pythonSyntaxAndJsonChecksPassed": true,
+  "stagedFiles": 0,
+  "containsCredentialConfigurationFiles": false,
+  "logicalArchiveSha256Verified": true,
+  "method": "Exact configured-secret comparison plus private-key/provider-key/JWT/literal-secret pattern scan; secret values never printed"
+}

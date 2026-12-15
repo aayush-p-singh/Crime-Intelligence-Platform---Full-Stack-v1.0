@@ -129,11 +129,16 @@ function StateComparisonComponent() {
     : [];
 
   const historicalData = hasValidData
-    ? ([2020, 2021, 2022] as const).map((year) => ({
-        year: String(year),
-        [state1]: compData[0][`crime${year}`],
-        [state2]: compData[1][`crime${year}`],
-      }))
+    ? compData[0].history.flatMap((row) => {
+        const point = {
+          year: String(row.year),
+          [state1]: row.value,
+          [state2]: compData[1].history.find((h) => h.year === row.year)?.value ?? null,
+        };
+        return row.year === 2024
+          ? [{ year: "Classification change", [state1]: null, [state2]: null }, point]
+          : [point];
+      })
     : [];
   const [reportError, setReportError] = useState<string | null>(null);
   const exportComparison = async () => {
@@ -150,7 +155,7 @@ function StateComparisonComponent() {
   return (
     <AppShell
       title="State Comparison"
-      subtitle="Historical registered-crime comparison - 2022 metrics; 2020-2022 history."
+      subtitle="Selected-year registered-crime comparison; IPC/BNS transition limits historical comparability."
     >
       <div className="p-6 md:p-8 space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
         {/* Selection Bar */}
@@ -214,8 +219,8 @@ function StateComparisonComponent() {
           </button>
         )}
         <p className="text-xs text-[#666]">
-          Retained historical project data, not independently source-certified. Experimental labels
-          are not validated future risk.
+          Selected-year sources and comparison limits are available above and in exports.
+          Experimental labels are not validated future risk.
         </p>
         {/* Dynamic Content Area */}
         {!canCompare ? (
@@ -317,7 +322,7 @@ function StateComparisonComponent() {
               {/* Multi-vector Radar Chart */}
               <div className="bg-white/80 backdrop-blur border border-black/[0.06] rounded-xl p-6 h-[400px] flex flex-col">
                 <h3 className="text-lg font-semibold text-[#111] mb-2">
-                  Registered Crime History (2020-2022)
+                  Registered Crime History (classification break shown)
                 </h3>
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={historicalData}>

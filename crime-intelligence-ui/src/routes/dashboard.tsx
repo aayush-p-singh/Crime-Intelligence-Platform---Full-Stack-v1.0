@@ -245,7 +245,7 @@ function ExecutiveBriefingCard({
           <div>
             <h2 className="text-lg font-bold text-[#111]">Executive Intelligence Briefing</h2>
             <p className="text-xs text-[#666]">
-              Historical database briefing - 2020-2022 - no live retrieval
+              Annual database briefing - selected reporting period - no live retrieval
             </p>
           </div>
         </div>
@@ -270,7 +270,7 @@ function ExecutiveBriefingCard({
           Confidence: {briefing.confidence}
         </span>
         <span
-          title={`Response generated ${new Date(briefing.retrievalTimestamp).toLocaleString()}; historical reference 2020-2022`}
+          title={`Response generated ${new Date(briefing.retrievalTimestamp).toLocaleString()}; selected annual reference period`}
           className="flex items-center gap-2 text-[#666]"
         >
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.3)]" />{" "}
@@ -503,7 +503,10 @@ function DashboardComponent() {
     .slice()
     .sort((a, b) => b.crimeRate! - a.crimeRate!)
     .slice(0, 5);
-  const historicalData = reportQuery.data?.metrics.history ?? [];
+  const reportYear = reportQuery.data?.metrics.referenceYear;
+  const historicalData = (reportQuery.data?.metrics.history ?? []).flatMap((row) =>
+    row.year === 2024 ? [{ name: "Classification change", value: null }, row] : [row],
+  );
   const riskDistribution = Object.entries(
     activeData.reduce<Record<string, number>>((counts, s) => {
       if (s.prediction?.status === "experimental" && s.prediction.risk)
@@ -543,7 +546,7 @@ function DashboardComponent() {
   return (
     <AppShell
       title="Intelligence Dashboard"
-      subtitle="Recovered historical registered-crime statistics - 2020-2022."
+      subtitle="Accepted annual registered-crime statistics. Reporting periods and classification limitations are explicit."
     >
       <div className="p-6 md:p-8 max-w-7xl mx-auto animate-in fade-in duration-500">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 bg-white/80 p-4 rounded-xl border border-black/[0.06] backdrop-blur-sm">
@@ -589,7 +592,7 @@ function DashboardComponent() {
           </p>
         )}
         <p className="mb-4 text-xs text-[#666]">
-          Retained historical NCRB-derived project dataset. Not independently source-certified.
+          {reportQuery.data?.source ?? "Source coverage unavailable."}
           Registered crimes are reported cases; current crime intelligence is unavailable.
         </p>
         <div className="mb-6">
@@ -658,7 +661,7 @@ function DashboardComponent() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
                 <KPICard
-                  title="Registered Crimes (2022)"
+                  title={`Registered Crimes (${reportYear ?? "?"})`}
                   value={formatMetric(totalIncidents)}
                   icon={AlertTriangle}
                   trend={selectedRegion === "All" ? "National Total" : "State Total"}
@@ -667,8 +670,8 @@ function DashboardComponent() {
                 <KPICard
                   title={
                     selectedRegion === "All"
-                      ? "Derived 2022 Crime Rate"
-                      : "Published 2022 Crime Rate"
+                      ? `Derived ${reportYear ?? "?"} Crime Rate`
+                      : `Published ${reportYear ?? "?"} Crime Rate`
                   }
                   value={avgCrimeRate}
                   icon={TrendingUp}
@@ -773,7 +776,7 @@ function DashboardComponent() {
                     <FileText className="h-5 w-5 text-[#0891b2]" />
                     <h3 className="text-base font-bold text-[#111]">
                       {selectedRegion === "All"
-                        ? "Registered Crime History (2020-2022)"
+                        ? "Registered Crime History (classification break shown)"
                         : `${selectedRegion} Registered Crime History`}
                     </h3>
                   </div>

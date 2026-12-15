@@ -16,7 +16,7 @@ from recovery.graph import LOCAL, MARKER, SERVER_VERSION
 
 PORTS = {"primary": (17687, 17474), "test": (17688, 17475), "restore": (17689, 17476)}
 # Separate Phase 4 homes retain the original three instances and flat regression target.
-PORTS.update({"staging": (17690, 17477), "temporal-test": (17691, 17478), "temporal-restore": (17692, 17479)})
+PORTS.update({"staging": (17690, 17477), "temporal-test": (17691, 17478), "temporal-restore": (17692, 17479), "phase5-restore": (17693, 17480), "phase5-logical": (17694, 17481)})
 
 
 def java_home():

@@ -1,0 +1,363 @@
+{
+  "logicalArchiveSha256": "8e2462187f90aa3be6f827c977ae573f3f72c1682a145d26045abf801a58dfce",
+  "standalonePackagedSourcePlanMatched": true,
+  "emptyDatabaseLegacyRebuild": {
+    "mode": "apply",
+    "dataset_id": "crime-intel-historical-2020-2022-v1",
+    "planned_states": 36,
+    "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64",
+    "writes": true,
+    "before": {
+      "nodes": 0,
+      "relationships": 0,
+      "totals": {
+        "crime2020": 0,
+        "crime2021": 0,
+        "crime2022": 0,
+        "womenCrime": 0
+      }
+    },
+    "target_checked": true,
+    "after": {
+      "nodes": 36,
+      "relationships": 0,
+      "totals": {
+        "crime2020": 6601285,
+        "crime2021": 6096310,
+        "crime2022": 5824946,
+        "womenCrime": 445256
+      },
+      "field_by_field_match": true,
+      "content_sha256": "4c994ec7466a530a2f351ef1a9fb62b81bed2cad1ec8f2a71e445a7bdc0e7c64"
+    }
+  },
+  "phase4Rebuild": {
+    "mode": "apply",
+    "writes": true,
+    "targetChecked": true,
+    "role": "phase5-logical",
+    "planSha256": "dde8af930d1a1173d7e2f5e29a3cf79e2d980219fb0147c4fce259014884f046",
+    "before": {
+      "labels": {
+        "BoundaryVersion": 70,
+        "CrimeCategory": 2,
+        "CrimeObservation": 252,
+        "DatasetRevision": 1,
+        "GraphSchema": 1,
+        "Jurisdiction": 36,
+        "PopulationObservation": 72,
+        "SourceRelease": 4
+      },
+      "relationships": {
+        "APPLIES_TO_BOUNDARY": 322,
+        "BELONGS_TO_RELEASE": 4,
+        "CLASSIFIED_AS": 252,
+        "DERIVED_FROM": 324,
+        "HAS_ACCEPTED_REVISION": 1,
+        "HAS_BOUNDARY_VERSION": 70,
+        "HAS_CRIME_OBSERVATION": 252,
+        "HAS_POPULATION_OBSERVATION": 72
+      },
+      "managedNodes": 438,
+      "managedRelationships": 1297,
+      "legacy": {
+        "states": 36,
+        "propertiesUnchanged": true,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        }
+      },
+      "complete": false,
+      "existingManagedNodes": 0,
+      "existingManagedRelationships": 0,
+      "publishFrom": null
+    },
+    "schema": {
+      "uniquenessConstraints": 13,
+      "periodIndexes": 2,
+      "requiredSchemaOnline": true
+    },
+    "after": {
+      "labels": {
+        "BoundaryVersion": 70,
+        "CrimeCategory": 2,
+        "CrimeObservation": 252,
+        "DatasetRevision": 1,
+        "GraphSchema": 1,
+        "Jurisdiction": 36,
+        "PopulationObservation": 72,
+        "SourceRelease": 4
+      },
+      "relationships": {
+        "APPLIES_TO_BOUNDARY": 322,
+        "BELONGS_TO_RELEASE": 4,
+        "CLASSIFIED_AS": 252,
+        "DERIVED_FROM": 324,
+        "HAS_ACCEPTED_REVISION": 1,
+        "HAS_BOUNDARY_VERSION": 70,
+        "HAS_CRIME_OBSERVATION": 252,
+        "HAS_POPULATION_OBSERVATION": 72
+      },
+      "managedNodes": 438,
+      "managedRelationships": 1297,
+      "legacy": {
+        "states": 36,
+        "propertiesUnchanged": true,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        }
+      },
+      "complete": true,
+      "existingManagedNodes": 438,
+      "existingManagedRelationships": 1297,
+      "publishFrom": null
+    },
+    "idempotent": false
+  },
+  "phase5Rebuild": {
+    "mode": "apply",
+    "writes": true,
+    "publicationRequested": true,
+    "role": "phase5-logical",
+    "beforeStage": "baseline",
+    "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+    "before": {
+      "labels": {
+        "BoundaryVersion": 70,
+        "CrimeCategory": 2,
+        "CrimeObservation": 252,
+        "DatasetRevision": 1,
+        "GraphSchema": 1,
+        "Jurisdiction": 36,
+        "PopulationObservation": 72,
+        "SourceRelease": 4
+      },
+      "relationships": {
+        "APPLIES_TO_BOUNDARY": 322,
+        "BELONGS_TO_RELEASE": 4,
+        "CLASSIFIED_AS": 252,
+        "DERIVED_FROM": 324,
+        "HAS_ACCEPTED_REVISION": 1,
+        "HAS_BOUNDARY_VERSION": 70,
+        "HAS_CRIME_OBSERVATION": 252,
+        "HAS_POPULATION_OBSERVATION": 72
+      },
+      "managedNodes": 438,
+      "managedRelationships": 1297,
+      "legacy": {
+        "states": 36,
+        "propertiesUnchanged": true,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        }
+      },
+      "complete": true,
+      "existingManagedNodes": 438,
+      "existingManagedRelationships": 1297,
+      "publishFrom": null
+    },
+    "proposed": {
+      "labels": {
+        "BoundaryVersion": 106,
+        "CrimeCategory": 14,
+        "CrimeObservation": 1476,
+        "DatasetRevision": 2,
+        "GraphSchema": 2,
+        "Jurisdiction": 36,
+        "PopulationObservation": 180,
+        "SourceRelease": 11
+      },
+      "relationships": {
+        "APPLIES_TO_BOUNDARY": 1652,
+        "BELONGS_TO_RELEASE": 15,
+        "CLASSIFIED_AS": 1476,
+        "DERIVED_FROM": 1656,
+        "HAS_ACCEPTED_REVISION": 2,
+        "HAS_BOUNDARY_VERSION": 106,
+        "HAS_CRIME_OBSERVATION": 1476,
+        "HAS_POPULATION_OBSERVATION": 180,
+        "SUPERSEDES": 1
+      },
+      "managedNodes": 1827,
+      "managedRelationships": 6564
+    },
+    "after": {
+      "labels": {
+        "BoundaryVersion": 106,
+        "CrimeCategory": 14,
+        "CrimeObservation": 1476,
+        "DatasetRevision": 2,
+        "GraphSchema": 2,
+        "Jurisdiction": 36,
+        "PopulationObservation": 180,
+        "SourceRelease": 11
+      },
+      "relationships": {
+        "APPLIES_TO_BOUNDARY": 1652,
+        "BELONGS_TO_RELEASE": 15,
+        "CLASSIFIED_AS": 1476,
+        "DERIVED_FROM": 1656,
+        "HAS_ACCEPTED_REVISION": 2,
+        "HAS_BOUNDARY_VERSION": 106,
+        "HAS_CRIME_OBSERVATION": 1476,
+        "HAS_POPULATION_OBSERVATION": 180,
+        "SUPERSEDES": 1
+      },
+      "managedNodes": 1827,
+      "managedRelationships": 6564,
+      "legacy": {
+        "states": 36,
+        "propertiesUnchanged": true,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        }
+      },
+      "complete": true,
+      "existingManagedNodes": 1827,
+      "existingManagedRelationships": 6564,
+      "publishFrom": null
+    },
+    "idempotent": false,
+    "durationSeconds": 16.943319000001793
+  },
+  "repeat": {
+    "mode": "apply",
+    "writes": false,
+    "publicationRequested": true,
+    "role": "phase5-logical",
+    "beforeStage": "published",
+    "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+    "before": {
+      "labels": {
+        "BoundaryVersion": 106,
+        "CrimeCategory": 14,
+        "CrimeObservation": 1476,
+        "DatasetRevision": 2,
+        "GraphSchema": 2,
+        "Jurisdiction": 36,
+        "PopulationObservation": 180,
+        "SourceRelease": 11
+      },
+      "relationships": {
+        "APPLIES_TO_BOUNDARY": 1652,
+        "BELONGS_TO_RELEASE": 15,
+        "CLASSIFIED_AS": 1476,
+        "DERIVED_FROM": 1656,
+        "HAS_ACCEPTED_REVISION": 2,
+        "HAS_BOUNDARY_VERSION": 106,
+        "HAS_CRIME_OBSERVATION": 1476,
+        "HAS_POPULATION_OBSERVATION": 180,
+        "SUPERSEDES": 1
+      },
+      "managedNodes": 1827,
+      "managedRelationships": 6564,
+      "legacy": {
+        "states": 36,
+        "propertiesUnchanged": true,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        }
+      },
+      "complete": true,
+      "existingManagedNodes": 1827,
+      "existingManagedRelationships": 6564,
+      "publishFrom": null
+    },
+    "proposed": {
+      "labels": {
+        "BoundaryVersion": 106,
+        "CrimeCategory": 14,
+        "CrimeObservation": 1476,
+        "DatasetRevision": 2,
+        "GraphSchema": 2,
+        "Jurisdiction": 36,
+        "PopulationObservation": 180,
+        "SourceRelease": 11
+      },
+      "relationships": {
+        "APPLIES_TO_BOUNDARY": 1652,
+        "BELONGS_TO_RELEASE": 15,
+        "CLASSIFIED_AS": 1476,
+        "DERIVED_FROM": 1656,
+        "HAS_ACCEPTED_REVISION": 2,
+        "HAS_BOUNDARY_VERSION": 106,
+        "HAS_CRIME_OBSERVATION": 1476,
+        "HAS_POPULATION_OBSERVATION": 180,
+        "SUPERSEDES": 1
+      },
+      "managedNodes": 1827,
+      "managedRelationships": 6564
+    },
+    "idempotent": true,
+    "durationSeconds": 1.7341120000019146
+  },
+  "verification": {
+    "labels": {
+      "BoundaryVersion": 106,
+      "CrimeCategory": 14,
+      "CrimeObservation": 1476,
+      "DatasetRevision": 2,
+      "GraphSchema": 2,
+      "Jurisdiction": 36,
+      "PopulationObservation": 180,
+      "SourceRelease": 11
+    },
+    "relationships": {
+      "APPLIES_TO_BOUNDARY": 1652,
+      "BELONGS_TO_RELEASE": 15,
+      "CLASSIFIED_AS": 1476,
+      "DERIVED_FROM": 1656,
+      "HAS_ACCEPTED_REVISION": 2,
+      "HAS_BOUNDARY_VERSION": 106,
+      "HAS_CRIME_OBSERVATION": 1476,
+      "HAS_POPULATION_OBSERVATION": 180,
+      "SUPERSEDES": 1
+    },
+    "managedNodes": 1827,
+    "managedRelationships": 6564,
+    "legacy": {
+      "states": 36,
+      "propertiesUnchanged": true,
+      "totals": {
+        "crime2020": 6601285,
+        "crime2021": 6096310,
+        "crime2022": 5824946,
+        "womenCrime": 445256
+      }
+    },
+    "complete": true,
+    "existingManagedNodes": 1827,
+    "existingManagedRelationships": 6564,
+    "publishFrom": null,
+    "stage": "published",
+    "schema": {
+      "uniquenessConstraints": 13,
+      "periodIndexes": 2,
+      "requiredSchemaOnline": true
+    },
+    "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+    "acceptedRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+    "totalNodes": 1863,
+    "role": "phase5-logical"
+  },
+  "nativeDumpUsed": false,
+  "latestLogicalArchiveSha256": "5eb229f6dfba4f176324dddb19b039943caa2c7fc55a6c0044e424a30fed0be7",
+  "latestStandalonePlanMatched": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+  "latestPackageMatchedReconstructedGraph": true,
+  "latestRepeatIdempotent": true
+}

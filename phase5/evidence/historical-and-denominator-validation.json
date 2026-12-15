@@ -1,0 +1,43 @@
+{
+  "historical2022CountDifferences": [],
+  "checkedJurisdictionCounts": 72,
+  "outsideRoundingInterval": [],
+  "population2024PersonsSum": 1404930000,
+  "publishedNationalPopulationLakh": 14049.1,
+  "population2023StateAvailability": "unavailable in acquired tables; no inferred State denominators",
+  "roundingChecksSummary": [
+    {
+      "category": "cyber",
+      "jurisdictionsChecked": 36,
+      "withinPublishedRoundingInterval": 36,
+      "outsidePublishedRoundingInterval": 0
+    },
+    {
+      "category": "ipc-bns",
+      "jurisdictionsChecked": 36,
+      "withinPublishedRoundingInterval": 36,
+      "outsidePublishedRoundingInterval": 0
+    },
+    {
+      "category": "sll",
+      "jurisdictionsChecked": 36,
+      "withinPublishedRoundingInterval": 36,
+      "outsidePublishedRoundingInterval": 0
+    },
+    {
+      "category": "total",
+      "jurisdictionsChecked": 36,
+      "withinPublishedRoundingInterval": 36,
+      "outsidePublishedRoundingInterval": 0
+    },
+    {
+      "category": "women",
+      "jurisdictionsChecked": 36,
+      "withinPublishedRoundingInterval": 36,
+      "outsidePublishedRoundingInterval": 0
+    }
+  ],
+  "totalRoundingChecks": 180,
+  "detailedEvidenceSha256": "dea1ca4892b90b6ae4a46b7b54f094dcac09a54d8c7682d0f835160aa863db6b",
+  "detailedEvidencePolicy": "Detailed source-value comparison retained owner-local; public evidence contains validation counts only while redistribution permissions remain unresolved."
+}

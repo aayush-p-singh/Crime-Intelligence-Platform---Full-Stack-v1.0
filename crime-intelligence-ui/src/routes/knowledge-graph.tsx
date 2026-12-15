@@ -86,6 +86,11 @@ function KnowledgeGraphComponent() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
   const [selectedState, setSelectedState] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const { data: metadata } = useQuery({
+    queryKey: ["data-metadata"],
+    queryFn: api.getDataMetadata,
+  });
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null);
   const [hoverNode, setHoverNode] = useState<GraphNode | null>(null);
@@ -123,8 +128,8 @@ function KnowledgeGraphComponent() {
     isLoading: isGraphLoading,
     error: graphError,
   } = useQuery({
-    queryKey: ["stored-knowledge-graph", selectedState],
-    queryFn: () => api.getKnowledgeGraph(selectedState),
+    queryKey: ["stored-knowledge-graph", selectedState, selectedCategory],
+    queryFn: () => api.getKnowledgeGraph(selectedState, selectedCategory || undefined),
     enabled: !!selectedState,
   });
 
@@ -273,6 +278,26 @@ function KnowledgeGraphComponent() {
     >
       <div className="h-[calc(100vh-100px)] w-full flex flex-col pb-4 max-w-[1800px] mx-auto animate-in fade-in duration-500">
         {/* Controls Header */}
+        {metadata?.categories && (
+          <label className="text-xs text-[#666] mb-2">
+            Crime category{" "}
+            <select
+              aria-label="Graph crime category"
+              className="border border-black/10 rounded bg-white p-1 max-w-sm"
+              value={selectedCategory}
+              onChange={(event) => setSelectedCategory(event.target.value)}
+            >
+              <option value="">All available in selected year</option>
+              {metadata.categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.canonicalName} (
+                  {category.id.includes("2024") ? "IPC/BNS transition" : "earlier classification"})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+
         <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-white border border-black/[0.06] rounded-xl p-3 shadow-sm mb-4 shrink-0 z-10 relative">
           <div className="flex items-center space-x-3 w-full sm:w-auto">
             <div className="w-8 h-8 rounded-lg bg-black/[0.03] border border-black/[0.05] flex items-center justify-center">

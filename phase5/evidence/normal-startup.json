@@ -1,0 +1,62 @@
+{
+  "backend": "http://127.0.0.1:5000",
+  "frontend": "http://127.0.0.1:5173",
+  "normalPhase3StartupScripts": true,
+  "primaryLatestYear": 2024,
+  "primaryLatestCrime": 5885867,
+  "historical2022Crime": 5824946,
+  "selectedYearReturnedToLatest": true,
+  "developmentAuthenticationEnforced": true,
+  "noInjectedAuthentication": true,
+  "responses": [
+    {
+      "path": "/api/data/metadata",
+      "status": 200
+    },
+    {
+      "path": "/map-data",
+      "status": 200
+    },
+    {
+      "path": "/api/executive-briefing",
+      "status": 200
+    },
+    {
+      "path": "/api/report",
+      "status": 200
+    },
+    {
+      "path": "/api/data/metadata",
+      "status": 200
+    },
+    {
+      "path": "/api/report",
+      "status": 200
+    },
+    {
+      "path": "/api/executive-briefing",
+      "status": 200
+    },
+    {
+      "path": "/map-data",
+      "status": 200
+    },
+    {
+      "path": "/api/data/metadata",
+      "status": 200
+    },
+    {
+      "path": "/map-data",
+      "status": 200
+    },
+    {
+      "path": "/api/report",
+      "status": 200
+    },
+    {
+      "path": "/api/executive-briefing",
+      "status": 200
+    }
+  ],
+  "runtimeErrors": []
+}

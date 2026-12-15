@@ -1,0 +1,56 @@
+{
+  "role": "phase5-restore",
+  "sourceSha256": "e8d2e0b155453a48e11c5b07fb7ff44040a3d72e09a3d22a8fc259225227c3bd",
+  "restoredOffline": true,
+  "started": true,
+  "verification": {
+    "labels": {
+      "BoundaryVersion": 106,
+      "CrimeCategory": 14,
+      "CrimeObservation": 1476,
+      "DatasetRevision": 2,
+      "GraphSchema": 2,
+      "Jurisdiction": 36,
+      "PopulationObservation": 180,
+      "SourceRelease": 11
+    },
+    "relationships": {
+      "APPLIES_TO_BOUNDARY": 1652,
+      "BELONGS_TO_RELEASE": 15,
+      "CLASSIFIED_AS": 1476,
+      "DERIVED_FROM": 1656,
+      "HAS_ACCEPTED_REVISION": 2,
+      "HAS_BOUNDARY_VERSION": 106,
+      "HAS_CRIME_OBSERVATION": 1476,
+      "HAS_POPULATION_OBSERVATION": 180,
+      "SUPERSEDES": 1
+    },
+    "managedNodes": 1827,
+    "managedRelationships": 6564,
+    "legacy": {
+      "states": 36,
+      "propertiesUnchanged": true,
+      "totals": {
+        "crime2020": 6601285,
+        "crime2021": 6096310,
+        "crime2022": 5824946,
+        "womenCrime": 445256
+      }
+    },
+    "complete": true,
+    "existingManagedNodes": 1827,
+    "existingManagedRelationships": 6564,
+    "publishFrom": null,
+    "stage": "published",
+    "schema": {
+      "uniquenessConstraints": 13,
+      "periodIndexes": 2,
+      "requiredSchemaOnline": true
+    },
+    "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+    "acceptedRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+    "totalNodes": 1863,
+    "role": "phase5-restore"
+  },
+  "allManagedPropertiesEdgesAndLegacyStatesMatched": true
+}

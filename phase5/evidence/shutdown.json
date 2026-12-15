@@ -1,0 +1,40 @@
+{
+  "isolatedInstances": [
+    {
+      "role": "test",
+      "running": false,
+      "graceful_shutdown": true
+    },
+    {
+      "role": "restore",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "staging",
+      "running": false,
+      "graceful_shutdown": true
+    },
+    {
+      "role": "temporal-test",
+      "running": false,
+      "graceful_shutdown": true
+    },
+    {
+      "role": "temporal-restore",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "phase5-restore",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "phase5-logical",
+      "running": false,
+      "already_stopped": true
+    }
+  ],
+  "primaryIntentionallyKeptRunning": true
+}

@@ -1,0 +1,345 @@
+{
+  "national": {
+    "medianMs": 283.33199999906356,
+    "samplesMs": [
+      279.50310000233003,
+      265.0023999995028,
+      321.9920999981696,
+      283.33199999906356,
+      347.7220999993733
+    ]
+  },
+  "jurisdiction": {
+    "medianMs": 275.77739999833284,
+    "samplesMs": [
+      277.4440000030154,
+      275.77739999833284,
+      260.1778000025661,
+      247.42189999960829,
+      279.2520999973931
+    ]
+  },
+  "comparison": {
+    "medianMs": 233.64159999982803,
+    "samplesMs": [
+      233.64159999982803,
+      238.15189999731956,
+      248.07959999816376,
+      224.6527999996033,
+      222.56740000011632
+    ]
+  },
+  "graph": {
+    "medianMs": 177.2067000019888,
+    "samplesMs": [
+      179.67209999915212,
+      171.54179999852204,
+      177.2067000019888,
+      213.49779999945895,
+      172.41809999904945
+    ]
+  },
+  "databaseBytes": 13141152,
+  "periodQueryPlan": {
+    "operator": "ProduceResults@neo4j",
+    "children": [
+      {
+        "operator": "Projection@neo4j",
+        "children": [
+          {
+            "operator": "NodeIndexSeek@neo4j",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "actualSelectedYearQueryPlan": {
+    "operator": "ProduceResults@neo4j",
+    "children": [
+      {
+        "operator": "Projection@neo4j",
+        "children": [
+          {
+            "operator": "Top@neo4j",
+            "children": [
+              {
+                "operator": "Projection@neo4j",
+                "children": [
+                  {
+                    "operator": "Filter@neo4j",
+                    "children": [
+                      {
+                        "operator": "Expand(All)@neo4j",
+                        "children": [
+                          {
+                            "operator": "Filter@neo4j",
+                            "children": [
+                              {
+                                "operator": "Expand(All)@neo4j",
+                                "children": [
+                                  {
+                                    "operator": "SemiApply@neo4j",
+                                    "children": [
+                                      {
+                                        "operator": "Filter@neo4j",
+                                        "children": [
+                                          {
+                                            "operator": "Expand(All)@neo4j",
+                                            "children": [
+                                              {
+                                                "operator": "Filter@neo4j",
+                                                "children": [
+                                                  {
+                                                    "operator": "NodeByLabelScan@neo4j",
+                                                    "children": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "operator": "Filter@neo4j",
+                                        "children": [
+                                          {
+                                            "operator": "Expand(All)@neo4j",
+                                            "children": [
+                                              {
+                                                "operator": "Argument@neo4j",
+                                                "children": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "observationCoverage": [
+    {
+      "year": 2020,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2021,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-sll-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-total-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-women-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:women-crime",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:women-crime",
+      "metric": "share_registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-sll-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-total-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-women-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-bns-component-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-cyber-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-cyber-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-cyber-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-ipc-component-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-sll-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-sll-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-sll-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-total-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-total-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-total-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-women-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-women-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-women-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    }
+  ],
+  "machineSpecific": true,
+  "sampleSize": 5,
+  "optimization": "Reuse validated observation/category reads within one short-lived analytical operation only; no cross-request cache or stale accepted values",
+  "scope": "Small local dataset, concurrent validation may affect timings; not production-scale evidence"
+}

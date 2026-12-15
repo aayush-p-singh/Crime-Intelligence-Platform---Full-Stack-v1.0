@@ -47,17 +47,18 @@ export function buildHistoricalReport(packet: ReportPacket): jsPDF {
     }
     y += 3;
   };
+  const year = packet.metrics.referenceYear;
   line("Historical summary", true);
-  line(`2022 registered crimes: ${formatMetric(packet.metrics.totalCrime)}`);
-  line(`2022 reported crimes against women: ${formatMetric(packet.metrics.totalWomenCrime)}`);
+  line(`${year} registered crimes: ${formatMetric(packet.metrics.totalCrime)}`);
+  line(`${year} reported crimes against women: ${formatMetric(packet.metrics.totalWomenCrime)}`);
   line(
-    `2020-2022 combined registered crimes: ${formatMetric(packet.metrics.combinedHistoricalCrime)}`,
+    `Combined registered crimes (only compatible periods): ${formatMetric(packet.metrics.combinedHistoricalCrime)}`,
   );
   line(
     `Coverage: ${packet.metrics.coverage.jurisdictions}/${packet.metrics.coverage.expected} jurisdictions`,
   );
   line(
-    `Derived 2022 rate per 100,000 projected persons: ${formatMetric(packet.metrics.derivedCrimeRate, 2)}`,
+    `Derived ${year} rate per 100,000 projected persons: ${formatMetric(packet.metrics.derivedCrimeRate, 2)}`,
   );
   line("This derived rate is not a source-published rate. State percentages are not averaged.");
   line("Annual registered-crime totals", true);
@@ -67,19 +68,44 @@ export function buildHistoricalReport(packet: ReportPacket): jsPDF {
   line(packet.source);
   line(packet.populationDenominator);
   for (const limitation of packet.limitations) line(limitation);
-  line(
-    "Original government download URLs and table identifiers are unavailable; none are invented.",
-  );
+  for (const source of packet.sourceMetadata ?? []) {
+    line(`${source.title}${source.table ? ` (Table ${source.table})` : ""}`);
+    line(
+      `Retrieved: ${source.retrievedAt ?? "Unavailable"}; publication date: ${source.publicationDateStatus ?? "Unavailable"}`,
+    );
+    if (source.contentSha256) line(`Source SHA-256: ${source.contentSha256}`);
+  }
+  if (packet.sourceUrls.length) {
+    for (const url of packet.sourceUrls) line(url);
+  } else line("Original government download URLs and table identifiers unavailable.");
   for (const state of packet.states) {
+    // Keep each jurisdiction's label, figures and qualifications together.
+    const blockText = [
+      state.name.toUpperCase(),
+      `${year} registered crimes: ${formatMetric(state.totalCrime)}; women-crime cases: ${formatMetric(state.womenCrime)}`,
+      `Source-published ${year} crime rate per lakh: ${formatMetric(state.crimeRate, 1)}; chargesheet rate (%): ${formatMetric(state.chargesheetRate, 1)}`,
+      `Selected-year projected population: ${formatMetric(state.populationPersons ?? (year === 2022 ? state.population2022Persons : null))} persons (${year})`,
+      `2011 Census population (not a same-year denominator): ${formatMetric(state.population2011)}`,
+      `Quality limitations: ${state.quality.join(", ")}`,
+    ];
+    const blockHeight =
+      11 +
+      blockText
+        .slice(1)
+        .reduce((height, text) => height + pdf.splitTextToSize(text, 178).length * 5 + 3, 0);
+    if (y + blockHeight > 270) {
+      pdf.addPage();
+      y = 20;
+    }
     line(state.name.toUpperCase(), true);
     line(
-      `2022 registered crimes: ${formatMetric(state.totalCrime)}; women-crime cases: ${formatMetric(state.womenCrime)}`,
+      `${year} registered crimes: ${formatMetric(state.totalCrime)}; women-crime cases: ${formatMetric(state.womenCrime)}`,
     );
     line(
-      `Source-published 2022 crime rate per lakh: ${formatMetric(state.crimeRate, 1)}; chargesheet rate (%): ${formatMetric(state.chargesheetRate, 1)}`,
+      `Source-published ${year} crime rate per lakh: ${formatMetric(state.crimeRate, 1)}; chargesheet rate (%): ${formatMetric(state.chargesheetRate, 1)}`,
     );
     line(
-      `Projected population 2022: ${formatMetric(state.population2022, 1)} lakh / ${formatMetric(state.population2022Persons)} persons`,
+      `Selected-year projected population: ${formatMetric(state.populationPersons ?? (year === 2022 ? state.population2022Persons : null))} persons (${year})`,
     );
     line(
       `2011 Census population (not a same-year denominator): ${formatMetric(state.population2011)}`,

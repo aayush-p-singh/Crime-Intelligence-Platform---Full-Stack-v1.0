@@ -19,6 +19,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ReportingPeriod } from "./ReportingPeriod";
 import { ParticleSystem } from "./ParticleSystem";
 import { useAuth } from "../hooks/useAuth";
 
@@ -223,7 +224,7 @@ export function AppShell({ children, title, subtitle }: AppShellProps) {
               <p className="text-[10px] font-mono font-medium text-[#111] tracking-tight">
                 HISTORICAL WORKSPACE
               </p>
-              <p className="text-[9px] text-[#999] font-mono mt-0.5">RETAINED DATA: 2020-2022</p>
+              <p className="text-[9px] text-[#999] font-mono mt-0.5">ANNUAL SOURCE EVIDENCE</p>
             </div>
           </div>
         </div>
@@ -430,6 +431,9 @@ export function AppShell({ children, title, subtitle }: AppShellProps) {
             </div>
           </div>
         </header>
+        <div className="px-5 md:px-8 py-2 shrink-0 relative z-40">
+          <ReportingPeriod />
+        </div>
 
         {/* Content Canvas */}
         <div className="flex-1 overflow-auto custom-scrollbar relative z-20 px-3 lg:px-5 pb-6 pt-3">

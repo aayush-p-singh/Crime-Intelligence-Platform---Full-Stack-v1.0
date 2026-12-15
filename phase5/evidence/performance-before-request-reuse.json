@@ -1,0 +1,265 @@
+{
+  "national": {
+    "medianMs": 1575.4173999994237,
+    "samplesMs": [
+      1630.65369999822,
+      1478.2090000007884,
+      1575.4173999994237,
+      1661.6075999991153,
+      1430.4693000012776
+    ]
+  },
+  "jurisdiction": {
+    "medianMs": 907.3024000026635,
+    "samplesMs": [
+      1073.027299997193,
+      896.9648999991477,
+      861.4131000031193,
+      907.3024000026635,
+      918.3388999990711
+    ]
+  },
+  "comparison": {
+    "medianMs": 859.4620999974723,
+    "samplesMs": [
+      869.9906000001647,
+      799.0113999985624,
+      867.7281999989646,
+      859.4620999974723,
+      859.0330000006361
+    ]
+  },
+  "graph": {
+    "medianMs": 327.13589999912074,
+    "samplesMs": [
+      396.2929000008444,
+      370.4662999989523,
+      327.13589999912074,
+      304.3686999990314,
+      280.0643000009586
+    ]
+  },
+  "databaseBytes": 13141152,
+  "periodQueryPlan": {
+    "operator": "ProduceResults@neo4j",
+    "children": [
+      {
+        "operator": "Projection@neo4j",
+        "children": [
+          {
+            "operator": "NodeIndexSeek@neo4j",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "observationCoverage": [
+    {
+      "year": 2020,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2021,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:ipc-sll-total",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-sll-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-total-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:official-women-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:women-crime",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2022,
+      "category": "ci:category:women-crime",
+      "metric": "share_registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-sll-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-total-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2023,
+      "category": "ci:category:official-women-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-bns-component-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-cyber-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-cyber-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-cyber-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-ipc-component-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-sll-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-sll-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-sll-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-total-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-total-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-total-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-women-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-women-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "observations": 36
+    },
+    {
+      "year": 2024,
+      "category": "ci:category:official-women-ipc-bns-2024",
+      "metric": "registered_cases",
+      "observations": 36
+    }
+  ],
+  "machineSpecific": true,
+  "scope": "Five samples after warm-up; local dataset; concurrent validation can affect timings; not a production-scale claim"
+}

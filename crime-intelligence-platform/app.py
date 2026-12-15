@@ -48,6 +48,8 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
             limiter.check(g.user["id"])
         elif request.endpoint == "threat_forecast":
             limiter.check("forecast:" + (request.remote_addr or "unknown"))
+        if config.reader_mode == 'legacy' and request.args.get('year') not in (None, '2022'):
+            raise APIError('LEGACY_YEAR_SELECTION_UNAVAILABLE', 'Explicit legacy mode exposes the fixed 2022 snapshot; its history is separately labelled.', 409)
 
     @application.after_request
     def headers(response):
@@ -113,7 +115,16 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
         except APIError:
             pass
         return jsonify({"status": "ready" if all(checks.values()) else "not-ready", "checks": checks, "readerMode": config.reader_mode,
-                        "historicalPeriod": "2020–2022", "optionalExternalAI": "disabled" if not config.external_ai_enabled else "configured-not-live-verified"}), 200 if all(checks.values()) else 503
+                        "historicalPeriod": str(analytics.national()["referenceYear"]) if checks["database"] and analytics.modern() else "2020–2022", "optionalExternalAI": "disabled" if not config.external_ai_enabled else "configured-not-live-verified"}), 200 if all(checks.values()) else 503
+
+    @application.get('/api/data/metadata')
+    def data_metadata():
+        modern = analytics.modern()
+        if modern:
+            return jsonify(modern.metadata())
+        return jsonify({'availableYears':[2020,2021,2022], 'latestAcceptedYear':2022, 'yearSelectionSupported':False,
+                        'sourceVerification':'retained-repository-reconciled', 'publicationDate':None,
+                        'limitations':LIMITATIONS, 'sources':[]})
 
     @application.get("/states")
     def states():
@@ -147,7 +158,7 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
     @application.get("/api/dashboard/risk-distribution")
     @application.get("/api/charts/risk-distribution")
     def risk_distribution():
-        classifications = [model.predict_state(s)["risk"] for s in analytics.states()]
+        classifications = [prediction(s)["risk"] for s in analytics.states() if s["referenceYear"] == 2022]
         return jsonify([{"name": label, "value": classifications.count(label), "classificationKind": "legacy-experimental"} for label in sorted(set(classifications))])
 
     @application.get("/api/predict/<state>")
@@ -235,11 +246,25 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
     def insight(state, metric):
         if metric not in {"crimeRate", "womenCrime", "chargesheetRate", "totalCrime"}:
             raise APIError("INVALID_METRIC", "Unsupported historical insight metric.")
-        value = analytics.state(state)[metric]
-        return jsonify({"insight": f"{state}, 2022 {metric}: {value if value is not None else 'Data unavailable'}. {SOURCE}.", "source": SOURCE, "referenceYear": 2022})
+        record = analytics.state(state)
+        value, year = record[metric], record['referenceYear']
+        return jsonify({"insight": f"{state}, {year} {metric}: {value if value is not None else 'Data unavailable'}. {record['source']}.", "source": record['source'], "referenceYear": year})
 
     @application.get("/api/executive-briefing")
     def executive_briefing():
+        modern = analytics.modern()
+        if modern:
+            summary, metadata = modern.national(), modern.metadata()
+            year = summary['referenceYear']
+            return jsonify({'executiveSummary':f"Annual {year} overview: {summary['totalCrime']:,} registered crimes; {summary['totalWomenCrime'] if summary['totalWomenCrime'] is not None else 'unavailable'} reported women-crime cases.",
+                'majorNationalThreats':'Descriptive registration counts do not establish current threats.', 'majorInternationalThreats':'Unavailable.',
+                'cybercrimeUpdates':f"{year}: {summary['totalCyberCrime'] if summary['totalCyberCrime'] is not None else 'Unavailable'} registered cybercrime cases.",
+                'financialFraudUpdates':'Not independently ingested.', 'emergingCrimeTrends':metadata['limitations'][1],
+                'recommendedActions':'Review sources, metric coverage and classification limitations.', 'riskLevel':'Unavailable', 'confidence':'Official additions; retained history separately qualified',
+                'retrievalTimestamp':datetime.now(timezone.utc).isoformat(), 'retrievalRequired':False,'retrievalSucceeded':False,
+                'sources':[{'title':r['title'],'url':r['url'],'publicationDate':None,'sourceName':r.get('publisher')} for r in metadata['sources'] if r.get('url')],
+                'status':'historical','partial':False,'referencePeriod':str(year),'source':summary['source'],
+                'notice':'Annual accepted database evidence; no live retrieval or AI synthesis.','limitations':metadata['limitations']})
         summary = analytics.national()
         display = lambda value: f"{value:,}" if value is not None else "Data unavailable"
         return jsonify({"executiveSummary": f"Historical 2022 overview: {display(summary['totalCrime'])} registered crimes and {display(summary['totalWomenCrime'])} reported crimes against women across 36 jurisdictions.",

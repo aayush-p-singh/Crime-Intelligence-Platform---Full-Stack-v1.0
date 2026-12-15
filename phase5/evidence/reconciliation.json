@@ -1,0 +1,79 @@
+{
+  "tables": {
+    "ipc-bns": {
+      "nationalCounts": [
+        3561379,
+        3763102,
+        1903047,
+        1641561,
+        3544608
+      ],
+      "jurisdictions": 36,
+      "status": "36 jurisdiction sums equal printed national counts"
+    },
+    "sll": {
+      "nationalCounts": [
+        2263567,
+        2478467,
+        2341259
+      ],
+      "jurisdictions": 36,
+      "status": "36 jurisdiction sums equal printed national counts"
+    },
+    "total": {
+      "nationalCounts": [
+        5824946,
+        6241569,
+        5885867
+      ],
+      "jurisdictions": 36,
+      "status": "36 jurisdiction sums equal printed national counts"
+    },
+    "women": {
+      "nationalCounts": [
+        445256,
+        448211,
+        441534
+      ],
+      "jurisdictions": 36,
+      "status": "36 jurisdiction sums equal printed national counts"
+    },
+    "cyber": {
+      "nationalCounts": [
+        65893,
+        86420,
+        101928
+      ],
+      "jurisdictions": 36,
+      "status": "36 jurisdiction sums equal printed national counts"
+    }
+  },
+  "independentNationalTable": [
+    {
+      "year": 2022,
+      "populationLakh": 13797.5,
+      "ipc": 3561379,
+      "sll": 2263567,
+      "total": 5824946,
+      "crimeRate": 422.2
+    },
+    {
+      "year": 2023,
+      "populationLakh": 13923.3,
+      "ipc": 3763102,
+      "sll": 2478467,
+      "total": 6241569,
+      "crimeRate": 448.3
+    },
+    {
+      "year": 2024,
+      "populationLakh": 14049.1,
+      "ipc": 3544608,
+      "sll": 2341259,
+      "total": 5885867,
+      "crimeRate": 418.9
+    }
+  ],
+  "ipcPlusSllPartition": "passed",
+  "criticalConflicts": []
+}

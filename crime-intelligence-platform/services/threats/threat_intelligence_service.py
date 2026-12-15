@@ -24,7 +24,7 @@ class ThreatIntelligenceService:
         return {"name": state["name"], "riskLevel": None, "threatScore": None, "confidence": "Unavailable", "lastUpdated": datetime.now(timezone.utc).isoformat(),
             "historicalStatistics": state, "prediction": prediction, "recentIntelligence": "Current intelligence unavailable.",
             "cyberActivity": "Category unavailable.", "financialFraudActivity": "Category unavailable.", "emergingThreats": [],
-            "executiveSummary": "Historical 2020-2022 evidence only; no validated current threat assessment.", "threatAssessment": "Unsupported by current historical source.",
+            "executiveSummary": f"Annual {state['referenceYear']} descriptive evidence; no validated current threat assessment.", "threatAssessment": "Unsupported by current historical source.",
             "policeRecommendations": [], "citizenRecommendations": [], "recentHeadlines": [], "supportingSources": [],
             "categoryScores": {key: None for key in CATEGORY_KEYS}}
 

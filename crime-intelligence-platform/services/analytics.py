@@ -39,11 +39,29 @@ class AnalyticsService:
     def reader_mode(self):
         return getattr(getattr(self.database, "config", None), "reader_mode", "legacy")
 
+    def modern(self, year=None):
+        if self.reader_mode != 'temporal':
+            return None
+        from phase5.reader import published, ModernAnalytics
+        from flask import has_request_context, g
+        if has_request_context():
+            key = '_official_snapshot_present'
+            if not hasattr(g, key): setattr(g, key, bool(published(self.database)))
+            available = getattr(g, key)
+        else:
+            available = bool(published(self.database))
+        return ModernAnalytics(self, year) if available else None
+
     def temporal_reader(self):
+        modern = self.modern()
+        if modern:
+            return modern.reader
         from phase4.reader import TemporalReader
         return TemporalReader(self.database)
 
     def states(self):
+        modern = self.modern()
+        if modern: return modern.states()
         try:
             raw = self.temporal_reader().compatibility_states() if self.reader_mode == "temporal" else [row["state"] for row in self.database.run_query(STATES_QUERY)]
         except ValueError:
@@ -107,15 +125,24 @@ class AnalyticsService:
                 "source": SOURCE, "limitations": LIMITATIONS}
 
     def national(self):
+        modern = self.modern()
+        if modern: return modern.national()
         return self.aggregate(self.states())
 
     def rankings(self, metric, limit=10):
         if metric not in METRICS or type(limit) is not int or not 1 <= limit <= 36:
             raise APIError("INVALID_METRIC", "Unsupported metric or ranking limit.")
-        return [{"name": row["name"], "value": row[metric], **METRICS[metric]} for row in
+        return [{"name": row["name"], "value": row[metric], **METRICS[metric], "year": row["referenceYear"], "field": METRICS[metric]["field"] if row["referenceYear"] == 2022 else metric} for row in
                 sorted((s for s in self.states() if s[metric] is not None), key=lambda s: (-s[metric], s["name"]))[:limit]]
 
     def graph(self, state):
+        modern = self.modern()
+        if modern:
+            from flask import has_request_context, request
+            try:
+                return modern.graph(state, request.args.get('category') if has_request_context() else None)
+            except ValueError:
+                raise APIError('INVALID_GRAPH_FILTER', 'Invalid graph jurisdiction/category filter.') from None
         if self.reader_mode == "temporal":
             self.state(state)  # Same public jurisdiction validation and availability semantics.
             try:
@@ -132,6 +159,8 @@ class AnalyticsService:
                 "notice": "The recovered database contains 36 State nodes and zero persisted relationships." if count == 0 else f"Legacy State projection selected; no links displayed. The database contains {count} additional persisted relationships, not validated by this legacy projection. Select temporal reader to validate and inspect statistical/provenance links."}
 
     def report(self, names=None):
+        modern = self.modern()
+        if modern: return modern.report(names)
         if names is None:
             rows, expected = self.states(), 36
         elif len(names) == 1:

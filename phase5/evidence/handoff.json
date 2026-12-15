@@ -1,0 +1,43 @@
+{
+  "status": "COMPLETE",
+  "recordedAt": "2026-12-15T14:42:27.373810+00:00",
+  "branch": "recovery/crime-intel-v2-phase5",
+  "head": "58105f6bde4553e6103bf513751752f6a2d24a62",
+  "latestActualReportingYear": 2024,
+  "totalCrime2024": 5885867,
+  "womenCrime2024": 441534,
+  "cyberCrime2024": 101928,
+  "graphNodes": 1863,
+  "graphRelationships": 6564,
+  "backendDistinctTestsPassed": 208,
+  "frontendTestsPassed": 9,
+  "browserChecksPassed": 22,
+  "primaryReadiness": {
+    "checks": {
+      "assets": true,
+      "database": true,
+      "model": true
+    },
+    "historicalPeriod": "2024",
+    "optionalExternalAI": "disabled",
+    "readerMode": "temporal",
+    "status": "ready"
+  },
+  "frontendReady": true,
+  "databaseRolesRunning": {
+    "primary": true,
+    "test": false,
+    "restore": false,
+    "staging": false,
+    "temporal-test": false,
+    "temporal-restore": false,
+    "phase5-restore": false,
+    "phase5-logical": false
+  },
+  "phase5Committed": false,
+  "phase5Pushed": false,
+  "phase6Started": false,
+  "paidAICalls": 0,
+  "deployments": 0,
+  "workingTreeIntentionallyUncommittedForOwnerReview": true
+}

@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "scope": "national",
+      "reportingYear": 2024,
+      "pages": 12,
+      "bytes": 55968,
+      "sha256": "2d32b5a12482f81f9035e60bfccd0689734a48023cf27c9999dc958ec4afcfbf",
+      "matchedSelectedYearDatabaseTotals": true,
+      "matchedEveryStateRow": true,
+      "matchedAllAnnualHistoryTotals": true,
+      "sourceChecksumsAndUrlsPresent": true,
+      "classificationAndDenominatorLimitationsPresent": true
+    },
+    {
+      "scope": "delhi",
+      "reportingYear": 2024,
+      "pages": 4,
+      "bytes": 16156,
+      "sha256": "abd5b44c45d1ed289d5240a4be227986080a630b9568f5fcf4b48fb519f37852",
+      "matchedSelectedYearDatabaseTotals": true,
+      "matchedEveryStateRow": true,
+      "matchedAllAnnualHistoryTotals": true,
+      "sourceChecksumsAndUrlsPresent": true,
+      "classificationAndDenominatorLimitationsPresent": true
+    },
+    {
+      "scope": "comparison",
+      "reportingYear": 2024,
+      "pages": 4,
+      "bytes": 17201,
+      "sha256": "28a28947f649d3b563f252fb99d627769813c3a3bdc22c7928733f03b4ed1fa7",
+      "matchedSelectedYearDatabaseTotals": true,
+      "matchedEveryStateRow": true,
+      "matchedAllAnnualHistoryTotals": true,
+      "sourceChecksumsAndUrlsPresent": true,
+      "classificationAndDenominatorLimitationsPresent": true
+    }
+  ],
+  "visualReview": {
+    "status": "passed",
+    "pagesInspected": 20,
+    "renderer": "Poppler pdftoppm; all pages rendered and visually inspected",
+    "layout": "Existing report design retained; jurisdiction blocks kept together, no clipped figures/overlaps/orphan trailing page observed",
+    "rawFiles": "owner-local ignored browser downloads and PNG renders"
+  }
+}

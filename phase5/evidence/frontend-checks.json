@@ -1,0 +1,26 @@
+{
+  "format": {
+    "exitCode": 0
+  },
+  "typescript": {
+    "exitCode": 0
+  },
+  "tests": {
+    "exitCode": 0,
+    "passed": 9,
+    "failed": 0
+  },
+  "formatCheck": {
+    "exitCode": 0
+  },
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 29,
+    "existingWarnings": 29,
+    "introducedWarnings": 0
+  },
+  "build": {
+    "exitCode": 0
+  }
+}

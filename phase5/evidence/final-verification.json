@@ -1,0 +1,1034 @@
+{
+  "protectedAssets": {
+    "data/ipc_sll_statewise.csv": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+    "data/women_crime_statewise.csv": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+    "data/processed/final_project_dataset.csv": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+    "data/population_census_2011.xlsx": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+    "crime_model.pkl": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+    "crime_data_analysis_final.ipynb": "ebadbc93c5df351e4b928fd92e880604e743219abd92dde63c12b903a3906381"
+  },
+  "originalBackupSha256": {
+    "native": "bd416cec438e133505cc783ef2c7fa8823111f586fc8a7686e37f5c0201640b0",
+    "logical": "4dbdfc1d9d8316d255b3b285a9a9bff5dda1a3a2dc3a10b98f153cd3d5322cc0"
+  },
+  "graph": {
+    "labels": {
+      "BoundaryVersion": 106,
+      "CrimeCategory": 14,
+      "CrimeObservation": 1476,
+      "DatasetRevision": 2,
+      "GraphSchema": 2,
+      "Jurisdiction": 36,
+      "PopulationObservation": 180,
+      "SourceRelease": 11
+    },
+    "relationships": {
+      "APPLIES_TO_BOUNDARY": 1652,
+      "BELONGS_TO_RELEASE": 15,
+      "CLASSIFIED_AS": 1476,
+      "DERIVED_FROM": 1656,
+      "HAS_ACCEPTED_REVISION": 2,
+      "HAS_BOUNDARY_VERSION": 106,
+      "HAS_CRIME_OBSERVATION": 1476,
+      "HAS_POPULATION_OBSERVATION": 180,
+      "SUPERSEDES": 1
+    },
+    "managedNodes": 1827,
+    "managedRelationships": 6564,
+    "legacy": {
+      "states": 36,
+      "propertiesUnchanged": true,
+      "totals": {
+        "crime2020": 6601285,
+        "crime2021": 6096310,
+        "crime2022": 5824946,
+        "womenCrime": 445256
+      }
+    },
+    "complete": true,
+    "existingManagedNodes": 1827,
+    "existingManagedRelationships": 6564,
+    "publishFrom": null,
+    "stage": "published",
+    "schema": {
+      "uniquenessConstraints": 13,
+      "periodIndexes": 2,
+      "requiredSchemaOnline": true
+    },
+    "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+    "acceptedRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+    "totalNodes": 1863,
+    "role": "primary"
+  },
+  "totalNodes": 1863,
+  "totalRelationships": 6564,
+  "syntheticPrimaryEntities": 0,
+  "annualNationalMetrics": {
+    "2020": {
+      "averageChargesheetRate": null,
+      "averageCrimeRate": null,
+      "combinedHistoricalCrime": null,
+      "coverage": {
+        "available": {
+          "cyberCrime": 0,
+          "populationPersons": 0,
+          "totalCrime": 36,
+          "womenCrime": 0
+        },
+        "complete": true,
+        "expected": 36,
+        "jurisdictions": 36
+      },
+      "derivedCrimeRate": null,
+      "history": [
+        {
+          "name": "2020",
+          "unit": "registered cases",
+          "value": 6601285,
+          "year": 2020
+        },
+        {
+          "name": "2021",
+          "unit": "registered cases",
+          "value": 6096310,
+          "year": 2021
+        },
+        {
+          "name": "2022",
+          "unit": "registered cases",
+          "value": 5824946,
+          "year": 2022
+        },
+        {
+          "name": "2023",
+          "unit": "registered cases",
+          "value": 6241569,
+          "year": 2023
+        },
+        {
+          "name": "2024",
+          "unit": "registered cases",
+          "value": 5885867,
+          "year": 2024
+        }
+      ],
+      "limitations": [
+        "Registered FIR cases are not all crime incidence or victim counts.",
+        "2024 contains both IPC and BNS registrations. Categories are not directly comparable across the statutory transition; no conversion or unqualified year-over-year trend is inferred.",
+        "2020-2022 compatibility values retain repository provenance; official additional observations retain separate category identities.",
+        "Publication date is unresolved; retrieval and ingestion timestamps do not establish a current/live crime period.",
+        "Population values are rounded official projections; exact reproduction of published rates is not expected."
+      ],
+      "metricNotes": {
+        "combinedHistoricalCrime": "Suppressed across incompatible statutory periods.",
+        "derivedCrimeRate": "Selected-year registered cases / matching-year rounded total population projection; published rate remains separate."
+      },
+      "population2022Persons": 1379740000,
+      "populationPersons": null,
+      "referenceYear": 2020,
+      "source": "Selected-year evidence; retained historical baseline plus verified NCRB official tables",
+      "totalCrime": 6601285,
+      "totalCyberCrime": null,
+      "totalWomenCrime": null
+    },
+    "2021": {
+      "averageChargesheetRate": null,
+      "averageCrimeRate": null,
+      "combinedHistoricalCrime": null,
+      "coverage": {
+        "available": {
+          "cyberCrime": 0,
+          "populationPersons": 0,
+          "totalCrime": 36,
+          "womenCrime": 0
+        },
+        "complete": true,
+        "expected": 36,
+        "jurisdictions": 36
+      },
+      "derivedCrimeRate": null,
+      "history": [
+        {
+          "name": "2020",
+          "unit": "registered cases",
+          "value": 6601285,
+          "year": 2020
+        },
+        {
+          "name": "2021",
+          "unit": "registered cases",
+          "value": 6096310,
+          "year": 2021
+        },
+        {
+          "name": "2022",
+          "unit": "registered cases",
+          "value": 5824946,
+          "year": 2022
+        },
+        {
+          "name": "2023",
+          "unit": "registered cases",
+          "value": 6241569,
+          "year": 2023
+        },
+        {
+          "name": "2024",
+          "unit": "registered cases",
+          "value": 5885867,
+          "year": 2024
+        }
+      ],
+      "limitations": [
+        "Registered FIR cases are not all crime incidence or victim counts.",
+        "2024 contains both IPC and BNS registrations. Categories are not directly comparable across the statutory transition; no conversion or unqualified year-over-year trend is inferred.",
+        "2020-2022 compatibility values retain repository provenance; official additional observations retain separate category identities.",
+        "Publication date is unresolved; retrieval and ingestion timestamps do not establish a current/live crime period.",
+        "Population values are rounded official projections; exact reproduction of published rates is not expected."
+      ],
+      "metricNotes": {
+        "combinedHistoricalCrime": "Suppressed across incompatible statutory periods.",
+        "derivedCrimeRate": "Selected-year registered cases / matching-year rounded total population projection; published rate remains separate."
+      },
+      "population2022Persons": 1379740000,
+      "populationPersons": null,
+      "referenceYear": 2021,
+      "source": "Selected-year evidence; retained historical baseline plus verified NCRB official tables",
+      "totalCrime": 6096310,
+      "totalCyberCrime": null,
+      "totalWomenCrime": null
+    },
+    "2022": {
+      "averageChargesheetRate": null,
+      "averageCrimeRate": null,
+      "combinedHistoricalCrime": null,
+      "coverage": {
+        "available": {
+          "cyberCrime": 36,
+          "populationPersons": 36,
+          "totalCrime": 36,
+          "womenCrime": 36
+        },
+        "complete": true,
+        "expected": 36,
+        "jurisdictions": 36
+      },
+      "derivedCrimeRate": 422.17707684056415,
+      "history": [
+        {
+          "name": "2020",
+          "unit": "registered cases",
+          "value": 6601285,
+          "year": 2020
+        },
+        {
+          "name": "2021",
+          "unit": "registered cases",
+          "value": 6096310,
+          "year": 2021
+        },
+        {
+          "name": "2022",
+          "unit": "registered cases",
+          "value": 5824946,
+          "year": 2022
+        },
+        {
+          "name": "2023",
+          "unit": "registered cases",
+          "value": 6241569,
+          "year": 2023
+        },
+        {
+          "name": "2024",
+          "unit": "registered cases",
+          "value": 5885867,
+          "year": 2024
+        }
+      ],
+      "limitations": [
+        "Registered FIR cases are not all crime incidence or victim counts.",
+        "2024 contains both IPC and BNS registrations. Categories are not directly comparable across the statutory transition; no conversion or unqualified year-over-year trend is inferred.",
+        "2020-2022 compatibility values retain repository provenance; official additional observations retain separate category identities.",
+        "Publication date is unresolved; retrieval and ingestion timestamps do not establish a current/live crime period.",
+        "Population values are rounded official projections; exact reproduction of published rates is not expected."
+      ],
+      "metricNotes": {
+        "combinedHistoricalCrime": "Suppressed across incompatible statutory periods.",
+        "derivedCrimeRate": "Selected-year registered cases / matching-year rounded total population projection; published rate remains separate."
+      },
+      "population2022Persons": 1379740000,
+      "populationPersons": 1379740000,
+      "referenceYear": 2022,
+      "source": "Selected-year evidence; retained historical baseline plus verified NCRB official tables",
+      "totalCrime": 5824946,
+      "totalCyberCrime": 65893,
+      "totalWomenCrime": 445256
+    },
+    "2023": {
+      "averageChargesheetRate": null,
+      "averageCrimeRate": null,
+      "combinedHistoricalCrime": null,
+      "coverage": {
+        "available": {
+          "cyberCrime": 36,
+          "populationPersons": 0,
+          "totalCrime": 36,
+          "womenCrime": 36
+        },
+        "complete": true,
+        "expected": 36,
+        "jurisdictions": 36
+      },
+      "derivedCrimeRate": null,
+      "history": [
+        {
+          "name": "2020",
+          "unit": "registered cases",
+          "value": 6601285,
+          "year": 2020
+        },
+        {
+          "name": "2021",
+          "unit": "registered cases",
+          "value": 6096310,
+          "year": 2021
+        },
+        {
+          "name": "2022",
+          "unit": "registered cases",
+          "value": 5824946,
+          "year": 2022
+        },
+        {
+          "name": "2023",
+          "unit": "registered cases",
+          "value": 6241569,
+          "year": 2023
+        },
+        {
+          "name": "2024",
+          "unit": "registered cases",
+          "value": 5885867,
+          "year": 2024
+        }
+      ],
+      "limitations": [
+        "Registered FIR cases are not all crime incidence or victim counts.",
+        "2024 contains both IPC and BNS registrations. Categories are not directly comparable across the statutory transition; no conversion or unqualified year-over-year trend is inferred.",
+        "2020-2022 compatibility values retain repository provenance; official additional observations retain separate category identities.",
+        "Publication date is unresolved; retrieval and ingestion timestamps do not establish a current/live crime period.",
+        "Population values are rounded official projections; exact reproduction of published rates is not expected."
+      ],
+      "metricNotes": {
+        "combinedHistoricalCrime": "Suppressed across incompatible statutory periods.",
+        "derivedCrimeRate": "Selected-year registered cases / matching-year rounded total population projection; published rate remains separate."
+      },
+      "population2022Persons": 1379740000,
+      "populationPersons": null,
+      "referenceYear": 2023,
+      "source": "Selected-year evidence; retained historical baseline plus verified NCRB official tables",
+      "totalCrime": 6241569,
+      "totalCyberCrime": 86420,
+      "totalWomenCrime": 448211
+    },
+    "2024": {
+      "averageChargesheetRate": null,
+      "averageCrimeRate": null,
+      "combinedHistoricalCrime": null,
+      "coverage": {
+        "available": {
+          "cyberCrime": 36,
+          "populationPersons": 36,
+          "totalCrime": 36,
+          "womenCrime": 36
+        },
+        "complete": true,
+        "expected": 36,
+        "jurisdictions": 36
+      },
+      "derivedCrimeRate": 418.9437907938473,
+      "history": [
+        {
+          "name": "2020",
+          "unit": "registered cases",
+          "value": 6601285,
+          "year": 2020
+        },
+        {
+          "name": "2021",
+          "unit": "registered cases",
+          "value": 6096310,
+          "year": 2021
+        },
+        {
+          "name": "2022",
+          "unit": "registered cases",
+          "value": 5824946,
+          "year": 2022
+        },
+        {
+          "name": "2023",
+          "unit": "registered cases",
+          "value": 6241569,
+          "year": 2023
+        },
+        {
+          "name": "2024",
+          "unit": "registered cases",
+          "value": 5885867,
+          "year": 2024
+        }
+      ],
+      "limitations": [
+        "Registered FIR cases are not all crime incidence or victim counts.",
+        "2024 contains both IPC and BNS registrations. Categories are not directly comparable across the statutory transition; no conversion or unqualified year-over-year trend is inferred.",
+        "2020-2022 compatibility values retain repository provenance; official additional observations retain separate category identities.",
+        "Publication date is unresolved; retrieval and ingestion timestamps do not establish a current/live crime period.",
+        "Population values are rounded official projections; exact reproduction of published rates is not expected."
+      ],
+      "metricNotes": {
+        "combinedHistoricalCrime": "Suppressed across incompatible statutory periods.",
+        "derivedCrimeRate": "Selected-year registered cases / matching-year rounded total population projection; published rate remains separate."
+      },
+      "population2022Persons": 1379740000,
+      "populationPersons": 1404930000,
+      "referenceYear": 2024,
+      "source": "Selected-year evidence; retained historical baseline plus verified NCRB official tables",
+      "totalCrime": 5885867,
+      "totalCyberCrime": 101928,
+      "totalWomenCrime": 441534
+    }
+  },
+  "metadata": {
+    "acceptedRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+    "availableYears": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "categories": [
+      {
+        "aggregationPolicy": "Mutually exclusive jurisdictions may be summed within the same metric and year; never sum this aggregate with overlapping women-crime counts",
+        "canonicalName": "Aggregate IPC and SLL registered crimes",
+        "classificationSystem": "retained-IPC-plus-SLL-aggregate",
+        "classificationVersion": "repository-2020-2022-definition-unverified",
+        "definition": "Retained aggregate registered cases; constituent categories unavailable",
+        "id": "ci:category:ipc-sll-total",
+        "ingestedAt": "2026-12-08T10:46:57.586280+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "bns-component official registered cases",
+        "classificationSystem": "IPC/BNS and SLL transition",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "not-directly-comparable-across-2024",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "bns-component",
+        "id": "ci:category:official-bns-component-ipc-bns-2024",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "cyber official registered cases",
+        "classificationSystem": "IPC/BNS and SLL transition",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "not-directly-comparable-across-2024",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "cyber",
+        "id": "ci:category:official-cyber-ipc-bns-2024",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "cyber official registered cases",
+        "classificationSystem": "IPC and SLL",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "comparable-with-qualification",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "cyber",
+        "id": "ci:category:official-cyber-ipc-sll-2022-2023",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "ipc-bns official registered cases",
+        "classificationSystem": "IPC/BNS and SLL transition",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "not-directly-comparable-across-2024",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "ipc-bns",
+        "id": "ci:category:official-ipc-bns-ipc-bns-2024",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "ipc-bns official registered cases",
+        "classificationSystem": "IPC and SLL",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "comparable-with-qualification",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "ipc-bns",
+        "id": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "ipc-component official registered cases",
+        "classificationSystem": "IPC/BNS and SLL transition",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "not-directly-comparable-across-2024",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "ipc-component",
+        "id": "ci:category:official-ipc-component-ipc-bns-2024",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "sll official registered cases",
+        "classificationSystem": "IPC/BNS and SLL transition",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "not-directly-comparable-across-2024",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "sll",
+        "id": "ci:category:official-sll-ipc-bns-2024",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "sll official registered cases",
+        "classificationSystem": "IPC and SLL",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "comparable-with-qualification",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "sll",
+        "id": "ci:category:official-sll-ipc-sll-2022-2023",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "total official registered cases",
+        "classificationSystem": "IPC/BNS and SLL transition",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "not-directly-comparable-across-2024",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "total",
+        "id": "ci:category:official-total-ipc-bns-2024",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "total official registered cases",
+        "classificationSystem": "IPC and SLL",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "comparable-with-qualification",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "total",
+        "id": "ci:category:official-total-ipc-sll-2022-2023",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "women official registered cases",
+        "classificationSystem": "IPC/BNS and SLL transition",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "not-directly-comparable-across-2024",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "women",
+        "id": "ci:category:official-women-ipc-bns-2024",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Sum mutually exclusive jurisdictions only; categories overlap; never add women/cyber to total",
+        "canonicalName": "women official registered cases",
+        "classificationSystem": "IPC and SLL",
+        "classificationVersion": "NCRB-CII-2024-table-definitions",
+        "comparabilityStatus": "comparable-with-qualification",
+        "definition": "NCRB principal-offence-rule registered FIR cases; not victims",
+        "family": "women",
+        "id": "ci:category:official-women-ipc-sll-2022-2023",
+        "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      },
+      {
+        "aggregationPolicy": "Overlaps IPC/SLL total; cannot be added to total registered crimes",
+        "canonicalName": "Crimes against women",
+        "classificationSystem": "retained-women-crime-aggregate",
+        "classificationVersion": "repository-2022-definition-unverified",
+        "definition": "Retained aggregate reported cases against women; not a count of victims",
+        "id": "ci:category:women-crime",
+        "ingestedAt": "2026-12-08T10:46:57.586280+00:00",
+        "owner": "crime-intel-phase4-v1",
+        "schemaVersion": 1
+      }
+    ],
+    "coverage": [
+      {
+        "categoryId": "ci:category:ipc-sll-total",
+        "jurisdictions": 36,
+        "metric": "chargesheet_rate",
+        "years": [
+          2022
+        ]
+      },
+      {
+        "categoryId": "ci:category:ipc-sll-total",
+        "jurisdictions": 36,
+        "metric": "published_crime_rate",
+        "years": [
+          2022
+        ]
+      },
+      {
+        "categoryId": "ci:category:ipc-sll-total",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2020,
+          2021,
+          2022
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-bns-component-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "chargesheet_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "published_crime_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2022,
+          2023
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "chargesheet_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "published_crime_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2022,
+          2023
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-ipc-component-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-sll-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "chargesheet_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-sll-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "published_crime_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-sll-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2022,
+          2023
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-total-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "chargesheet_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-total-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "published_crime_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-total-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2022,
+          2023
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-women-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "chargesheet_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-women-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "published_crime_rate",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-women-ipc-bns-2024",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2022,
+          2023
+        ]
+      },
+      {
+        "categoryId": "ci:category:women-crime",
+        "jurisdictions": 36,
+        "metric": "registered_cases",
+        "years": [
+          2022
+        ]
+      },
+      {
+        "categoryId": "ci:category:women-crime",
+        "jurisdictions": 36,
+        "metric": "share_registered_cases",
+        "years": [
+          2022
+        ]
+      }
+    ],
+    "datasetFreshness": "annual-reporting-period; not-live",
+    "ingestedAt": "2026-12-15T14:00:51.177188+00:00",
+    "latestAcceptedYear": 2024,
+    "limitations": [
+      "Registered FIR cases are not all crime incidence or victim counts.",
+      "2024 contains both IPC and BNS registrations. Categories are not directly comparable across the statutory transition; no conversion or unqualified year-over-year trend is inferred.",
+      "2020-2022 compatibility values retain repository provenance; official additional observations retain separate category identities.",
+      "Publication date is unresolved; retrieval and ingestion timestamps do not establish a current/live crime period.",
+      "Population values are rounded official projections; exact reproduction of published rates is not expected."
+    ],
+    "publicationDate": null,
+    "publishedAt": "2026-12-15T14:01:09.591558+00:00",
+    "sourceVerification": "official sources separately qualified from retained inputs",
+    "sources": [
+      {
+        "contentSha256": "7a8f70d46c43b5dd30eefe920f251752f69f6af8589594c21ac06499074646f5",
+        "id": "ci:source:3c9a82c9b87f6f6440a74bce1c886b71",
+        "provenanceStatus": "repository-reconciled-not-independently-source-certified",
+        "publicationDateStatus": "unknown",
+        "sourceAuthority": "retained-derived-source",
+        "title": "population_census_2011.xlsx"
+      },
+      {
+        "contentSha256": "1afe0176ddd67ce146daf741f8294b4986528448c6c7099163120c88900877f7",
+        "id": "ci:source:40edd022b710c45b9d870db58fd79287",
+        "provenanceStatus": "official-download-table-verified",
+        "publicationDateStatus": "unknown",
+        "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+        "retrievedAt": "2026-12-15T13:15:58.722208+00:00",
+        "sourceAuthority": "government-source",
+        "table": "methodology",
+        "title": "Crime in India 2024: methodology",
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/7CIIMethodology2024.pdf"
+      },
+      {
+        "contentSha256": "430d7677c69dab3ef965a007a464fbb5c95b2928462c737eb6f82d8758d65688",
+        "id": "ci:source:412da597ce4fe999e1fd3c0ba9bd9f56",
+        "provenanceStatus": "official-download-table-verified",
+        "publicationDateStatus": "unknown",
+        "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+        "retrievedAt": "2026-12-15T13:15:47.780674+00:00",
+        "sourceAuthority": "government-source",
+        "table": "1A.1",
+        "title": "Crime in India 2024: 1A.1",
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A12.pdf"
+      },
+      {
+        "contentSha256": "79e6785af1780acf9e38dd5da3a88476658315fc8f4fde96773b6e06c92809ba",
+        "id": "ci:source:435486ad77ccab87c1188a3e6b3d3a34",
+        "provenanceStatus": "repository-reconciled-not-independently-source-certified",
+        "publicationDateStatus": "unknown",
+        "sourceAuthority": "retained-derived-source",
+        "title": "women_crime_statewise.csv"
+      },
+      {
+        "contentSha256": "e6e7172febd7a10e66beb58edb659f43aa2b02b245c86385c5db037087ee3259",
+        "id": "ci:source:43e347901a367203ba25925ef34a5a2a",
+        "provenanceStatus": "official-download-table-verified",
+        "publicationDateStatus": "unknown",
+        "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+        "retrievedAt": "2026-12-15T13:15:53.473184+00:00",
+        "sourceAuthority": "government-source",
+        "table": "3A.1",
+        "title": "Crime in India 2024: 3A.1",
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE3A12.pdf"
+      },
+      {
+        "contentSha256": "2d48a299316ad49587f3136d6b5e628a58a266090440823c7ba5d8e1d1d2a967",
+        "id": "ci:source:6db80624ed104f9e9471ff0e794731ec",
+        "provenanceStatus": "repository-reconciled-not-independently-source-certified",
+        "publicationDateStatus": "unknown",
+        "sourceAuthority": "retained-derived-source",
+        "title": "final_project_dataset.csv"
+      },
+      {
+        "contentSha256": "c318212bcc06ffe2556dd5ab7566078e537009051dd0ddfee8092a3e065ac071",
+        "id": "ci:source:8694a18bcbd5039c94c4361f08396957",
+        "provenanceStatus": "official-download-table-verified",
+        "publicationDateStatus": "unknown",
+        "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+        "retrievedAt": "2026-12-15T13:15:49.475318+00:00",
+        "sourceAuthority": "government-source",
+        "table": "1A.2",
+        "title": "Crime in India 2024: 1A.2",
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A22.pdf"
+      },
+      {
+        "contentSha256": "ab6a0b2202829501dfe446d34a5a389b21bf1feef1e44f84f2e97f5efb7ac48c",
+        "id": "ci:source:a940a751b23818101480f6c1e050e175",
+        "provenanceStatus": "official-download-table-verified",
+        "publicationDateStatus": "unknown",
+        "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+        "retrievedAt": "2026-12-15T13:15:46.245118+00:00",
+        "sourceAuthority": "government-source",
+        "table": "1.1",
+        "title": "Crime in India 2024: 1.1",
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE119.pdf"
+      },
+      {
+        "contentSha256": "9f8ae7eb89899e2f4732f59475819bc57f17bb40442c8a93c29897ac792fae25",
+        "id": "ci:source:cbba808ffe7a1e23ce37e6a638ee76b7",
+        "provenanceStatus": "repository-reconciled-not-independently-source-certified",
+        "publicationDateStatus": "unknown",
+        "sourceAuthority": "retained-derived-source",
+        "title": "ipc_sll_statewise.csv"
+      },
+      {
+        "contentSha256": "756b4d1a7906db95b9326db22942755d8063c33151f68c55213eb4b1a72ce518",
+        "id": "ci:source:ed5782d59bd65b32f9d88fe25c1d3234",
+        "provenanceStatus": "official-download-table-verified",
+        "publicationDateStatus": "unknown",
+        "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+        "retrievedAt": "2026-12-15T13:15:51.326090+00:00",
+        "sourceAuthority": "government-source",
+        "table": "1A.3",
+        "title": "Crime in India 2024: 1A.3",
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A32.pdf"
+      },
+      {
+        "contentSha256": "43b7626dce02cf48fe80e9422290909c19b597eae5c06895de22f115997d54f1",
+        "id": "ci:source:f9bf9105bd5d7ab370e7656f39275a9d",
+        "provenanceStatus": "official-download-table-verified",
+        "publicationDateStatus": "unknown",
+        "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+        "retrievedAt": "2026-12-15T13:15:56.932936+00:00",
+        "sourceAuthority": "government-source",
+        "table": "9A.1",
+        "title": "Crime in India 2024: 9A.1",
+        "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE9A12.pdf"
+      }
+    ],
+    "yearSelectionSupported": true
+  },
+  "primaryReady": {
+    "checks": {
+      "assets": true,
+      "database": true,
+      "model": true
+    },
+    "historicalPeriod": "2024",
+    "optionalExternalAI": "disabled",
+    "readerMode": "temporal",
+    "status": "ready"
+  },
+  "experimental2022ModelSamples": {
+    "andhra pradesh": {
+      "classificationKind": "legacy-experimental",
+      "limitation": "Legacy experimental classification from historical 2020–2022 training assumptions; not validated future risk, predictive accuracy or individual criminality.",
+      "modelProbabilities": {
+        "High": 0.95,
+        "Low": 0.01,
+        "Medium": 0.04
+      },
+      "modelProbability": 0.95,
+      "modelSha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+      "name": "andhra pradesh",
+      "predictedTotalCrime": null,
+      "probabilityMeaning": "Classifier probability, not empirically validated predictive accuracy.",
+      "referencePeriod": "2020–2022",
+      "referenceYear": 2022,
+      "risk": "High",
+      "riskLevel": "High",
+      "riskScore": null,
+      "status": "experimental"
+    },
+    "delhi": {
+      "classificationKind": "legacy-experimental",
+      "limitation": "Legacy experimental classification from historical 2020–2022 training assumptions; not validated future risk, predictive accuracy or individual criminality.",
+      "modelProbabilities": {
+        "High": 0.84,
+        "Low": 0.1,
+        "Medium": 0.06
+      },
+      "modelProbability": 0.84,
+      "modelSha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+      "name": "delhi",
+      "predictedTotalCrime": null,
+      "probabilityMeaning": "Classifier probability, not empirically validated predictive accuracy.",
+      "referencePeriod": "2020–2022",
+      "referenceYear": 2022,
+      "risk": "High",
+      "riskLevel": "High",
+      "riskScore": null,
+      "status": "experimental"
+    },
+    "nagaland": {
+      "classificationKind": "legacy-experimental",
+      "limitation": "Legacy experimental classification from historical 2020–2022 training assumptions; not validated future risk, predictive accuracy or individual criminality.",
+      "modelProbabilities": {
+        "High": 0.0,
+        "Low": 0.99,
+        "Medium": 0.01
+      },
+      "modelProbability": 0.99,
+      "modelSha256": "f9c9e3022b88f48fe3be365e20f050b1302132ab6d4510d365c99b3d3c594865",
+      "name": "nagaland",
+      "predictedTotalCrime": null,
+      "probabilityMeaning": "Classifier probability, not empirically validated predictive accuracy.",
+      "referencePeriod": "2020–2022",
+      "referenceYear": 2022,
+      "risk": "Low",
+      "riskLevel": "Low",
+      "riskScore": null,
+      "status": "experimental"
+    }
+  },
+  "newerYearModelRejected": true,
+  "legacyReaderReady": true,
+  "legacy2022Total": 5824946,
+  "delhi2024Neighborhood": {
+    "nodes": 39,
+    "relationships": 83
+  },
+  "paidAICalls": 0,
+  "phase6Started": false,
+  "phase5Committed": false,
+  "phase5Pushed": false
+}

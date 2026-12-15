@@ -277,7 +277,7 @@ function HomeComponent() {
     {
       title: "Comparative Matrix",
       description:
-        "Compare source-published 2022 metrics and actual 2020-2022 registered-crime counts.",
+        "Compare selected-year source metrics and qualified historical registered-crime counts.",
       icon: BarChart2,
       to: "/state-comparison",
       code: "ANL-03",
@@ -375,8 +375,8 @@ function HomeComponent() {
           <div className="mt-12 mb-24">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <MetricBox
-                title="Registered Crimes 2020-2022"
-                value={historical?.combinedHistoricalCrime}
+                title={`Registered Crimes (${historical?.referenceYear ?? "?"})`}
+                value={historical?.totalCrime}
                 icon={Database}
                 delay={0.1}
               />

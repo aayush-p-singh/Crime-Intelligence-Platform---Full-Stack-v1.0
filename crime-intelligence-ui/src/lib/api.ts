@@ -4,7 +4,7 @@ import { createApiClient } from "./http";
 const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD ? "https://crime-intelligence.onrender.com" : "http://127.0.0.1:5000");
-const request = createApiClient(API_BASE_URL, {
+const transport = createApiClient(API_BASE_URL, {
   token: async () =>
     supabase ? ((await supabase.auth.getSession()).data.session?.access_token ?? null) : null,
   refresh: async () =>
@@ -13,6 +13,24 @@ const request = createApiClient(API_BASE_URL, {
     if (typeof window !== "undefined") window.dispatchEvent(new Event("crime-intel:auth-required"));
   },
 });
+
+function request<T>(
+  endpoint: string,
+  options: RequestInit = {},
+  protectedRoute = false,
+  binary = false,
+): Promise<T> {
+  const statistical =
+    /^\/(map-data|states|state\/|compare\/|api\/(dashboard|charts|state\/|graph\/|report|predict\/|threat-intelligence|executive-briefing|officer))/.test(
+      endpoint,
+    );
+  const year = typeof window !== "undefined" ? localStorage.getItem("crime-intel:year") : null;
+  const selected =
+    statistical && year && /^\d{4}$/.test(year)
+      ? `${endpoint}${endpoint.includes("?") ? "&" : "?"}year=${year}`
+      : endpoint;
+  return transport<T>(selected, options, protectedRoute, binary);
+}
 
 export interface ChartDataPoint {
   name: string;
@@ -45,6 +63,10 @@ export interface PredictionResult {
   predictedTotalCrime: null;
 }
 export interface StateData {
+  populationPersons?: number | null;
+  populationOriginalValue?: number | null;
+  populationReferenceYear?: number;
+  cyberCrime?: number | null;
   name: string;
   crimeRate: number | null;
   womenCrime: number | null;
@@ -177,6 +199,13 @@ export interface ExecutiveBriefing {
   severityMatrix?: Array<{ category: string; score: number; evidenceCount: number }>;
 }
 export interface ReportPacket {
+  sourceMetadata?: Array<{
+    title: string;
+    table?: string;
+    retrievedAt?: string;
+    contentSha256?: string;
+    publicationDateStatus?: string;
+  }>;
   schemaVersion: number;
   scope: string;
   generatedAt: string;
@@ -190,6 +219,18 @@ export interface ReportPacket {
 }
 
 export const api = {
+  getDataMetadata: () =>
+    request<{
+      categories?: Array<{ id: string; canonicalName: string }>;
+      yearSelectionSupported?: boolean;
+      availableYears: number[];
+      latestAcceptedYear: number;
+      sourceVerification: string;
+      limitations: string[];
+      sources: Array<{ title: string; url?: string; retrievedAt?: string }>;
+      publicationDate?: string | null;
+      ingestedAt?: string;
+    }>("/api/data/metadata"),
   readiness: () => request<{ status: string }>("/health/ready"),
   getDashboardKPIs: () => request<DashboardKPIs>("/api/dashboard/kpis"),
   getCrimeRateChart: () => request<ChartDataPoint[]>("/api/dashboard/crime-rate"),
@@ -208,8 +249,10 @@ export const api = {
     request<ComparisonData>(`/compare/${encodeURIComponent(first)}/${encodeURIComponent(second)}`),
   getPrediction: (state: string) =>
     request<PredictionResult>(`/api/predict/${encodeURIComponent(state)}`),
-  getKnowledgeGraph: (state: string) =>
-    request<KnowledgeGraphData>(`/api/graph/${encodeURIComponent(state)}`),
+  getKnowledgeGraph: (state: string, category?: string) =>
+    request<KnowledgeGraphData>(
+      `/api/graph/${encodeURIComponent(state)}${category ? `?category=${encodeURIComponent(category)}` : ""}`,
+    ),
   chatWithOfficer: (data: OfficerMessageRequest) =>
     request<OfficerReply>("/api/officer", { method: "POST", body: JSON.stringify(data) }, true),
   getExecutiveBriefing: () => request<ExecutiveBriefing>("/api/executive-briefing"),

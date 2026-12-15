@@ -1,0 +1,19 @@
+{
+  "sha256": "bd6d4e543edb20a29cf82655695581dd9838a2b6b822b6eb8030a43fb51206f1",
+  "contentSha256": "9969b4db56a3f56b03b72db3cb037019f133feaf7f8e50e4f310299d12747d29",
+  "artifact": "owner-local:normalized/official.json",
+  "transformation": "ncrb-summary-pdf-v1",
+  "sources": {
+    "ipc-bns": "430d7677c69dab3ef965a007a464fbb5c95b2928462c737eb6f82d8758d65688",
+    "sll": "c318212bcc06ffe2556dd5ab7566078e537009051dd0ddfee8092a3e065ac071",
+    "total": "756b4d1a7906db95b9326db22942755d8063c33151f68c55213eb4b1a72ce518",
+    "women": "e6e7172febd7a10e66beb58edb659f43aa2b02b245c86385c5db037087ee3259",
+    "cyber": "43b7626dce02cf48fe80e9422290909c19b597eae5c06895de22f115997d54f1"
+  },
+  "years": [
+    2022,
+    2023,
+    2024
+  ],
+  "coverage": 36
+}

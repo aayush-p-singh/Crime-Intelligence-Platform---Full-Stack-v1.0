@@ -112,7 +112,7 @@ def migrate(config_path=None,*,apply=False,plan_path=None,_test_plan=None,_after
         plan=build_plan()
         return {'mode':'dry-run','writes':False,'targetChecked':False,'planSha256':plan['planSha256'],**counts(plan)}
     config=read_config(config_path)
-    if config['role'] not in ('primary','staging','temporal-test'):raise ValueError('Migration role rejected')
+    if config['role'] not in ('primary','staging','temporal-test','phase5-logical'):raise ValueError('Migration role rejected')
     if _after_write is not None and config['role']!='temporal-test':raise ValueError('Failure injection requires isolated test role')
     plan=checked_plan(config,_test_plan)
     if plan_path is not None:
@@ -184,4 +184,11 @@ def verify_compatible(config_path,*,require_temporal=False,reader_mode=None):
                 raise ValueError('Temporal graph not published or unexpected partial state')
             verify_constraint(session)
             return {'readerAvailable':'legacy','legacy':legacy}
+    # Phase 5 keeps the Phase 4 marker/revision intact and adds a separate,
+    # explicitly published official snapshot. Exact expanded integrity is required.
+    with connect(config) as driver, driver.session(database=config['database']) as session:
+        modern = session.run('MATCH (s:GraphSchema {id:$id,owner:$owner}) RETURN s.id AS id', id='ci:official-data-schema', owner=OWNER).single()
+    if modern:
+        from phase5.graph import verify as verify_official
+        return {'readerAvailable':'temporal','temporal':verify_official(config_path)}
     return {'readerAvailable':'temporal','temporal':verify(config_path)}

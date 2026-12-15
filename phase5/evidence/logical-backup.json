@@ -1,0 +1,9 @@
+{
+  "archive": ".recovery-local/backups/phase5-logical-20261215T143822676703Z.zip",
+  "sha256": "5eb229f6dfba4f176324dddb19b039943caa2c7fc55a6c0044e424a30fed0be7",
+  "bytes": 3116960,
+  "membersVerified": 283,
+  "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+  "standaloneSourceReconstructionMatched": true,
+  "extractedRoot": ".recovery-local/phase5/reconstruction-20261215T143822676703Z"
+}

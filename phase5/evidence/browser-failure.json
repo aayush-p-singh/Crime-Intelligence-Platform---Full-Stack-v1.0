@@ -1,0 +1,66 @@
+{
+  "results": [
+    {
+      "name": "readiness, dynamic years and latest accepted period",
+      "passed": true
+    },
+    {
+      "name": "public home displays selected latest total",
+      "passed": true
+    },
+    {
+      "name": "latest national dashboard and women cases match official tables",
+      "passed": true
+    },
+    {
+      "name": "national PDF export",
+      "passed": true
+    },
+    {
+      "name": "historical 2022 remains selectable",
+      "passed": true
+    },
+    {
+      "name": "2023 intermediate year and missing denominator are truthful",
+      "passed": true
+    },
+    {
+      "name": "latest selection clears stale historical results",
+      "passed": true
+    },
+    {
+      "name": "state selection and state PDF",
+      "passed": true
+    },
+    {
+      "name": "ordered state comparison, qualified history and PDF",
+      "passed": true
+    },
+    {
+      "name": "map geometry and State/UT identity",
+      "passed": true
+    },
+    {
+      "name": "actual persisted graph, provenance edges and year filter",
+      "passed": true
+    },
+    {
+      "name": "graph category filter uses stored classification identities",
+      "passed": true
+    },
+    {
+      "name": "lineage exposes verified URL, checksum and PDF locator",
+      "passed": true
+    },
+    {
+      "name": "source/freshness panel and transition disclosure",
+      "passed": true
+    },
+    {
+      "name": "unsupported years and newer-year model inputs rejected",
+      "passed": true
+    }
+  ],
+  "error": "TimeoutError: page.waitForURL: Timeout 45000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/login\" until \"load\"\n  navigated to \"http://127.0.0.1:5173/cio\"\n============================================================",
+  "runtimeErrors": []
+}
