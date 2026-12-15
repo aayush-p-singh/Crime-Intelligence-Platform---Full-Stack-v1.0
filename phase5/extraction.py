@@ -33,6 +33,21 @@ def csv_rows(data):
     return list(csv.reader(io.StringIO(data.decode('utf-8-sig'))))
 
 
+def validate_rate_denominators(table):
+    """Published rates and populations are rounded to 0.1; never adjust source cells."""
+    for row in table['rows']:
+        values=row['values'];population,rate=values[-3:-1]
+        if rate is None:continue
+        if population is None or population<=0:
+            raise ValueError('Published rate lacks a compatible positive source denominator')
+        cases=values[4 if len(values)==8 else 2]
+        minimum=cases/(population+0.05)
+        maximum=cases/(population-0.05) if population>0.05 else float('inf')
+        if rate+0.05<minimum-1e-9 or rate-0.05>maximum+1e-9:
+            raise ValueError('Published rate and rounded population denominator do not reconcile')
+    return table
+
+
 def excel_rows(path, sheet=0):
     """No macros or external links executed; merged headers repeated explicitly."""
     ns = {'s': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
@@ -91,11 +106,14 @@ def pdf_table(path, source):
     if len(reader.pages) != 1:
         raise ValueError('Summary adapter expects exactly one source page')
     text = reader.pages[0].extract_text()
-    if not re.search(r'TABLE\s*' + re.escape(source['table']) + r'\b', text) or '2022-2024' not in text:
+    years = source.get('reportingYears', [2022,2023,2024])
+    if not re.search(r'TABLE\s*' + re.escape(source['table']) + r'\b', text) or f'{years[0]}-{years[-1]}' not in text:
         raise ValueError('Table identity or reference period mismatch')
     # Only one printed jurisdiction label wraps; retain the unmodified raw text too.
     joined = re.sub(r'(\d+ D&N Haveli and)\s*\n\s*(Daman & Diu)', r'\1 \2', text)
-    width = 8 if source['id'] == 'ipc-bns' else 6
+    width = source.get('numericColumns', 8 if source['id'] == 'ipc-bns' else 6)
+    if width not in (6,8) or width == 8 and source['id'] != 'ipc-bns':
+        raise ValueError('Unrecognized numeric layout')
     pattern = re.compile(r'^(\d{1,2})\s+(.+?)\s+((?:[\d.,]+|NA|NR|-)\s+(?:[\d.,]+|NA|NR|-).*)$')
     rows = []
     for line in joined.splitlines():
@@ -124,35 +142,36 @@ def pdf_table(path, source):
             'national': totals, 'rawText': text, 'reconciliation': '36 jurisdiction sums equal printed national counts'}
 
 
-def extract(*, persist=True):
-    entries = json.loads((ROOT / 'phase5/manifests/acquisition.json').read_text(encoding='utf-8'))
+def extract(*, persist=True, entries=None, store=None):
+    entries = entries if entries is not None else json.loads((ROOT / 'phase5/manifests/acquisition.json').read_text(encoding='utf-8'))
+    store = Path(store) if store is not None else ROOT / '.recovery-local/phase5/sources'
     output = {}
     for source in entries:
         if source['id'] not in ('total', 'ipc-bns', 'sll', 'women', 'cyber'):
             continue
-        path = ROOT / '.recovery-local/phase5/sources' / (source['sha256'] + '.pdf')
+        path = store / (source['sha256'] + '.pdf')
         if source['status'] != 'downloaded' or sha256(path) != source['sha256']:
             raise ValueError('Immutable source integrity failure')
-        output[source['id']] = pdf_table(path, source)
+        output[source['id']] = validate_rate_denominators(pdf_table(path, source))
     if set(output) != {'total', 'ipc-bns', 'sll', 'women', 'cyber'}:
         raise ValueError('Missing required official table')
     for yearcol in (0, 1, 2):
         for total, ipc, sll in zip(output['total']['rows'], output['ipc-bns']['rows'], output['sll']['rows']):
-            ipc_col = 4 if yearcol == 2 else yearcol
+            ipc_col = 4 if yearcol == 2 and len(ipc['values']) == 8 else yearcol
             if total['jurisdictionId'] != ipc['jurisdictionId'] or total['jurisdictionId'] != sll['jurisdictionId'] or total['values'][yearcol] != ipc['values'][ipc_col] + sll['values'][yearcol]:
                 raise ValueError('IPC/BNS plus SLL partition reconciliation failed')
     # Reference national table is an independent second table within the publication.
     src = next(s for s in entries if s['id'] == 'national')
-    path = ROOT / '.recovery-local/phase5/sources' / (src['sha256'] + '.pdf')
+    path = store / (src['sha256'] + '.pdf')
     if sha256(path) != src['sha256']:
         raise ValueError('National source checksum mismatch')
     text = PdfReader(path).pages[0].extract_text()
     national_rows = []
     for line in text.splitlines():
-        m = re.match(r'^\d\s+(202[234])\s+([\d.]+)\s+(\d+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)', line)
+        m = re.match(r'^\d\s+(20\d{2})\s+([\d.]+)\s+(\d+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)', line)
         if m:
             national_rows.append({'year': int(m[1]), 'populationLakh': number(m[2]), 'ipc': number(m[3], count=True), 'sll': number(m[4], count=True), 'total': number(m[5], count=True), 'crimeRate': number(m[8])})
-    if len(national_rows) != 3 or [r['total'] for r in national_rows] != output['total']['national'][:3]:
+    if len(national_rows) != 3 or [r['year'] for r in national_rows] != src.get('reportingYears',[2022,2023,2024]) or [r['total'] for r in national_rows] != output['total']['national'][:3]:
         raise ValueError('Independent Table 1.1 reconciliation failed')
     output['national'] = national_rows
     if not persist:

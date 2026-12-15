@@ -1,0 +1,17 @@
+{
+  "collected": 1,
+  "exitCode": 0,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "preservedPhase5Tests": 208,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "phase6/tests/test_coordinator.py::test_coordinator_controlled_discovery_to_candidate_and_publication_dispatch",
+      "outcome": "passed",
+      "seconds": 35.6412
+    }
+  ]
+}

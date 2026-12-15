@@ -1,0 +1,23 @@
+{
+  "distinctBackendTestsPassed": 253,
+  "completeFinalRegression": {
+    "passed": 244,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 493.89
+  },
+  "finalTargetedBoundaryTestsPassed": 7,
+  "freshEnrollmentGuardTestPassed": 1,
+  "preservedPhase5Tests": 208,
+  "outstandingFailures": 0,
+  "skips": 0,
+  "frontendTestsPassed": 9,
+  "browserChecks": {
+    "preserved": 22,
+    "cade": 7,
+    "distinct": 29,
+    "realDatabaseOutageAlsoVerified": true
+  },
+  "countingPolicy": "Unique pytest node IDs; later focused passes supersede intermediate fixture failures. Actual database publication/restoration evidence and mocked coordinator fault boundaries are separately identified.",
+  "denominatorIntegrityTestsPassed": 5
+}

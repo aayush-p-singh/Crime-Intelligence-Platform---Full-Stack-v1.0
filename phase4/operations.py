@@ -9,7 +9,7 @@ from phase4.schema import SCHEMA_VERSION,MIGRATION_VERSION
 
 
 def restore_fresh(role,archive,manifest):
-    if role not in ('staging','temporal-test','temporal-restore','phase5-restore','phase5-logical'):raise ValueError('Only dedicated Phase 4 isolated restore roles are allowed')
+    if role not in ('staging','temporal-test','temporal-restore','phase5-restore','phase5-logical','cade-test','cade-rehearsal','cade-restore','cade-logical'):raise ValueError('Only dedicated isolated restore roles are allowed')
     archive,manifest=Path(archive).resolve(),Path(manifest).resolve()
     if not archive.is_relative_to((ROOT/'.recovery-local/backups').resolve()):raise ValueError('Dump must be in the ignored local backup directory')
     metadata=verify_archive(archive,manifest)

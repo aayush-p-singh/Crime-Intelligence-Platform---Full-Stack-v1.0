@@ -1,0 +1,12 @@
+{
+  "archive": ".recovery-local/backups/cade-logical-20261215T175418540363Z.zip",
+  "sha256": "f8cab6b0c4241f14e18899e028fcf4d30ff185ed81472f05392a50615a84ab0a",
+  "bytes": 12698088,
+  "planSha256": "a3007f2cfa6acaa954d99202eb7540f4070c33171140bf9f56aa1b7959a3e638",
+  "memberCount": 363,
+  "selectedPrimaryReportingYear": 2024,
+  "selectedPrimarySyntheticData": false,
+  "ownerLocalOnly": true,
+  "sourceReproductionRedistributionNotAuthorized": true,
+  "frozenFinalCodeSnapshot": true
+}

@@ -1,0 +1,17 @@
+{
+  "collected": 1,
+  "exitCode": 0,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "preservedPhase5Tests": 208,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "phase6/tests/test_lifecycle.py::test_simulated_release_correction_failure_and_recovery",
+      "outcome": "passed",
+      "seconds": 175.9477
+    }
+  ]
+}

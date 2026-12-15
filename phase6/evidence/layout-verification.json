@@ -1,0 +1,15 @@
+{
+  "actualAcceptedGovernmentArtifactsChecked": 7,
+  "reviewedStructureSignaturesMatched": true,
+  "methodologyChecksumMatched": true,
+  "layoutSignatures": {
+    "national": "5aff42e3138249566b7e3cdcc50c5c8ebd2f5caf8303ee8340c407ddc725e95d",
+    "ipc-bns": "16a5e367999e6fd9a7ef725be57d63bb039463e69b47188c0f49fe697ae967a6",
+    "sll": "c7ec8a9594e005af03099161a4469addf7743b50a24956bdcc887e6529117630",
+    "total": "b1eea18941cf5797b047e8a05dfc8ef891a70ab9fb09a7574c2e054e21d7d94e",
+    "women": "fc0773d0c6eda75ff619cf897b6e87c153241a323f543fc89e4bb94f083969b7",
+    "cyber": "40ffc987f128b75127f4af503cceed2860221544ff61a289beb571a69974b65a",
+    "methodology": "1b81f610ad087393f99255177c75a8f9defcd5d2230525b3f5334f8ecdc2f138"
+  },
+  "sourceFilesStillOwnerLocal": true
+}

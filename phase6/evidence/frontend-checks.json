@@ -1,0 +1,33 @@
+{
+  "format": {
+    "exitCode": 0
+  },
+  "typescript": {
+    "exitCode": 0
+  },
+  "tests": {
+    "exitCode": 0,
+    "passed": 9,
+    "failed": 0
+  },
+  "formatCheck": {
+    "exitCode": 0
+  },
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 29,
+    "existingWarnings": 29,
+    "introducedWarnings": 0
+  },
+  "build": {
+    "exitCode": 0
+  },
+  "finalBuildAfterStatusWording": {
+    "exitCode": 0
+  },
+  "finalSourceHashes": {
+    "crime-intelligence-ui/src/lib/api.ts": "f491363dbf9afdab837fd96a3f9452a765e2ae10b79830f339e5c9a94fb453b2",
+    "crime-intelligence-ui/src/components/ReportingPeriod.tsx": "6829d5948d5d7b8a90976146e92e8b1d97ba444a61e60ffeba67f55e23117176"
+  }
+}

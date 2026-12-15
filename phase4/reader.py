@@ -51,12 +51,14 @@ class TemporalReader:
     def observations(self,name=None,*,year=None,category=None,metric=None,revision=None):
         if category is not None and category not in {c['id'] for c in self.categories()}:raise ValueError('Unsupported category')
         if metric is not None and metric not in METRIC_UNITS:raise ValueError('Unsupported metric')
-        rows=self.run(q.CRIME,revisionId=self.revision(revision),jurisdictionId=self.jurisdiction(name)['id'] if name else None,year=self.period(year),category=category,metric=metric,limit=2000)
-        return [self.valid_observation(r['observation']) for r in rows]
+        from phase6.pagination import pages, CRIME_PAGE
+        rows=list(pages(self,CRIME_PAGE,revisionId=self.revision(revision),jurisdictionId=self.jurisdiction(name)['id'] if name else None,year=self.period(year),category=category,metric=metric))
+        return sorted(rows,key=lambda o:(o['referenceYear'],o['jurisdictionId'],o['categoryId'],o['metricType']))
 
     def population(self,name=None,*,year=None,revision=None):
-        rows=self.run(q.POPULATION,revisionId=self.revision(revision),jurisdictionId=self.jurisdiction(name)['id'] if name else None,year=self.period(year),limit=500)
-        return [self.valid_observation(r['observation']) for r in rows]
+        from phase6.pagination import pages, POPULATION_PAGE
+        rows=list(pages(self,POPULATION_PAGE,revisionId=self.revision(revision),jurisdictionId=self.jurisdiction(name)['id'] if name else None,year=self.period(year)))
+        return sorted(rows,key=lambda o:(o['referenceYear'],o['jurisdictionId']))
 
     @staticmethod
     def valid_observation(o):
@@ -74,7 +76,13 @@ class TemporalReader:
 
     def periods(self,**filters):return sorted({r['referenceYear'] for r in self.observations(**filters)})
 
-    def categories(self):return [r['category'] for r in self.run(q.CATEGORIES,limit=100)]
+    def categories(self):
+        from phase6.pagination import collection,CATEGORY_PAGE
+        return collection(self,CATEGORY_PAGE)
+
+    def sources(self,revision=None):
+        from phase6.pagination import collection,SOURCE_PAGE
+        return collection(self,SOURCE_PAGE,revisionId=self.revision(revision))
 
     def compare(self,first,second,*,year,category='ci:category:ipc-sll-total',metric='registered_cases',revision=None):
         if self.jurisdiction(first)['id']==self.jurisdiction(second)['id']:raise ValueError('Distinct jurisdictions required')
@@ -102,7 +110,8 @@ class TemporalReader:
 
     def revisions(self):
         active=self.active()['revision']['id']
-        return [{**r['revision'],'currentlyAccepted':r['revision']['id']==active} for r in self.run(q.REVISIONS,limit=100)]
+        from phase6.pagination import collection,REVISION_PAGE
+        return [{**r,'currentlyAccepted':r['id']==active} for r in sorted(collection(self,REVISION_PAGE),key=lambda r:(r['revisionCreatedAt'],r['id']))]
 
     def lineage(self,identifier):
         if not isinstance(identifier,str) or len(identifier)>200:raise ValueError('Invalid observation identity')

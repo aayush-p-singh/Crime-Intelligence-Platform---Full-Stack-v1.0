@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "adapter": "ncrb-summary-pdf-v1",
+  "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+  "allowedHosts": [
+    "www.ncrb.mha.gov.in"
+  ],
+  "catalog": "https://www.ncrb.mha.gov.in/crime-in-india-table-content.html",
+  "coverage": 36,
+  "classification": "IPC/BNS-2024-transition",
+  "discoverySeconds": 86400,
+  "revisionSeconds": 604800,
+  "accessRestrictions": "Public HTTPS only; no CAPTCHA, authentication or rate-limit bypass",
+  "redistribution": "Original bytes and full normalized datasets remain owner-local",
+  "sources": [
+    {
+      "id": "national",
+      "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE119.pdf",
+      "format": "pdf",
+      "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+      "title": "Crime in India 2024: 1.1",
+      "reportingYears": [
+        2022,
+        2023,
+        2024
+      ],
+      "table": "1.1",
+      "sourceAuthority": "official-government",
+      "publicationDate": null,
+      "publicationDateStatus": "not independently established",
+      "discoveryEndpoint": "https://www.ncrb.mha.gov.in/crime-in-india-table-content.html",
+      "eligibility": "Approved source and reviewed layout; publication remains subject to exact CADE validation/review/backup gates",
+      "supportedArtifactFormats": [
+        "pdf"
+      ],
+      "expectedStructure": {
+        "adapter": "ncrb-summary-pdf-v1",
+        "pages": 1,
+        "jurisdictionRows": null
+      },
+      "accessRequirements": "Public HTTPS; no credential/CAPTCHA bypass",
+      "usageRestrictions": "Keep publication bytes and full normalized tables owner-local while reproduction permission is unresolved",
+      "adapterVersion": "ncrb-summary-pdf-v1"
+    },
+    {
+      "id": "ipc-bns",
+      "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A12.pdf",
+      "format": "pdf",
+      "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+      "title": "Crime in India 2024: 1A.1",
+      "reportingYears": [
+        2022,
+        2023,
+        2024
+      ],
+      "table": "1A.1",
+      "sourceAuthority": "official-government",
+      "publicationDate": null,
+      "publicationDateStatus": "not independently established",
+      "discoveryEndpoint": "https://www.ncrb.mha.gov.in/crime-in-india-table-content.html",
+      "eligibility": "Approved source and reviewed layout; publication remains subject to exact CADE validation/review/backup gates",
+      "supportedArtifactFormats": [
+        "pdf"
+      ],
+      "expectedStructure": {
+        "adapter": "ncrb-summary-pdf-v1",
+        "pages": 1,
+        "jurisdictionRows": 36
+      },
+      "accessRequirements": "Public HTTPS; no credential/CAPTCHA bypass",
+      "usageRestrictions": "Keep publication bytes and full normalized tables owner-local while reproduction permission is unresolved",
+      "adapterVersion": "ncrb-summary-pdf-v1"
+    },
+    {
+      "id": "sll",
+      "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A22.pdf",
+      "format": "pdf",
+      "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+      "title": "Crime in India 2024: 1A.2",
+      "reportingYears": [
+        2022,
+        2023,
+        2024
+      ],
+      "table": "1A.2",
+      "sourceAuthority": "official-government",
+      "publicationDate": null,
+      "publicationDateStatus": "not independently established",
+      "discoveryEndpoint": "https://www.ncrb.mha.gov.in/crime-in-india-table-content.html",
+      "eligibility": "Approved source and reviewed layout; publication remains subject to exact CADE validation/review/backup gates",
+      "supportedArtifactFormats": [
+        "pdf"
+      ],
+      "expectedStructure": {
+        "adapter": "ncrb-summary-pdf-v1",
+        "pages": 1,
+        "jurisdictionRows": 36
+      },
+      "accessRequirements": "Public HTTPS; no credential/CAPTCHA bypass",
+      "usageRestrictions": "Keep publication bytes and full normalized tables owner-local while reproduction permission is unresolved",
+      "adapterVersion": "ncrb-summary-pdf-v1"
+    },
+    {
+      "id": "total",
+      "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE1A32.pdf",
+      "format": "pdf",
+      "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+      "title": "Crime in India 2024: 1A.3",
+      "reportingYears": [
+        2022,
+        2023,
+        2024
+      ],
+      "table": "1A.3",
+      "sourceAuthority": "official-government",
+      "publicationDate": null,
+      "publicationDateStatus": "not independently established",
+      "discoveryEndpoint": "https://www.ncrb.mha.gov.in/crime-in-india-table-content.html",
+      "eligibility": "Approved source and reviewed layout; publication remains subject to exact CADE validation/review/backup gates",
+      "supportedArtifactFormats": [
+        "pdf"
+      ],
+      "expectedStructure": {
+        "adapter": "ncrb-summary-pdf-v1",
+        "pages": 1,
+        "jurisdictionRows": 36
+      },
+      "accessRequirements": "Public HTTPS; no credential/CAPTCHA bypass",
+      "usageRestrictions": "Keep publication bytes and full normalized tables owner-local while reproduction permission is unresolved",
+      "adapterVersion": "ncrb-summary-pdf-v1"
+    },
+    {
+      "id": "women",
+      "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE3A12.pdf",
+      "format": "pdf",
+      "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+      "title": "Crime in India 2024: 3A.1",
+      "reportingYears": [
+        2022,
+        2023,
+        2024
+      ],
+      "table": "3A.1",
+      "sourceAuthority": "official-government",
+      "publicationDate": null,
+      "publicationDateStatus": "not independently established",
+      "discoveryEndpoint": "https://www.ncrb.mha.gov.in/crime-in-india-table-content.html",
+      "eligibility": "Approved source and reviewed layout; publication remains subject to exact CADE validation/review/backup gates",
+      "supportedArtifactFormats": [
+        "pdf"
+      ],
+      "expectedStructure": {
+        "adapter": "ncrb-summary-pdf-v1",
+        "pages": 1,
+        "jurisdictionRows": 36
+      },
+      "accessRequirements": "Public HTTPS; no credential/CAPTCHA bypass",
+      "usageRestrictions": "Keep publication bytes and full normalized tables owner-local while reproduction permission is unresolved",
+      "adapterVersion": "ncrb-summary-pdf-v1"
+    },
+    {
+      "id": "cyber",
+      "url": "https://www.ncrb.mha.gov.in/uploads/files/TABLE9A12.pdf",
+      "format": "pdf",
+      "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+      "title": "Crime in India 2024: 9A.1",
+      "reportingYears": [
+        2022,
+        2023,
+        2024
+      ],
+      "table": "9A.1",
+      "sourceAuthority": "official-government",
+      "publicationDate": null,
+      "publicationDateStatus": "not independently established",
+      "discoveryEndpoint": "https://www.ncrb.mha.gov.in/crime-in-india-table-content.html",
+      "eligibility": "Approved source and reviewed layout; publication remains subject to exact CADE validation/review/backup gates",
+      "supportedArtifactFormats": [
+        "pdf"
+      ],
+      "expectedStructure": {
+        "adapter": "ncrb-summary-pdf-v1",
+        "pages": 1,
+        "jurisdictionRows": 36
+      },
+      "accessRequirements": "Public HTTPS; no credential/CAPTCHA bypass",
+      "usageRestrictions": "Keep publication bytes and full normalized tables owner-local while reproduction permission is unresolved",
+      "adapterVersion": "ncrb-summary-pdf-v1"
+    },
+    {
+      "id": "methodology",
+      "url": "https://www.ncrb.mha.gov.in/uploads/files/7CIIMethodology2024.pdf",
+      "format": "pdf",
+      "publisher": "National Crime Records Bureau, Ministry of Home Affairs, Government of India",
+      "title": "Crime in India 2024: methodology",
+      "reportingYears": [
+        2022,
+        2023,
+        2024
+      ],
+      "table": "methodology",
+      "sourceAuthority": "official-government",
+      "publicationDate": null,
+      "publicationDateStatus": "not independently established",
+      "discoveryEndpoint": "https://www.ncrb.mha.gov.in/crime-in-india-table-content.html",
+      "eligibility": "Approved source and reviewed layout; publication remains subject to exact CADE validation/review/backup gates",
+      "supportedArtifactFormats": [
+        "pdf"
+      ],
+      "expectedStructure": {
+        "adapter": "ncrb-summary-pdf-v1",
+        "pages": 2,
+        "jurisdictionRows": null
+      },
+      "accessRequirements": "Public HTTPS; no credential/CAPTCHA bypass",
+      "usageRestrictions": "Keep publication bytes and full normalized tables owner-local while reproduction permission is unresolved",
+      "adapterVersion": "ncrb-summary-pdf-v1"
+    }
+  ],
+  "layoutSignatures": {
+    "national": "5aff42e3138249566b7e3cdcc50c5c8ebd2f5caf8303ee8340c407ddc725e95d",
+    "ipc-bns": "16a5e367999e6fd9a7ef725be57d63bb039463e69b47188c0f49fe697ae967a6",
+    "sll": "c7ec8a9594e005af03099161a4469addf7743b50a24956bdcc887e6529117630",
+    "total": "b1eea18941cf5797b047e8a05dfc8ef891a70ab9fb09a7574c2e054e21d7d94e",
+    "women": "fc0773d0c6eda75ff619cf897b6e87c153241a323f543fc89e4bb94f083969b7",
+    "cyber": "40ffc987f128b75127f4af503cceed2860221544ff61a289beb571a69974b65a",
+    "methodology": "1b81f610ad087393f99255177c75a8f9defcd5d2230525b3f5334f8ecdc2f138"
+  },
+  "approvedMethodologySha256": "1afe0176ddd67ce146daf741f8294b4986528448c6c7099163120c88900877f7",
+  "backupRetention": {
+    "protectedArchives": "All 13 baseline archives retained byte-for-byte",
+    "newArchives": "retain-all",
+    "automaticPruning": false
+  }
+}

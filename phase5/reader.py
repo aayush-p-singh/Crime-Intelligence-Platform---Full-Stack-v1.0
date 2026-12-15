@@ -18,19 +18,28 @@ LIMITS = ['Registered FIR cases are not all crime incidence or victim counts.', 
 
 
 class OfficialReader(TemporalReader):
+    def __init__(self, database):
+        super().__init__(database)
+        self._accepted = None
+
+    def active(self):
+        if self._accepted is None:self._accepted = super().active()
+        return self._accepted
+
     def run(self, query, **params):
         if query == q.ACTIVE:
             params['schemaId'] = MODERN_SCHEMA
         return super().run(query, **params)
 
     def trend(self, name, *, category='ci:category:ipc-sll-total', revision=None):
-        from phase5.plan import category as official_category
         if category != 'ci:category:ipc-sll-total':
             result = super().trend(name, category=category, revision=revision)
             result['comparability'] = 'Within the explicitly selected versioned category only'
             return result
         all_rows = self.observations(name, metric='registered_cases', revision=revision)
-        rows = [o for o in all_rows if o['categoryId'] == ('ci:category:ipc-sll-total' if o['referenceYear'] <= 2022 else official_category('total', o['referenceYear']))]
+        families={c['id']:c.get('family') for c in self.categories()}
+        rows = [o for o in all_rows if (o['categoryId']=='ci:category:ipc-sll-total' if o['referenceYear']<=2022 else families.get(o['categoryId'])=='total')]
+        rows.sort(key=lambda o:o['referenceYear'])
         history = [{'year':o['referenceYear'], 'value':o.get('value'), 'unit':o['unit']} for o in rows]
         from services.analytics import growth
         return {'history':history, 'yearOverYear':[{'fromYear':a['year'], 'toYear':b['year'], 'percent':None if b['year']==2024 else growth(b['value'],a['value']), 'comparability':'not-directly-comparable' if b['year']==2024 else 'qualified'} for a,b in zip(history,history[1:])], 'limitations':LIMITS}
@@ -87,11 +96,17 @@ class ModernAnalytics:
             raise APIError('YEAR_UNAVAILABLE', 'Requested reporting year is not published.', 404)
         return year
 
-    @staticmethod
-    def category_for(family, year):
+    def category_for(self, family, year):
         if year <= 2022 and family in ('total', 'women'):
             return 'ci:category:ipc-sll-total' if family == 'total' else 'ci:category:women-crime'
-        return category(family, year)
+        if not hasattr(self,'_category_by_period_family'):
+            families={c['id']:c.get('family') for c in self.categories()}
+            self._category_by_period_family={}
+            for o in self.observations():
+                self._category_by_period_family.setdefault((families.get(o['categoryId']),o['referenceYear']),set()).add(o['categoryId'])
+        candidates=self._category_by_period_family.get((family,year),set())
+        if len(candidates)>1:raise TemporalIntegrityError('Ambiguous category definition in accepted period')
+        return next(iter(candidates)) if candidates else category(family, year)
 
     def states(self):
         year = self.selected_year()
@@ -130,11 +145,11 @@ class ModernAnalytics:
                        referenceYear=year, referenceYears=years, history=history, yearOverYear=[],
                        populationPersons=p.get('value') if p else None, populationOriginalValue=p.get('originalValue') if p else None,
                        populationReferenceYear=year, populationOriginalUnit=p.get('originalUnit') if p else None,
-                       source='NCRB Crime in India 2024 official tables' if year > 2022 else row['source'],
+                       source=('Controlled isolated synthetic fixture; not actual official data' if total['sourceAuthority']=='synthetic-test-only' else f'NCRB official accepted tables, reporting year {year}') if year > 2022 else row['source'],
                        sourceCertified=total['sourceAuthority'] == 'government-source', sourceRevision=active['revision']['id'],
                        selectedCategoryId=total['categoryId'], limitations=LIMITS,
                        inheritedHistoricalQuality=row['quality'],
-                       quality=sorted(set(total['qualityFlags'] + (['SOURCE_VERIFIED_OFFICIAL_NCRB'] + [flag for flag in row['quality'] if 'CENSUS' in flag] if year > 2022 else row['quality']))),
+                       quality=sorted(set(total['qualityFlags'] + ((['SOURCE_VERIFIED_OFFICIAL_NCRB'] if total['sourceAuthority']=='government-source' else []) + [flag for flag in row['quality'] if 'CENSUS' in flag] if year > 2022 else row['quality']))),
                        sourceObservationId=total['id'])
             row['availability'] = {**row['availability'], **{k: row[k] is not None for k in ('totalCrime', 'womenCrime', 'cyberCrime', 'crimeRate', 'chargesheetRate', 'populationPersons')}}
             rows.append(row)
@@ -171,25 +186,29 @@ class ModernAnalytics:
         return {'schemaVersion': 1, 'scope': 'National' if names is None else ' / '.join(r['name'] for r in rows),
                 'generatedAt': datetime.now(timezone.utc).isoformat(), 'referencePeriod': str(self.selected_year()),
                 'metrics': self.aggregate(rows, 36 if names is None else len(rows)), 'states': rows,
-                'source': 'NCRB official tables for 2023-2024; retained repository baseline for 2020-2022',
+                'source': ('Controlled isolated synthetic fixture; not actual official data' if any('SYNTHETIC_TEST_ONLY' in r['quality'] for r in rows) else 'NCRB official accepted tables; retained repository baseline for 2020-2022'),
                 'sourceUrls': [s['url'] for s in meta['sources'] if s.get('url')], 'limitations': LIMITS,
                 'populationDenominator': 'Matching reporting-year projected population only where available. Women rates use female denominators. Census 2011 is not a substitute.',
                 'sourceMetadata': meta['sources'], 'datasetRevision': meta['acceptedRevisionId']}
 
     def metadata(self):
+        from phase6.engine import status as cade_status
         active = self.reader.active()
         rows = self.observations()
         revision = active['revision']['id']
-        sources = self.reader.run(q.GRAPH_SOURCES, revisionId=revision, limit=16)
-        nodes = self.reader.run(q.GRAPH_NODES, ids=[r['id'] for r in sources], limit=16)
+        sources = self.reader.sources(revision)
         # Explicit public allowlist: never return private storage/configuration paths.
-        public_sources = [{k: r['node'][k] for k in ('id', 'title', 'url', 'publisher', 'contentSha256', 'sourceAuthority', 'provenanceStatus', 'retrievedAt', 'publicationDateStatus', 'table') if k in r['node']} for r in nodes]
+        public_sources = [{k: r[k] for k in ('id', 'title', 'url', 'publisher', 'contentSha256', 'sourceAuthority', 'provenanceStatus', 'retrievedAt', 'publicationDateStatus', 'table') if k in r} for r in sources]
+        synchronization=cade_status()
+        synchronization['lastAcceptedPublication']=active['schema']['publishedAt']
+        synchronization['lastSuccessfulIngestion']=synchronization['lastSuccessfulIngestion'] or active['revision']['ingestedAt']
         return {'availableYears': self.years(), 'latestAcceptedYear': max(self.years()), 'yearSelectionSupported':True, 'acceptedRevisionId': revision,
+                'syntheticTestData':any(o['sourceAuthority']=='synthetic-test-only' for o in rows),
                 'categories': self.categories(), 'sources': public_sources,
                 'coverage': [{'categoryId': cid, 'metric': metric, 'years': sorted({o['referenceYear'] for o in rows if o['categoryId'] == cid and o['metricType'] == metric}), 'jurisdictions': len({o['jurisdictionId'] for o in rows if o['categoryId'] == cid and o['metricType'] == metric})} for cid, metric in sorted({(o['categoryId'], o['metricType']) for o in rows})],
                 'publicationDate': None, 'ingestedAt': active['revision']['ingestedAt'], 'publishedAt': active['schema']['publishedAt'],
                 'datasetFreshness': 'annual-reporting-period; not-live', 'sourceVerification': 'official sources separately qualified from retained inputs',
-                'limitations': LIMITS}
+                'limitations': LIMITS, 'synchronization':synchronization}
 
     def graph(self, name, category_id=None):
         year = self.selected_year(); j = self.reader.jurisdiction(name)
@@ -200,7 +219,8 @@ class ModernAnalytics:
         revision = self.reader.active()['revision']['id']
         ids = {j['id'], revision, *[o['id'] for o in observations + pops], *[o['categoryId'] for o in observations]}
         ids.update(o['boundaryId'] for o in observations + pops if o.get('boundaryId'))
-        ids.update(r['id'] for r in self.reader.run(q.GRAPH_SOURCES, revisionId=revision, limit=16))
+        artifacts={a for o in observations+pops for a in o['sourceArtifacts']}
+        ids.update(r['id'] for r in self.reader.sources(revision) if r['artifact'] in artifacts)
         nodes = self.reader.run(q.GRAPH_NODES, ids=sorted(ids), limit=80)
         links = self.reader.run(q.GRAPH_EDGES, ids=sorted(ids), limit=200)
         if len(nodes) != len(ids) or len(links) >= 200:

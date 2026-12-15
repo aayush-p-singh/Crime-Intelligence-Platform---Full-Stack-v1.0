@@ -1,0 +1,135 @@
+{
+  "syntheticOnly": true,
+  "actualOfficialRelease": false,
+  "simulatedLatestYear": 2044,
+  "simulatedTotal": 5886587,
+  "simulatedCorrectedTotal": 5886588,
+  "crimeObservationsRead": 3384,
+  "populationObservationsRead": 828,
+  "events": [
+    "controlled synthetic CSV discovery/acquisition/normalization and 36-row national reconciliation",
+    "exact isolated rehearsal; missing backup blocks publication; primary rejects synthetic evidence",
+    "first successor published; repeat makes zero writes",
+    "correction to 20 accepted cells blocked pending exact hash review, then published as second successor",
+    "failed atomic publication and cancellation preserve accepted correction",
+    "fresh native restoration verified; bounded logical reconstruction verified after memory-limit recovery",
+    "coordinator rehearses, backs up and publishes explicit rollback without deleting later evidence",
+    "final indexed pagination reads all 3384 crime and 828 population observations from retained correction",
+    "explicit historical API revision identity preserved; selected baseline is 2024; primary unchanged"
+  ],
+  "successorRevision": "ci:revision:c2db93ee718e2ac49e87ea3169fa6635",
+  "correctionRevision": "ci:revision:57e6ff14f7feeec12452f3fab6cd49dd",
+  "correctedGraph": {
+    "labels": {
+      "BoundaryVersion": 106,
+      "CrimeCategory": 14,
+      "CrimeObservation": 8244,
+      "DatasetRevision": 4,
+      "GraphSchema": 2,
+      "Jurisdiction": 36,
+      "PopulationObservation": 1836,
+      "SourceRelease": 13
+    },
+    "relationships": {
+      "APPLIES_TO_BOUNDARY": 10072,
+      "BELONGS_TO_RELEASE": 40,
+      "CLASSIFIED_AS": 8244,
+      "DERIVED_FROM": 10080,
+      "HAS_ACCEPTED_REVISION": 2,
+      "HAS_BOUNDARY_VERSION": 106,
+      "HAS_CRIME_OBSERVATION": 8244,
+      "HAS_POPULATION_OBSERVATION": 1836,
+      "SUPERSEDES": 3
+    },
+    "managedNodes": 10255,
+    "managedRelationships": 38627,
+    "legacy": {
+      "states": 36,
+      "propertiesUnchanged": true,
+      "totals": {
+        "crime2020": 6601285,
+        "crime2021": 6096310,
+        "crime2022": 5824946,
+        "womenCrime": 445256
+      }
+    },
+    "complete": true,
+    "existingManagedNodes": 10255,
+    "existingManagedRelationships": 38627,
+    "publishFrom": null,
+    "schema": {
+      "uniquenessConstraints": 13,
+      "periodIndexes": 2,
+      "requiredSchemaOnline": true
+    },
+    "acceptedRevisionId": "ci:revision:57e6ff14f7feeec12452f3fab6cd49dd",
+    "planSha256": "7482deba18cdce07214eff652369ddd2f7d8be231d2d132c5b0480de5561410a",
+    "totalNodes": 10291
+  },
+  "logicalPackage": {
+    "archive": ".recovery-local/backups/cade-logical-20261215T164832775732Z.zip",
+    "sha256": "fe1023794df97fe9017150e3f7ccb2a8b868ef5e7dd3627d473525cafb6d1683",
+    "bytes": 8718745,
+    "planSha256": "7482deba18cdce07214eff652369ddd2f7d8be231d2d132c5b0480de5561410a",
+    "memberCount": 343
+  },
+  "logicalReconstruction": {
+    "nativeDumpUsed": false,
+    "standalonePackagedCodeVerified": true,
+    "membersVerified": 342,
+    "graph": {
+      "labels": {
+        "BoundaryVersion": 106,
+        "CrimeCategory": 14,
+        "CrimeObservation": 8244,
+        "DatasetRevision": 4,
+        "GraphSchema": 2,
+        "Jurisdiction": 36,
+        "PopulationObservation": 1836,
+        "SourceRelease": 13
+      },
+      "relationships": {
+        "APPLIES_TO_BOUNDARY": 10072,
+        "BELONGS_TO_RELEASE": 40,
+        "CLASSIFIED_AS": 8244,
+        "DERIVED_FROM": 10080,
+        "HAS_ACCEPTED_REVISION": 2,
+        "HAS_BOUNDARY_VERSION": 106,
+        "HAS_CRIME_OBSERVATION": 8244,
+        "HAS_POPULATION_OBSERVATION": 1836,
+        "SUPERSEDES": 3
+      },
+      "managedNodes": 10255,
+      "managedRelationships": 38627,
+      "legacy": {
+        "states": 36,
+        "propertiesUnchanged": true,
+        "totals": {
+          "crime2020": 6601285,
+          "crime2021": 6096310,
+          "crime2022": 5824946,
+          "womenCrime": 445256
+        }
+      },
+      "complete": true,
+      "existingManagedNodes": 10255,
+      "existingManagedRelationships": 38627,
+      "publishFrom": null,
+      "schema": {
+        "uniquenessConstraints": 13,
+        "periodIndexes": 2,
+        "requiredSchemaOnline": true
+      },
+      "acceptedRevisionId": "ci:revision:57e6ff14f7feeec12452f3fab6cd49dd",
+      "planSha256": "7482deba18cdce07214eff652369ddd2f7d8be231d2d132c5b0480de5561410a",
+      "totalNodes": 10291
+    }
+  },
+  "rollbackSelectedRevision": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+  "retainedAllSuccessorEntities": true,
+  "primaryGraphUnchanged": true,
+  "primarySyntheticEntities": 0,
+  "durableRecoveryResume": true,
+  "completedPublicationStagesReused": true,
+  "finalReaderAndRollbackReverified": true
+}

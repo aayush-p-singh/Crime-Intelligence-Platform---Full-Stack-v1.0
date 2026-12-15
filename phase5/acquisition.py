@@ -38,7 +38,7 @@ def signature(data, kind):
         raise ValueError('Unsupported format')
 
 
-def acquire(source, *, session=None, store=STORE):
+def acquire(source, *, session=None, store=STORE, conditional=None):
     """A source must contain a separately reviewed exact URL and descriptive metadata."""
     session = session or requests.Session()
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', str(source.get('id', 'source'))):
@@ -50,7 +50,12 @@ def acquire(source, *, session=None, store=STORE):
         response = None
         for attempt in range(2):
             try:
-                response = session.get(url, timeout=(10, 40), stream=True, allow_redirects=False)
+                headers = {}
+                if conditional:
+                    if conditional.get('etag'): headers['If-None-Match'] = conditional['etag']
+                    if conditional.get('lastModified'): headers['If-Modified-Since'] = conditional['lastModified']
+                options = {'headers':headers} if headers else {}
+                response = session.get(url, timeout=(10, 40), stream=True, allow_redirects=False, **options)
                 if response.status_code not in (502, 503, 504) or attempt == 1:
                     break
                 response.close()
@@ -64,6 +69,14 @@ def acquire(source, *, session=None, store=STORE):
             response.close()
             url = next_url
             continue
+        if response.status_code == 304:
+            response.close()
+            if not conditional or conditional.get('url') != source['url']:
+                raise ValueError('Unbound conditional response')
+            path = Path(store) / (conditional['sha256'] + '.' + source['format'])
+            if hashlib.sha256(path.read_bytes()).hexdigest() != conditional['sha256']:
+                raise ValueError('Conditional cache artifact changed')
+            return {**conditional, 'checkedAt':stamp, 'unchangedHTTP':True}
         response.raise_for_status()
         if int(response.headers.get('Content-Length', 0)) > MAX_BYTES:
             response.close()
@@ -94,7 +107,8 @@ def acquire(source, *, session=None, store=STORE):
         record = {**source, 'finalUrl': url, 'retrievedAt': stamp, 'sha256': digest,
                 'bytes': len(data), 'contentType': content_type, 'redirects': redirects,
                 'artifact': 'sha256:' + digest, 'duplicate': duplicate,
-                'storagePolicy': 'owner-local; redistribution permission not established'}
+                'storagePolicy': 'owner-local; redistribution permission not established',
+                'etag':response.headers.get('ETag'), 'lastModified':response.headers.get('Last-Modified')}
         # Re-checking identical bytes must not change the immutable SourceRelease
         # or manufacture a statistical revision from a new retrieval timestamp.
         metadata = store / (digest + '.' + str(source.get('id', 'source')) + '.metadata.json')

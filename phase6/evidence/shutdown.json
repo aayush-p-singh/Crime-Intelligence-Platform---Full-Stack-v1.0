@@ -1,0 +1,62 @@
+{
+  "isolatedDatabaseRoles": [
+    {
+      "role": "test",
+      "running": false,
+      "graceful_shutdown": true
+    },
+    {
+      "role": "restore",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "staging",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "temporal-test",
+      "running": false,
+      "graceful_shutdown": true
+    },
+    {
+      "role": "temporal-restore",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "phase5-restore",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "phase5-logical",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "cade-test",
+      "running": false,
+      "graceful_shutdown": true
+    },
+    {
+      "role": "cade-rehearsal",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "cade-restore",
+      "running": false,
+      "already_stopped": true
+    },
+    {
+      "role": "cade-logical",
+      "running": false,
+      "already_stopped": true
+    }
+  ],
+  "primaryIntentionallyRunning": true,
+  "readOnlyCadeWorkerIntentionallyRunning": true,
+  "testFrontendAndBackendStopped": true
+}

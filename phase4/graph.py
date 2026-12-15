@@ -189,6 +189,11 @@ def verify_compatible(config_path,*,require_temporal=False,reader_mode=None):
     with connect(config) as driver, driver.session(database=config['database']) as session:
         modern = session.run('MATCH (s:GraphSchema {id:$id,owner:$owner}) RETURN s.id AS id', id='ci:official-data-schema', owner=OWNER).single()
     if modern:
+        with connect(config) as driver, driver.session(database=config['database']) as session:
+            cade = session.run('MATCH (s:GraphSchema {id:$id,owner:$owner,migrationVersion:"cade-v1"}) RETURN s.id AS id',id='ci:official-data-schema',owner=OWNER).single()
+        if cade:
+            from phase6.graph import verify as verify_cade
+            return {'readerAvailable':'temporal','temporal':verify_cade(config_path)}
         from phase5.graph import verify as verify_official
         return {'readerAvailable':'temporal','temporal':verify_official(config_path)}
     return {'readerAvailable':'temporal','temporal':verify(config_path)}

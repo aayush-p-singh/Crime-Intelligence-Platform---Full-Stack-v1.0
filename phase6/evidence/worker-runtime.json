@@ -1,0 +1,17 @@
+{
+  "actualHiddenWorkerStarted": true,
+  "duplicateWorkerRejected": true,
+  "cooperativeStopVerified": true,
+  "dailyDiscoverySeconds": 86400,
+  "weeklyRevisionSeconds": 604800,
+  "automaticPublicationEnabled": false,
+  "maintenanceAllowed": false,
+  "operatingSystemTaskInstalled": false,
+  "requiresAwakeMachineAndUserSession": true,
+  "finalImplementationRestartPrepared": true,
+  "finalWorkerRestarted": true,
+  "workerStatus": "running",
+  "nextScheduledCheck": "2026-12-16T16:26:34.551562+00:00",
+  "lastSuccessfulSourceCheck": "2026-12-15T16:26:34.437439+00:00",
+  "finalCodeLoadedAfterValidation": true
+}

@@ -176,6 +176,7 @@ class CrimeOfficer:
         else:
             year = years[-1] if years else max(available) if re.search(r'\b(latest|current|recent)\b', text) else modern.selected_year()
             selected = ModernAnalytics(self.analytics, year)
+            modern = selected  # Reply and source metadata share one pinned accepted revision.
             states = selected.states()
             names = [s['name'] for s in states if s['name'] in text]
             if not names and re.match(r'^(and|what about|how about|same)', text): names = session.get('states', [])

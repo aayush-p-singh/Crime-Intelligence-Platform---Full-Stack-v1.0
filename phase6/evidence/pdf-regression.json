@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "scope": "national",
+      "pages": 12,
+      "reportingYear": 2024,
+      "selectedScopeTotalsMatched": true,
+      "allStateRowsMatched": true,
+      "sourceChecksumsMatched": true
+    },
+    {
+      "scope": "delhi",
+      "pages": 4,
+      "reportingYear": 2024,
+      "selectedScopeTotalsMatched": true,
+      "allStateRowsMatched": true,
+      "sourceChecksumsMatched": true
+    },
+    {
+      "scope": "comparison",
+      "pages": 4,
+      "reportingYear": 2024,
+      "selectedScopeTotalsMatched": true,
+      "allStateRowsMatched": true,
+      "sourceChecksumsMatched": true
+    }
+  ],
+  "existingRendererUnchanged": true
+}

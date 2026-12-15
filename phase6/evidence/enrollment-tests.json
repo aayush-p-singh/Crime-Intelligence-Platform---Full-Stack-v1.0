@@ -1,0 +1,17 @@
+{
+  "collected": 1,
+  "exitCode": 0,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "preservedPhase5Tests": 208,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "phase6/tests/test_rehearsal_enrollment.py::test_fresh_rehearsal_starts_before_strict_database_identity_validation",
+      "outcome": "passed",
+      "seconds": 2.9308
+    }
+  ]
+}

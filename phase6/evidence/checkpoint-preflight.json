@@ -1,0 +1,27 @@
+{
+  "branch": "recovery/crime-intel-v2-phase6",
+  "parent": "21472dfc1813683705a71aeec856af46120858ca",
+  "protectedAssetChecksumsVerified": 6,
+  "protectedArchiveChecksumsAndSizesVerified": 13,
+  "frozenFinalLogicalPackageSha256Verified": "f8cab6b0c4241f14e18899e028fcf4d30ff185ed81472f05392a50615a84ab0a",
+  "currentFilesMatchingValidatedPackage": 331,
+  "regressionSuiteReusedBecauseValidatedSourceHashesUnchanged": true,
+  "acceptedValidation": {
+    "backend": 253,
+    "frontend": 9,
+    "browser": 29
+  },
+  "proposedImplementationAndEvidenceFiles": 80,
+  "unrelatedOwnerChanges": [],
+  "preStageSecretFindings": [],
+  "automaticPublication": false,
+  "maintenanceAllowed": false,
+  "excluded": [
+    "credentials and local configuration",
+    ".recovery-local including SQLite journal, sources, database homes and backup archives",
+    "source PDFs and full government dataset reproductions",
+    "logs, caches, environments, binaries and generated artifacts"
+  ],
+  "exactStagedBlobScanRequiredBeforeCommit": true,
+  "historicalImplementationReportsRetainedAsAccepted": true
+}

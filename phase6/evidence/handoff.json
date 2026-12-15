@@ -1,0 +1,81 @@
+{
+  "status": "COMPLETE",
+  "branch": "recovery/crime-intel-v2-phase6",
+  "checkpoint": "21472dfc1813683705a71aeec856af46120858ca",
+  "workingTreeIntentionallyUncommitted": true,
+  "actualLatestReportingYear": 2024,
+  "primaryNodes": 1863,
+  "primaryRelationships": 6564,
+  "protectedAssetsUnchanged": 6,
+  "protectedArchivesUnchanged": 13,
+  "distinctBackendTestsPassed": 253,
+  "frontendTestsPassed": 9,
+  "browserChecksPassed": 29,
+  "databaseRolesRunning": {
+    "primary": true,
+    "test": false,
+    "restore": false,
+    "staging": false,
+    "temporal-test": false,
+    "temporal-restore": false,
+    "phase5-restore": false,
+    "phase5-logical": false,
+    "cade-test": false,
+    "cade-rehearsal": false,
+    "cade-restore": false,
+    "cade-logical": false
+  },
+  "synchronization": {
+    "automaticPublicationEnabled": false,
+    "currentStage": null,
+    "lastAcceptedPublication": "2026-12-15T14:01:09.591558+00:00",
+    "lastAttemptedSourceCheck": "2026-12-15T16:25:35.429489+00:00",
+    "lastFailureClassification": null,
+    "lastSuccessfulIngestion": "2026-12-15T14:00:51.177188+00:00",
+    "lastSuccessfulSourceCheck": "2026-12-15T16:26:34.437439+00:00",
+    "nextScheduledCheck": "2026-12-16T16:26:34.551562+00:00",
+    "pendingReviewCount": 0,
+    "sourceAvailability": [
+      {
+        "id": "catalog",
+        "status": "acquired"
+      },
+      {
+        "id": "cyber",
+        "status": "unchanged"
+      },
+      {
+        "id": "ipc-bns",
+        "status": "unchanged"
+      },
+      {
+        "id": "methodology",
+        "status": "unchanged"
+      },
+      {
+        "id": "national",
+        "status": "unchanged"
+      },
+      {
+        "id": "sll",
+        "status": "unchanged"
+      },
+      {
+        "id": "total",
+        "status": "unchanged"
+      },
+      {
+        "id": "women",
+        "status": "unchanged"
+      }
+    ],
+    "state": "up-to-date-with-last-verified-source",
+    "workerStatus": "running"
+  },
+  "frozenRegistryHash": "6429b04b4342baeb64b6358cbefdc023b91af8ca70d5b8c1856ca7d62adac9f6",
+  "operatingSystemTaskInstalled": false,
+  "paidExternalCalls": 0,
+  "phase6Committed": false,
+  "phase6Pushed": false,
+  "phase7Started": false
+}

@@ -230,6 +230,16 @@ export const api = {
       sources: Array<{ title: string; url?: string; retrievedAt?: string }>;
       publicationDate?: string | null;
       ingestedAt?: string;
+      synchronization?: {
+        state: string;
+        workerStatus: string;
+        automaticPublicationEnabled: boolean;
+        lastSuccessfulSourceCheck: string | null;
+        lastAcceptedPublication: string | null;
+        nextScheduledCheck: string | null;
+        pendingReviewCount: number;
+        lastFailureClassification: string | null;
+      };
     }>("/api/data/metadata"),
   readiness: () => request<{ status: string }>("/health/ready"),
   getDashboardKPIs: () => request<DashboardKPIs>("/api/dashboard/kpis"),

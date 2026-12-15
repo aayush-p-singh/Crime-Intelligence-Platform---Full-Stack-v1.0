@@ -1,0 +1,87 @@
+{
+  "proposedFilesScanned": 80,
+  "modifiedFiles": 15,
+  "newFiles": 65,
+  "configuredSecretValuesChecked": 17,
+  "findings": [],
+  "reviewedNonLiveFixtures": [
+    {
+      "scope": "proposed-phase6-source",
+      "file": "phase6/e2e_server.py",
+      "line": 18,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "owner-local-logical-package",
+      "file": "phase3/e2e_server.py",
+      "line": 16,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "owner-local-logical-package",
+      "file": "phase4/e2e_server.py",
+      "line": 17,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "owner-local-logical-package",
+      "file": "phase5/e2e_server.py",
+      "line": 17,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "owner-local-logical-package",
+      "file": "recovery/tests/test_data.py",
+      "line": 150,
+      "classification": "Temporary isolated target-validation fixture password"
+    },
+    {
+      "scope": "owner-local-logical-package",
+      "file": "phase6/e2e_server.py",
+      "line": 18,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "owner-local-logical-package",
+      "file": "phase3/e2e_server.py",
+      "line": 16,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "owner-local-logical-package",
+      "file": "phase4/e2e_server.py",
+      "line": 17,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "owner-local-logical-package",
+      "file": "phase5/e2e_server.py",
+      "line": 17,
+      "classification": "Explicit non-live test refresh marker"
+    },
+    {
+      "scope": "owner-local-logical-package",
+      "file": "recovery/tests/test_data.py",
+      "line": 150,
+      "classification": "Temporary isolated target-validation fixture password"
+    }
+  ],
+  "logicalPackagesScanned": [
+    {
+      "sha256": "f8cab6b0c4241f14e18899e028fcf4d30ff185ed81472f05392a50615a84ab0a",
+      "membersVerified": 363
+    },
+    {
+      "sha256": "fe1023794df97fe9017150e3f7ccb2a8b868ef5e7dd3627d473525cafb6d1683",
+      "membersVerified": 343
+    }
+  ],
+  "finalPackageCurrentCodeHashesMatched": true,
+  "oversizedProposedArtifacts": [],
+  "credentialOrRuntimeFilesProposed": false,
+  "governmentOriginalsOrFullDatasetReproductionsProposed": false,
+  "pythonSyntaxAndJsonChecksPassed": true,
+  "stagedFiles": 0,
+  "unrelatedOwnerChanges": [],
+  "method": "Exact configured-secret comparison plus private-key/provider-key/JWT/literal-secret patterns; explicitly non-live fixture markers reviewed separately."
+}

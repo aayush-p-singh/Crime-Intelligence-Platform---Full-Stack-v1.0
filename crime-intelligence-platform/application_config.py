@@ -49,7 +49,7 @@ class ApplicationConfig:
         if not self.recovery_config_path or not 0 < self.query_timeout <= 30 or not 0 < self.connection_timeout <= 10:
             raise ValueError("Explicit valid recovery database configuration is required")
         target = read_config(self.recovery_config_path)
-        allowed = {"test", "temporal-test"} if self.environment == "test" else {"primary"}
+        allowed = {"test", "temporal-test", "cade-test"} if self.environment == "test" else {"primary"}
         if target["role"] not in allowed:
             raise ValueError("Application database role does not match environment")
         return target

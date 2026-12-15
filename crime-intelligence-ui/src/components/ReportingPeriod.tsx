@@ -63,6 +63,32 @@ export function ReportingPeriod() {
             </p>
             <p>Publication date: {metadata.publicationDate ?? "Unavailable"}</p>
             <p>Ingested: {metadata.ingestedAt ?? "Unavailable"}</p>
+            {metadata.synchronization && (
+              <div className="mt-2">
+                <p>CADE: {metadata.synchronization.state.replaceAll("-", " ")}</p>
+                <p>Worker: {metadata.synchronization.workerStatus}</p>
+                <p>
+                  Last source check:{" "}
+                  {metadata.synchronization.lastSuccessfulSourceCheck ?? "Not yet checked"}
+                </p>
+                <p>
+                  Last local data publication:{" "}
+                  {metadata.synchronization.lastAcceptedPublication ??
+                    "None; accepted baseline retained"}
+                </p>
+                <p>
+                  Next check: {metadata.synchronization.nextScheduledCheck ?? "Scheduling disabled"}
+                </p>
+                <p>Pending reviews: {metadata.synchronization.pendingReviewCount}</p>
+                {metadata.synchronization.lastFailureClassification && (
+                  <p>
+                    Source synchronization warning:{" "}
+                    {metadata.synchronization.lastFailureClassification}. Last accepted annual data
+                    remains selected.
+                  </p>
+                )}
+              </div>
+            )}
             {metadata.sources.map((source, i) => (
               <p key={i} className="mt-2">
                 {source.url ? (

@@ -1,0 +1,14 @@
+{
+  "actualWorkerProcess": true,
+  "controlledCatalogFixtureOnly": true,
+  "missedRunCatchupCompleted": true,
+  "duplicateCatchupPrevented": true,
+  "duplicateSchedulerRejected": true,
+  "emergencyStopVerified": true,
+  "workerShutdownVerified": true,
+  "persistentJournalReopened": true,
+  "nextRunPersisted": 1797438929.8023446,
+  "discoveryIntervalSeconds": 86400,
+  "revisionIntervalSeconds": 604800,
+  "primaryWrites": 0
+}

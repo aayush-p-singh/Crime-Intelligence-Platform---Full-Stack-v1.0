@@ -1,0 +1,17 @@
+{
+  "collected": 240,
+  "passed": 237,
+  "failed": 3,
+  "skipped": 0,
+  "seconds": 970.51,
+  "failedTests": [
+    "phase4/tests/test_integration.py::test_candidate_conflict_revision_and_extra_year_are_isolated",
+    "phase4/tests/test_integration.py::test_temporal_api_cio_auth_and_model",
+    "phase6/tests/test_lifecycle.py::test_simulated_release_correction_failure_and_recovery"
+  ],
+  "resolvedBy": [
+    "preserve public chronological ordering after internal keyset pagination",
+    "bounded logical reconstruction with atomic selection markers last"
+  ],
+  "recoveryResumedWithoutDeletingStores": true
+}

@@ -1,0 +1,127 @@
+{
+  "latestAcceptedReportingYear": 2024,
+  "acceptedRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+  "metrics": {
+    "averageChargesheetRate": null,
+    "averageCrimeRate": null,
+    "combinedHistoricalCrime": null,
+    "coverage": {
+      "available": {
+        "cyberCrime": 36,
+        "populationPersons": 36,
+        "totalCrime": 36,
+        "womenCrime": 36
+      },
+      "complete": true,
+      "expected": 36,
+      "jurisdictions": 36
+    },
+    "derivedCrimeRate": 418.9437907938473,
+    "history": [
+      {
+        "name": "2020",
+        "unit": "registered cases",
+        "value": 6601285,
+        "year": 2020
+      },
+      {
+        "name": "2021",
+        "unit": "registered cases",
+        "value": 6096310,
+        "year": 2021
+      },
+      {
+        "name": "2022",
+        "unit": "registered cases",
+        "value": 5824946,
+        "year": 2022
+      },
+      {
+        "name": "2023",
+        "unit": "registered cases",
+        "value": 6241569,
+        "year": 2023
+      },
+      {
+        "name": "2024",
+        "unit": "registered cases",
+        "value": 5885867,
+        "year": 2024
+      }
+    ],
+    "limitations": [
+      "Registered FIR cases are not all crime incidence or victim counts.",
+      "2024 contains both IPC and BNS registrations. Categories are not directly comparable across the statutory transition; no conversion or unqualified year-over-year trend is inferred.",
+      "2020-2022 compatibility values retain repository provenance; official additional observations retain separate category identities.",
+      "Publication date is unresolved; retrieval and ingestion timestamps do not establish a current/live crime period.",
+      "Population values are rounded official projections; exact reproduction of published rates is not expected."
+    ],
+    "metricNotes": {
+      "combinedHistoricalCrime": "Suppressed across incompatible statutory periods.",
+      "derivedCrimeRate": "Selected-year registered cases / matching-year rounded total population projection; published rate remains separate."
+    },
+    "population2022Persons": 1379740000,
+    "populationPersons": 1404930000,
+    "referenceYear": 2024,
+    "source": "Selected-year evidence; retained historical baseline plus verified NCRB official tables",
+    "totalCrime": 5885867,
+    "totalCyberCrime": 101928,
+    "totalWomenCrime": 441534
+  },
+  "synchronization": {
+    "automaticPublicationEnabled": false,
+    "currentStage": null,
+    "lastAcceptedPublication": "2026-12-15T14:01:09.591558+00:00",
+    "lastAttemptedSourceCheck": "2026-12-15T16:25:35.429489+00:00",
+    "lastFailureClassification": null,
+    "lastSuccessfulIngestion": "2026-12-15T14:00:51.177188+00:00",
+    "lastSuccessfulSourceCheck": "2026-12-15T16:26:34.437439+00:00",
+    "nextScheduledCheck": "2026-12-16T16:26:34.551562+00:00",
+    "pendingReviewCount": 0,
+    "sourceAvailability": [
+      {
+        "id": "catalog",
+        "status": "acquired"
+      },
+      {
+        "id": "cyber",
+        "status": "unchanged"
+      },
+      {
+        "id": "ipc-bns",
+        "status": "unchanged"
+      },
+      {
+        "id": "methodology",
+        "status": "unchanged"
+      },
+      {
+        "id": "national",
+        "status": "unchanged"
+      },
+      {
+        "id": "sll",
+        "status": "unchanged"
+      },
+      {
+        "id": "total",
+        "status": "unchanged"
+      },
+      {
+        "id": "women",
+        "status": "unchanged"
+      }
+    ],
+    "state": "up-to-date-with-last-verified-source",
+    "workerStatus": "running"
+  },
+  "sourceMetadataContainsSyntheticData": false,
+  "publicationDate": null,
+  "originalHistoricalYears": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ]
+}

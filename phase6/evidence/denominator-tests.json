@@ -1,0 +1,37 @@
+{
+  "collected": 5,
+  "exitCode": 0,
+  "passed": 5,
+  "failed": 0,
+  "skipped": 0,
+  "preservedPhase5Tests": 208,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "phase6/tests/test_denominators.py::test_rate_rounding_interval_not_point_equality",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "phase6/tests/test_denominators.py::test_incompatible_published_denominator_quarantined",
+      "outcome": "passed",
+      "seconds": 0.0002
+    },
+    {
+      "test": "phase6/tests/test_denominators.py::test_unavailable_rate_and_denominator_are_not_zero",
+      "outcome": "passed",
+      "seconds": 0.0002
+    },
+    {
+      "test": "phase6/tests/test_denominators.py::test_projected_missing_population_does_not_inherit_old_denominator",
+      "outcome": "passed",
+      "seconds": 2.8391
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_real_extraction_and_national_reconciliation",
+      "outcome": "passed",
+      "seconds": 0.3958
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "collected": 36,
+  "exitCode": 0,
+  "passed": 36,
+  "failed": 0,
+  "skipped": 0,
+  "preservedPhase5Tests": 208,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "phase4/tests/test_integration.py::test_candidate_conflict_revision_and_extra_year_are_isolated",
+      "outcome": "passed",
+      "seconds": 28.3359
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_temporal_api_cio_auth_and_model",
+      "outcome": "passed",
+      "seconds": 8.0057
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_registry_is_reviewed",
+      "outcome": "passed",
+      "seconds": 0.0018
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[version-2]",
+      "outcome": "passed",
+      "seconds": 0.0214
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[adapter-unknown]",
+      "outcome": "passed",
+      "seconds": 0.0217
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[coverage-35]",
+      "outcome": "passed",
+      "seconds": 0.0195
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[classification-invented]",
+      "outcome": "passed",
+      "seconds": 0.0226
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[discoverySeconds-1]",
+      "outcome": "passed",
+      "seconds": 0.02
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_registry_rejects_duplicate_and_untrusted_source",
+      "outcome": "passed",
+      "seconds": 0.0694
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_state_restart_and_bounded_history",
+      "outcome": "passed",
+      "seconds": 0.1493
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_concurrent_lock",
+      "outcome": "passed",
+      "seconds": 0.0897
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_crash_releases_os_lock_and_recovers_stale_run",
+      "outcome": "passed",
+      "seconds": 0.2716
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_stop_blocks_new_run[emergencyStop]",
+      "outcome": "passed",
+      "seconds": 0.0619
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_stop_blocks_new_run[cancel]",
+      "outcome": "passed",
+      "seconds": 0.0656
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_failure_and_cancellation_are_recorded",
+      "outcome": "passed",
+      "seconds": 0.1086
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_backoff_is_bounded_and_jittered",
+      "outcome": "passed",
+      "seconds": 0.0008
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_scheduler_missed_run_catchup_and_no_duplicate",
+      "outcome": "passed",
+      "seconds": 0.1389
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_worker_stop_and_one_shot",
+      "outcome": "passed",
+      "seconds": 0.2349
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_public_status_sanitized",
+      "outcome": "passed",
+      "seconds": 0.2231
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_conditional_304_requires_verified_immutable_cache",
+      "outcome": "passed",
+      "seconds": 0.0165
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_source_failures_quarantine_or_retry[outage]",
+      "outcome": "passed",
+      "seconds": 1.2751
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_source_failures_quarantine_or_retry[invalid]",
+      "outcome": "passed",
+      "seconds": 0.3085
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_source_failures_quarantine_or_retry[unknown-layout]",
+      "outcome": "passed",
+      "seconds": 0.2949
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_keyset_pagination_beyond_old_limits[MATCH (j:Jurisdiction {owner:$owner})-[:HAS_CRIME_OBSERVATION]->(o:CrimeObservation {revisionId:$revisionId})-[:DERIVED_FROM]->(r:DatasetRevision {id:$revisionId})\\nMATCH (o)-[:CLASSIFIED_AS]->(c:CrimeCategory) WHERE c.id=o.categoryId\\nAND ($jurisdictionId IS NULL OR j.id=$jurisdictionId) AND ($year IS NULL OR o.referenceYear=$year) AND ($category IS NULL OR o.categoryId=$category) AND ($metric IS NULL OR o.metricType=$metric)\\nAND EXISTS { MATCH (o)-[:APPLIES_TO_BOUNDARY]->(b:BoundaryVersion) WHERE b.id=o.boundaryId AND b.jurisdictionId=j.id }\\nAND all(artifact IN o.sourceArtifacts WHERE EXISTS { MATCH (r)-[:BELONGS_TO_RELEASE]->(s:SourceRelease) WHERE s.artifact=artifact })\\nAND o.id > $after RETURN properties(o) AS observation ORDER BY o.id LIMIT $limit-2307]",
+      "outcome": "passed",
+      "seconds": 0.0203
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_keyset_pagination_beyond_old_limits[MATCH (j:Jurisdiction {owner:$owner})-[:HAS_POPULATION_OBSERVATION]->(o:PopulationObservation {revisionId:$revisionId})-[:DERIVED_FROM]->(r:DatasetRevision {id:$revisionId})\\nWHERE ($jurisdictionId IS NULL OR j.id=$jurisdictionId) AND ($year IS NULL OR o.referenceYear=$year)\\nAND (o.availability='unavailable' OR EXISTS { MATCH (o)-[:APPLIES_TO_BOUNDARY]->(b:BoundaryVersion) WHERE b.id=o.boundaryId AND b.jurisdictionId=j.id })\\nAND all(artifact IN o.sourceArtifacts WHERE EXISTS { MATCH (r)-[:BELONGS_TO_RELEASE]->(s:SourceRelease) WHERE s.artifact=artifact })\\nAND o.id > $after RETURN properties(o) AS observation ORDER BY o.id LIMIT $limit-777]",
+      "outcome": "passed",
+      "seconds": 0.0031
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_pagination_fails_closed_on_missing_or_cross_revision",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_registry_does_not_derive_year_from_clock",
+      "outcome": "passed",
+      "seconds": 0.2495
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_metadata_pages_do_not_truncate_sources_categories_or_revisions[21]",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_metadata_pages_do_not_truncate_sources_categories_or_revisions[277]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_metadata_pages_do_not_truncate_sources_categories_or_revisions[311]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_correction_requires_exact_review_and_retains_history",
+      "outcome": "passed",
+      "seconds": 2.2266
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_changed_approved_plan_is_quarantined",
+      "outcome": "passed",
+      "seconds": 2.0389
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_changed_artifact_invalidates_approval",
+      "outcome": "passed",
+      "seconds": 2.2463
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_rejection_cannot_be_published",
+      "outcome": "passed",
+      "seconds": 2.2294
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_incomplete_new_period_rejected",
+      "outcome": "passed",
+      "seconds": 0.7117
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_synthetic_authority_cannot_claim_government",
+      "outcome": "passed",
+      "seconds": 0.0033
+    }
+  ]
+}

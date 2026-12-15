@@ -122,9 +122,10 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
         modern = analytics.modern()
         if modern:
             return jsonify(modern.metadata())
+        from phase6.engine import status as cade_status
         return jsonify({'availableYears':[2020,2021,2022], 'latestAcceptedYear':2022, 'yearSelectionSupported':False,
                         'sourceVerification':'retained-repository-reconciled', 'publicationDate':None,
-                        'limitations':LIMITATIONS, 'sources':[]})
+                        'limitations':LIMITATIONS, 'sources':[], 'synchronization':cade_status()})
 
     @application.get("/states")
     def states():
@@ -199,8 +200,11 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
     def temporal_observations(state):
         reader=temporal()
         try:
-            rows=reader.observations(state,**temporal_filters())
-            return jsonify({"observations":rows,"available":bool(rows),"readerMode":"temporal","revisionId":reader.active()["revision"]["id"],"sourceCertified":False})
+            filters=temporal_filters()
+            selected_revision=reader.revision(filters['revision'])
+            filters['revision']=selected_revision
+            rows=reader.observations(state,**filters)
+            return jsonify({"observations":rows,"available":bool(rows),"readerMode":"temporal","revisionId":selected_revision,"sourceCertified":bool(rows) and all(o['sourceAuthority']=='government-source' for o in rows)})
         except ValueError:raise APIError("INVALID_TEMPORAL_QUERY", "Invalid jurisdiction, period, category, metric or revision.") from None
 
     @application.get("/api/temporal/population/<state>")

@@ -137,6 +137,9 @@ def test_atomic_failure_interrupted_recovery_and_reader_rollback(temporal_path,t
 
 def test_candidate_conflict_revision_and_extra_year_are_isolated(temporal_path,temporal_db):
     base=build_plan();candidate,candidate_id=fixture_revision(base,candidate=True)
+    with connect(read_config(ROOT/'.recovery-local/primary.local.json')) as driver,driver.session(database='neo4j') as session:
+        nodes,edges=stored_graph(session)
+        primary_before=({n['properties']['id']:n for n in nodes},{e['id']:e for e in edges})
     published=None
     try:
         migrate(temporal_path,apply=True,_test_plan=candidate)
@@ -156,9 +159,12 @@ def test_candidate_conflict_revision_and_extra_year_are_isolated(temporal_path,t
         assert len(reader.revisions())==3 and sum(r['currentlyAccepted'] for r in reader.revisions())==1
         assert len({n['label'] for n in full['nodes']})==len({n['label'] for n in base['nodes']})
         assert not any('crime2023' in n['properties'] for n in full['nodes'])
-        # The primary is still the flat pre-migration baseline at rehearsal time.
+        # Later accepted phases contain real post-2022 evidence. Assert exact primary
+        # preservation and absence of synthetic fixtures, rather than an obsolete year cap.
         with connect(read_config(ROOT/'.recovery-local/primary.local.json')) as driver,driver.session(database='neo4j') as session:
-            assert session.run('MATCH (o:CrimeObservation) WHERE o.referenceYear > $year RETURN count(o) AS n',year=2022).single()['n']==0
+            nodes,edges=stored_graph(session)
+            assert ({n['properties']['id']:n for n in nodes},{e['id']:e for e in edges})==primary_before
+            assert session.run('MATCH (o:CrimeObservation) WHERE o.sourceAuthority=$authority RETURN count(o) AS n',authority='synthetic-test-only').single()['n']==0
         write_json(ROOT/'phase4/evidence/revision-extensibility.json',{'isolatedRole':'temporal-test','syntheticOnly':True,'additionalYear':2023,'fixtureValue':321000,'fixturePublicationYear':2099,'reportingYearIndependentOfPublicationYear':True,'priorHistoricalValue':320274,'explicitCorrectionValue':320300,'revisionsPreserved':3,'acceptedRevisionCount':1,'newFixedYearProperties':0,'schemaLabelsUnchanged':True,'conflictingProvisionalRevisionDidNotReplaceAcceptedValue':True})
     finally:
         if published is not None:rollback_isolated(temporal_path,test_plan=published)

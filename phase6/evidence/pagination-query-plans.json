@@ -1,0 +1,207 @@
+{
+  "revisionPinned": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+  "pageSize": 256,
+  "limitsBeforeLineageJoins": true,
+  "plans": {
+    "crime": {
+      "operator": "ProduceResults@neo4j",
+      "details": "observation",
+      "children": [
+        {
+          "operator": "Projection@neo4j",
+          "details": "PropertiesUsingCachedProperties(Variable(o),Set(CachedProperty(Variable(o),Variable(o),PropertyKeyName(revisionId),NODE_TYPE,false,true), CachedProperty(Variable(o),Variable(o),PropertyKeyName(id),NODE_TYPE,false,true))) AS observation",
+          "children": [
+            {
+              "operator": "Limit@neo4j",
+              "details": "$limit",
+              "children": [
+                {
+                  "operator": "SemiApply@neo4j",
+                  "details": null,
+                  "children": [
+                    {
+                      "operator": "Filter@neo4j",
+                      "details": "(($jurisdictionId IS NULL OR cache[j.id] = $jurisdictionId) AND j.owner = $owner AND j:Jurisdiction)",
+                      "children": [
+                        {
+                          "operator": "Expand(All)@neo4j",
+                          "details": "(o)<-[anon_0:HAS_CRIME_OBSERVATION]-(j)",
+                          "children": [
+                            {
+                              "operator": "Filter@neo4j",
+                              "details": "(c:CrimeCategory AND c.id = o.categoryId)",
+                              "children": [
+                                {
+                                  "operator": "Expand(All)@neo4j",
+                                  "details": "(o)-[anon_2:CLASSIFIED_AS]->(c)",
+                                  "children": [
+                                    {
+                                      "operator": "Filter@neo4j",
+                                      "details": "(all(artifact IN o.sourceArtifacts WHERE EXISTS { MATCH (r)-[`anon_4`:BELONGS_TO_RELEASE]->(s)    WHERE s:SourceRelease AND s.artifact IN [artifact] }) AND r.id = $revisionId AND r:DatasetRevision)",
+                                      "children": [
+                                        {
+                                          "operator": "Expand(All)@neo4j",
+                                          "details": "(o)-[anon_1:DERIVED_FROM]->(r)",
+                                          "children": [
+                                            {
+                                              "operator": "Filter@neo4j",
+                                              "details": "o.revisionId = $revisionId AND (($category IS NULL OR o.categoryId = $category) AND ($year IS NULL OR o.referenceYear = $year) AND ($metric IS NULL OR o.metricType = $metric)) AND o:CrimeObservation",
+                                              "children": [
+                                                {
+                                                  "operator": "Top@neo4j",
+                                                  "details": "`o.id` ASC LIMIT $limit",
+                                                  "children": [
+                                                    {
+                                                      "operator": "Projection@neo4j",
+                                                      "details": "o.id AS `o.id`",
+                                                      "children": [
+                                                        {
+                                                          "operator": "Filter@neo4j",
+                                                          "details": "o.owner = $owner AND (($category IS NULL OR o.categoryId = $category) AND ($jurisdictionId IS NULL OR o.jurisdictionId = $jurisdictionId) AND ($year IS NULL OR o.referenceYear = $year) AND ($metric IS NULL OR o.metricType = $metric))",
+                                                          "children": [
+                                                            {
+                                                              "operator": "NodeIndexSeek@neo4j",
+                                                              "details": "RANGE INDEX o:CrimeObservation(revisionId, id) WHERE revisionId = $revisionId AND id > $after, cache[o.revisionId], cache[o.id]",
+                                                              "children": []
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "operator": "Filter@neo4j",
+                      "details": "b.jurisdictionId = cache[j.id] AND b.id = o.boundaryId AND b:BoundaryVersion",
+                      "children": [
+                        {
+                          "operator": "Expand(All)@neo4j",
+                          "details": "(o)-[anon_3:APPLIES_TO_BOUNDARY]->(b)",
+                          "children": [
+                            {
+                              "operator": "Argument@neo4j",
+                              "details": "o, j",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "population": {
+      "operator": "ProduceResults@neo4j",
+      "details": "observation",
+      "children": [
+        {
+          "operator": "Projection@neo4j",
+          "details": "PropertiesUsingCachedProperties(Variable(o),Set(CachedProperty(Variable(o),Variable(o),PropertyKeyName(revisionId),NODE_TYPE,false,true), CachedProperty(Variable(o),Variable(o),PropertyKeyName(id),NODE_TYPE,false,true))) AS observation",
+          "children": [
+            {
+              "operator": "Limit@neo4j",
+              "details": "$limit",
+              "children": [
+                {
+                  "operator": "SelectOrSemiApply@neo4j",
+                  "details": "o.availability = $autostring_0",
+                  "children": [
+                    {
+                      "operator": "Filter@neo4j",
+                      "details": "(j.owner = $owner AND j:Jurisdiction AND ($jurisdictionId IS NULL OR cache[j.id] = $jurisdictionId))",
+                      "children": [
+                        {
+                          "operator": "Expand(All)@neo4j",
+                          "details": "(o)<-[anon_0:HAS_POPULATION_OBSERVATION]-(j)",
+                          "children": [
+                            {
+                              "operator": "Filter@neo4j",
+                              "details": "(all(artifact IN o.sourceArtifacts WHERE EXISTS { MATCH (r)-[`anon_3`:BELONGS_TO_RELEASE]->(s)    WHERE s:SourceRelease AND s.artifact IN [artifact] }) AND r.id = $revisionId AND r:DatasetRevision)",
+                              "children": [
+                                {
+                                  "operator": "Expand(All)@neo4j",
+                                  "details": "(o)-[anon_1:DERIVED_FROM]->(r)",
+                                  "children": [
+                                    {
+                                      "operator": "Filter@neo4j",
+                                      "details": "o.revisionId = $revisionId AND (o:PopulationObservation AND ($year IS NULL OR o.referenceYear = $year))",
+                                      "children": [
+                                        {
+                                          "operator": "Top@neo4j",
+                                          "details": "`o.id` ASC LIMIT $limit",
+                                          "children": [
+                                            {
+                                              "operator": "Projection@neo4j",
+                                              "details": "o.id AS `o.id`",
+                                              "children": [
+                                                {
+                                                  "operator": "Filter@neo4j",
+                                                  "details": "o.owner = $owner AND (($jurisdictionId IS NULL OR o.jurisdictionId = $jurisdictionId) AND ($year IS NULL OR o.referenceYear = $year))",
+                                                  "children": [
+                                                    {
+                                                      "operator": "NodeIndexSeek@neo4j",
+                                                      "details": "RANGE INDEX o:PopulationObservation(revisionId, id) WHERE revisionId = $revisionId AND id > $after, cache[o.revisionId], cache[o.id]",
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "operator": "Filter@neo4j",
+                      "details": "b.jurisdictionId = cache[j.id] AND b.id = o.boundaryId AND b:BoundaryVersion",
+                      "children": [
+                        {
+                          "operator": "Expand(All)@neo4j",
+                          "details": "(o)-[anon_2:APPLIES_TO_BOUNDARY]->(b)",
+                          "children": [
+                            {
+                              "operator": "Argument@neo4j",
+                              "details": "o, j",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

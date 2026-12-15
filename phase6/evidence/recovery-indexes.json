@@ -1,0 +1,23 @@
+{
+  "exactCompletedReconstructionResume": true,
+  "dataPlanHashUnchanged": "7482deba18cdce07214eff652369ddd2f7d8be231d2d132c5b0480de5561410a",
+  "snapshotCursorIndexes": [
+    {
+      "name": "ci6_crimeobservation_snapshot_cursor",
+      "state": "ONLINE",
+      "properties": [
+        "revisionId",
+        "id"
+      ]
+    },
+    {
+      "name": "ci6_populationobservation_snapshot_cursor",
+      "state": "ONLINE",
+      "properties": [
+        "revisionId",
+        "id"
+      ]
+    }
+  ],
+  "reconstructionAlsoEnsuresCursorIndexes": true
+}

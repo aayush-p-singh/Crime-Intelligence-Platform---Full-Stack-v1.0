@@ -1,0 +1,42 @@
+{
+  "collected": 6,
+  "exitCode": 0,
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "preservedPhase5Tests": 208,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "phase6/tests/test_coordinator.py::test_coordinator_controlled_discovery_to_candidate_and_publication_dispatch",
+      "outcome": "passed",
+      "seconds": 33.7692
+    },
+    {
+      "test": "phase6/tests/test_coordinator.py::test_restart_after_commit_does_not_republish_when_journal_ack_is_stale",
+      "outcome": "passed",
+      "seconds": 11.8855
+    },
+    {
+      "test": "phase6/tests/test_layout.py::test_statistics_and_whitespace_changes_preserve_reviewed_structure",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "phase6/tests/test_layout.py::test_changed_headers_and_methodology_are_not_formatting_only",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_worker_stop_and_one_shot",
+      "outcome": "passed",
+      "seconds": 0.2298
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_public_status_sanitized",
+      "outcome": "passed",
+      "seconds": 0.1891
+    }
+  ]
+}

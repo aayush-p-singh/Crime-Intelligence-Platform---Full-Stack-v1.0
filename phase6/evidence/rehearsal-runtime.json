@@ -1,0 +1,7 @@
+{
+  "stoppedEnrolledRoleStartedAutomatically": true,
+  "exactCandidateRehearsed": true,
+  "transactionRolledBack": true,
+  "roleStoppedAfterwards": true,
+  "testAndPrimaryDataUnchanged": true
+}
