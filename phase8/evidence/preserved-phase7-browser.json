@@ -1,0 +1,47 @@
+{
+  "passed": 10,
+  "checks": [
+    {
+      "name": "1-2. national population counter loads and progresses according to model slope",
+      "passed": true
+    },
+    {
+      "name": "3. page refresh produces consistent timestamp-based estimate",
+      "passed": true
+    },
+    {
+      "name": "4-5. state selection and grouped/boundary coverage displayed honestly",
+      "passed": true
+    },
+    {
+      "name": "6 & 8. historical vs projected chart distinction and source details accessible",
+      "passed": true
+    },
+    {
+      "name": "7 & 13. crime year 2022 selection preserves live population clock and dashboard layout",
+      "passed": true
+    },
+    {
+      "name": "home overview and india-map state population counters load",
+      "passed": true
+    },
+    {
+      "name": "9. counter resynchronization fetches fresh backend anchor",
+      "passed": true
+    },
+    {
+      "name": "10. reduced-motion preference disables rapid animation",
+      "passed": true
+    },
+    {
+      "name": "11. mobile viewport renders population intelligence cleanly",
+      "passed": true
+    },
+    {
+      "name": "14. population API outage shows truthful unavailable state",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

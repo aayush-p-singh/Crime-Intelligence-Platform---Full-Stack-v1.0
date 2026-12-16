@@ -1,0 +1,24 @@
+{
+  "conditions": "Local CPU, concurrent regression verification; three requests, not a production SLA",
+  "forecastApiSamples": [
+    {
+      "milliseconds": 590.1783000008436,
+      "bytes": 4833,
+      "serviceMilliseconds": 438.204
+    },
+    {
+      "milliseconds": 550.3893999994034,
+      "bytes": 4833,
+      "serviceMilliseconds": 525.867
+    },
+    {
+      "milliseconds": 389.84789999813074,
+      "bytes": 4833,
+      "serviceMilliseconds": 360.417
+    }
+  ],
+  "forecastApiMedianMilliseconds": 550.3893999994034,
+  "researchCandidateInferenceMedianMilliseconds": 0.06614999801968224,
+  "inferenceSamples": 40,
+  "actualPublishedForecasts": 0
+}

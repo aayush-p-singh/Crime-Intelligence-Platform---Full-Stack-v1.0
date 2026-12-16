@@ -1,0 +1,37 @@
+{
+  "originalArtifactType": "RandomForestClassifier",
+  "trees": 100,
+  "features": [
+    "Crime_Rate_2022",
+    "Women_Crimes_2022",
+    "Chargesheet_Rate_2022"
+  ],
+  "classes": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "processedRawRows": 36,
+  "cleanedRows": 36,
+  "trainingScript": "crime-intelligence-platform/ml/train.py",
+  "labelRule": "0.5 * same-year crime rate + 0.3 * same-year women-crime share + 0.2 * (100 - same-year chargesheet rate); sample-wide 0.33/0.66 quantiles",
+  "split": "Random 80/20 stratified row split, seed 42; no future reporting period held out",
+  "labelCounts": {
+    "High": 14,
+    "Low": 11,
+    "Medium": 11
+  },
+  "classificationAssessment": "Approximates labels engineered from contemporaneous inputs; not annual forecasting, causation or validated individual/community risk.",
+  "leakage": [
+    "Target constructed partly from the same-year predictors",
+    "Quantile label thresholds calculated before train/test split"
+  ],
+  "notebookMismatch": "Notebook uses separate binary labels, 800-tree RF, different feature definitions, scaler inconsistencies and final XGBoost serialization; cannot establish it produced the retained three-class 100-tree artifact.",
+  "reproducibilityLimitations": [
+    "Training script writes a different model/ path from protected root artifact; exact production history unverified",
+    "No temporal or external holdout",
+    "Original notebook execution state and dependency versions not fully recoverable"
+  ],
+  "originalFilesModified": false,
+  "classificationAccuracyComparedToForecastMetrics": false
+}

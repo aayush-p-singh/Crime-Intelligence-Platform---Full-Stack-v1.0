@@ -1,0 +1,53 @@
+{
+  "datasetSha256": "a2f2e3bc2648100914ce64f2da7541b6e2a80c4854d5c5de53eef22a06c32810",
+  "extractedAt": "2026-12-15T21:27:18.317841+00:00",
+  "transformationVersion": "registered-count-exact-category-v1",
+  "crimeRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+  "demographicRevisionId": "ci7:revision:66803a711029a291f28f254253641bb1",
+  "demographicFeaturesUsed": false,
+  "trainingCutoff": 2024,
+  "features": [
+    "log1p(previous compatible annual registered count)"
+  ],
+  "missingPolicy": "No imputation; incomplete tasks are ineligible",
+  "comparabilityPolicy": "Exact category and within-jurisdiction boundary identity only; no IPC/BNS conversion",
+  "vintagePolicy": "Retrospective chronological evaluation of current accepted revision; not genuine point-in-time vintages",
+  "rowCount": 756,
+  "jurisdictions": 36,
+  "sourceReleaseIds": [
+    "ci:source:3c9a82c9b87f6f6440a74bce1c886b71",
+    "ci:source:40edd022b710c45b9d870db58fd79287",
+    "ci:source:412da597ce4fe999e1fd3c0ba9bd9f56",
+    "ci:source:435486ad77ccab87c1188a3e6b3d3a34",
+    "ci:source:43e347901a367203ba25925ef34a5a2a",
+    "ci:source:6db80624ed104f9e9471ff0e794731ec",
+    "ci:source:8694a18bcbd5039c94c4361f08396957",
+    "ci:source:a940a751b23818101480f6c1e050e175",
+    "ci:source:cbba808ffe7a1e23ce37e6a638ee76b7",
+    "ci:source:ed5782d59bd65b32f9d88fe25c1d3234",
+    "ci:source:f9bf9105bd5d7ab370e7656f39275a9d"
+  ],
+  "includedCategoryIds": [
+    "ci:category:ipc-sll-total",
+    "ci:category:official-bns-component-ipc-bns-2024",
+    "ci:category:official-cyber-ipc-bns-2024",
+    "ci:category:official-cyber-ipc-sll-2022-2023",
+    "ci:category:official-ipc-bns-ipc-bns-2024",
+    "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+    "ci:category:official-ipc-component-ipc-bns-2024",
+    "ci:category:official-sll-ipc-bns-2024",
+    "ci:category:official-sll-ipc-sll-2022-2023",
+    "ci:category:official-total-ipc-bns-2024",
+    "ci:category:official-total-ipc-sll-2022-2023",
+    "ci:category:official-women-ipc-bns-2024",
+    "ci:category:official-women-ipc-sll-2022-2023",
+    "ci:category:women-crime"
+  ],
+  "includedYears": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ]
+}

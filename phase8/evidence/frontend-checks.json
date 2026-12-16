@@ -1,0 +1,25 @@
+{
+  "typescript": {
+    "exitCode": 0,
+    "seconds": 13.61195260000386
+  },
+  "build": {
+    "exitCode": 0,
+    "seconds": 21.586562999997113
+  },
+  "format": {
+    "exitCode": 0,
+    "seconds": 0.7878363000054378
+  },
+  "unit": {
+    "exitCode": 0,
+    "seconds": 0.6154142999948817,
+    "passed": 13
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 29,
+    "introducedWarnings": 0
+  },
+  "finalScopeDisclosure": "Backtest errors cover all 36 jurisdictions; exact retained/official definitions are labeled separately."
+}

@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "scope": "national",
+      "reportingYear": 2024,
+      "pages": 12,
+      "bytes": 55963,
+      "sha256": "df535a3170a890552c78d892072cb8c8dcc0844b8752b10e4de9fcd6fd9d29c6",
+      "matchedSelectedYearDatabaseTotals": true,
+      "matchedEveryStateRow": true,
+      "matchedAllAnnualHistoryTotals": true,
+      "sourceChecksumsAndUrlsPresent": true,
+      "classificationAndDenominatorLimitationsPresent": true
+    },
+    {
+      "scope": "delhi",
+      "reportingYear": 2024,
+      "pages": 4,
+      "bytes": 16151,
+      "sha256": "b3359f06940ed83eb56cfac49dbb5b51d9a044fdbc3f1c85e07c91fb4c2c646b",
+      "matchedSelectedYearDatabaseTotals": true,
+      "matchedEveryStateRow": true,
+      "matchedAllAnnualHistoryTotals": true,
+      "sourceChecksumsAndUrlsPresent": true,
+      "classificationAndDenominatorLimitationsPresent": true
+    },
+    {
+      "scope": "comparison",
+      "reportingYear": 2024,
+      "pages": 4,
+      "bytes": 17196,
+      "sha256": "f7927bf99ca397e05ba5c16f03f4dacdd95dd3c24c478141b982f52ead7af3a7",
+      "matchedSelectedYearDatabaseTotals": true,
+      "matchedEveryStateRow": true,
+      "matchedAllAnnualHistoryTotals": true,
+      "sourceChecksumsAndUrlsPresent": true,
+      "classificationAndDenominatorLimitationsPresent": true
+    }
+  ],
+  "visualReview": "Existing historical renderer unchanged; selected-year numerical regression verified"
+}

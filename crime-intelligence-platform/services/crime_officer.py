@@ -72,6 +72,32 @@ class CrimeOfficer:
             return result
 
     def _answer(self, message, session, conversation_id):
+        # Forecast intent is resolved before historical lookup or optional LLM calls.
+        # No model-generated number can be substituted when the registry declines.
+        text = message.lower()
+        if re.search(r'\b(forecast\w*|predict\w*|future)\b|next\s+year', text) and not (
+            ('population' in text or 'census' in text) and 'crime' not in text
+        ):
+            service = getattr(self, 'forecasts', None)
+            if service is None:
+                return self._finish('Aggregate crime forecasting is unavailable; no eligible evaluated model is selected.', message, session, conversation_id, 'FORECAST_UNAVAILABLE', {}, available=False)
+            target = 'cyber' if 'cyber' in text else 'women' if 'women' in text else 'sll' if 'sll' in text else 'total'
+            if re.search(r'\b(murder|rape|burglary|person|individual|patrol|policing|risk score|rate)\b',text):
+                return self._finish('That forecasting task is unsupported. Only evaluated aggregate registered-count outputs may be retrieved; no individual risk or enforcement recommendations are generated.',message,session,conversation_id,'FORECAST_UNAVAILABLE',{},available=False)
+            years = sorted({int(y) for y in re.findall(r'\b(?:19|20)\d{2}\b',text)})
+            names = [j['canonicalName'] for j in self.analytics.temporal_reader().jurisdictions() if j['canonicalName'] in text] if self.analytics.reader_mode=='temporal' else []
+            if len(names)>1 or len(years)>1:
+                return self._finish('Choose one aggregate jurisdiction and one next reporting period for forecasting.',message,session,conversation_id,'FORECAST_UNAVAILABLE',{},available=False)
+            try:
+                forecast = service.result(target,names[0] if names else 'national',years[0] if years else None)
+            except APIError as error:
+                return self._finish(error.message,message,session,conversation_id,'FORECAST_UNAVAILABLE',{},available=False)
+            ok=forecast['availability']=='available'
+            reply=(f"Evaluated aggregate forecast: {forecast['pointEstimate']:,.0f} registered cases for reporting year {forecast['targetPeriod']}; model {forecast['modelId']}, cutoff {forecast['trainingCutoff']}. " if ok else f"No eligible crime forecast is available for reporting year {forecast['targetPeriod']}. ")
+            reply+='; '.join(forecast['limitations'])+' Reasons: '+', '.join(forecast['reasons'])
+            result=self._finish(reply,message,session,conversation_id,'MODEL_FORECAST' if ok else 'FORECAST_UNAVAILABLE',{'forecast':forecast},available=ok)
+            result['evidence'].update(source='Verified local forecasting registry',crimeRevisionId=forecast['crimeRevisionId'],limitations=forecast['limitations'])
+            return result
         modern = self.analytics.modern()
         if modern:
             return self._official_answer(message, session, conversation_id, modern)

@@ -1,0 +1,597 @@
+{
+  "matrix": [
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "metric": "chargesheet_rate",
+      "years": [
+        2022
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "retained-unverified",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "Not a count target; no longitudinal compatible denominator/percentage contract",
+        "Retained definitions and boundary effective dates not independently certified"
+      ]
+    },
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "metric": "published_crime_rate",
+      "years": [
+        2022
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "retained-unverified",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "Not a count target; no longitudinal compatible denominator/percentage contract",
+        "Retained definitions and boundary effective dates not independently certified"
+      ]
+    },
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "metric": "registered_cases",
+      "years": [
+        2020,
+        2021,
+        2022
+      ],
+      "temporalPeriods": 3,
+      "jurisdictions": 36,
+      "validObservations": 108,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "retained-unverified",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 2,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "Retained definitions and boundary effective dates not independently certified"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-bns-component-ipc-bns-2024",
+      "metric": "registered_cases",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 34,
+      "missing": 2,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+      "metric": "registered_cases",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "years": [
+        2022,
+        2023
+      ],
+      "temporalPeriods": 2,
+      "jurisdictions": 36,
+      "validObservations": 72,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 0,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "comparable-with-qualification",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 1,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "metric": "registered_cases",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "years": [
+        2022,
+        2023
+      ],
+      "temporalPeriods": 2,
+      "jurisdictions": 36,
+      "validObservations": 72,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 0,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "comparable-with-qualification",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 1,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-ipc-component-ipc-bns-2024",
+      "metric": "registered_cases",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-bns-2024",
+      "metric": "registered_cases",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "years": [
+        2022,
+        2023
+      ],
+      "temporalPeriods": 2,
+      "jurisdictions": 36,
+      "validObservations": 72,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 0,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "comparable-with-qualification",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 1,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-bns-2024",
+      "metric": "registered_cases",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "years": [
+        2022,
+        2023
+      ],
+      "temporalPeriods": 2,
+      "jurisdictions": 36,
+      "validObservations": 72,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 0,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "comparable-with-qualification",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 1,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-bns-2024",
+      "metric": "chargesheet_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-bns-2024",
+      "metric": "published_crime_rate",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved",
+        "Not a count target; no longitudinal compatible denominator/percentage contract"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-bns-2024",
+      "metric": "registered_cases",
+      "years": [
+        2024
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "not-directly-comparable-across-2024",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "One IPC/BNS-transition period; no cross-transition mapping approved"
+      ]
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+      "metric": "registered_cases",
+      "years": [
+        2022,
+        2023
+      ],
+      "temporalPeriods": 2,
+      "jurisdictions": 36,
+      "validObservations": 72,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 0,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "comparable-with-qualification",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 1,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release"
+      ]
+    },
+    {
+      "categoryId": "ci:category:women-crime",
+      "metric": "registered_cases",
+      "years": [
+        2022
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "retained-unverified",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "One-step registered-count research",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "Retained definitions and boundary effective dates not independently certified"
+      ]
+    },
+    {
+      "categoryId": "ci:category:women-crime",
+      "metric": "share_registered_cases",
+      "years": [
+        2022
+      ],
+      "temporalPeriods": 1,
+      "jurisdictions": 36,
+      "validObservations": 36,
+      "missing": 0,
+      "compatibleTotalPopulationCells": 36,
+      "denominatorNote": "Total-person matches do not establish female-population rate compatibility; current population never substituted",
+      "classificationCompatibility": "retained-unverified",
+      "boundaryCompatibility": "Exact identity required within each series; effective dates remain qualified",
+      "task": "Excluded rate/share/percentage task",
+      "evaluationOrigins": 0,
+      "exclusionReasons": [
+        "Too few comparable annual periods and independent temporal origins for release",
+        "Not a count target; no longitudinal compatible denominator/percentage contract",
+        "Retained definitions and boundary effective dates not independently certified"
+      ]
+    }
+  ],
+  "extractionSeconds": 0.2894070000038482,
+  "policy": {
+    "version": "conservative-local-release-v1",
+    "minimumComparablePeriods": 8,
+    "minimumOrigins": 5,
+    "minimumJurisdictions": 36,
+    "minimumBaselineImprovement": 0.0,
+    "automaticPromotion": false,
+    "automaticRetraining": false,
+    "rationale": "Prespecified conservative release floor, not a statistical sufficiency theorem; five years alone cannot validate stable errors, structural change or interval coverage."
+  }
+}

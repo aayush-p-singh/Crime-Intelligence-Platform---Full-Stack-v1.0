@@ -1,0 +1,26 @@
+{
+  "distinctBackendTestsPassed": 297,
+  "preservedBackendTestsPassed": 267,
+  "phase8DistinctTestsPassed": 30,
+  "fullRegression": {
+    "passed": 296,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1071.667
+  },
+  "finalFocusedTestsPassed": 20,
+  "finalFocusedReason": "Accurate baseline feature descriptions and active-only registry read budget; numerical scientific predictions unchanged",
+  "frontendTestsPassed": 13,
+  "outstandingFailures": 0,
+  "scientificEligibleModels": 0,
+  "scientificTrainingCountCells": 756,
+  "scientificMaximumComparablePeriods": 3,
+  "browserChecks": {
+    "preservedPhase5": 22,
+    "preservedPhase6": 7,
+    "preservedPhase7": 10,
+    "newPhase8": 7,
+    "distinct": 46
+  },
+  "pdfExportsNumericallyVerified": 3
+}

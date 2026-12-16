@@ -1,0 +1,12 @@
+{
+  "proposedFilesScanned": 43,
+  "configuredSecretValuesChecked": 19,
+  "findings": [],
+  "reviewedNonLiveFixtures": [],
+  "pythonSyntaxAndJsonChecksPassed": true,
+  "stagedFiles": [],
+  "rawGovernmentDatasetsOrRuntimeFilesProposed": false,
+  "unrelatedOwnerChanges": [],
+  "allHistoricalEvidenceAndProtectedAssetsExcludedFromDiff": true,
+  "method": "Exact configured-secret-value comparison plus private-key/provider-key/JWT/literal-secret patterns; no secret values printed"
+}

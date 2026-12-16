@@ -1,0 +1,29 @@
+{
+  "branch": "recovery/crime-intel-v2-phase8",
+  "HEAD": "b268ea1841f6c9873139e9e426d5b0b810f04d32",
+  "uncommittedForOwnerReview": true,
+  "normalBackendReady": true,
+  "normalFrontendRestoredToPrimary": true,
+  "officialReportingYear": 2024,
+  "forecastTargetReportingYear": 2025,
+  "publishedForecasts": 0,
+  "primaryNodes": 4847,
+  "primaryRelationships": 18363,
+  "entirePrimaryGraphContentUnchanged": true,
+  "protectedAssetsVerified": 6,
+  "protectedArchivesVerified": 29,
+  "workerHeartbeatFresh": true,
+  "automaticPublication": false,
+  "maintenanceAllowed": false,
+  "automaticModelPromotion": false,
+  "automaticRetraining": false,
+  "isolatedTestHomesCleanlyStopped": [
+    "test",
+    "temporal-test",
+    "cade-test"
+  ],
+  "paidServicesUsed": false,
+  "remoteWrites": false,
+  "publicDeployment": false,
+  "laterPhaseImplementation": false
+}

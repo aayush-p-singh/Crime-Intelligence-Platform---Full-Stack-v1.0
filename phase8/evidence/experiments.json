@@ -1,0 +1,2407 @@
+{
+  "datasetSha256": "a2f2e3bc2648100914ce64f2da7541b6e2a80c4854d5c5de53eef22a06c32810",
+  "policy": {
+    "version": "conservative-local-release-v1",
+    "minimumComparablePeriods": 8,
+    "minimumOrigins": 5,
+    "minimumJurisdictions": 36,
+    "minimumBaselineImprovement": 0.0,
+    "automaticPromotion": false,
+    "automaticRetraining": false,
+    "rationale": "Prespecified conservative release floor, not a statistical sufficiency theorem; five years alone cannot validate stable errors, structural change or interval coverage."
+  },
+  "results": [
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "method": "persistence",
+      "folds": [
+        {
+          "targetYear": 2021,
+          "trainingYears": [
+            2020
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 28189.416666666668,
+            "rmse": 105025.36167715237,
+            "wape": 0.16646446785022415,
+            "signedBias": 14027.083333333334,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 6096310,
+            "predicted": 6601285.0
+          }
+        },
+        {
+          "targetYear": 2022,
+          "trainingYears": [
+            2020,
+            2021
+          ],
+          "trainingCells": 72,
+          "metrics": {
+            "n": 36,
+            "mae": 28905.666666666668,
+            "rmse": 67165.44173242003,
+            "wape": 0.1786461196378473,
+            "signedBias": 7537.888888888889,
+            "mase": 2.1434860953561543,
+            "maseDefined": 36
+          },
+          "national": {
+            "actual": 5824946,
+            "predicted": 6096310.0
+          }
+        }
+      ],
+      "fitSeconds": 0.00020760000188602135,
+      "temporalOrigins": 2,
+      "evaluationCells": 72,
+      "aggregate": {
+        "n": 72,
+        "mae": 28547.541666666668,
+        "rmse": 88151.92328737864,
+        "wape": 0.1724166480444678,
+        "signedBias": 10782.486111111111,
+        "mase": 2.1434860953561543,
+        "maseDefined": 36
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 72,
+        "mae": 28547.541666666668,
+        "rmse": 88151.92328737864,
+        "wape": 0.1724166480444678,
+        "signedBias": 10782.486111111111,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.16749668566634915,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 2,
+        "mae": 388169.5,
+        "rmse": 405362.90599967336,
+        "wape": 0.06512224886371033,
+        "signedBias": 388169.5,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "definition-not-qualified-for-release",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "method": "historical_mean",
+      "folds": [
+        {
+          "targetYear": 2021,
+          "trainingYears": [
+            2020
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 28189.416666666668,
+            "rmse": 105025.36167715237,
+            "wape": 0.16646446785022415,
+            "signedBias": 14027.083333333334,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 6096310,
+            "predicted": 6601285.0
+          }
+        },
+        {
+          "targetYear": 2022,
+          "trainingYears": [
+            2020,
+            2021
+          ],
+          "trainingCells": 72,
+          "metrics": {
+            "n": 36,
+            "mae": 40138.90277777778,
+            "rmse": 109330.16808728072,
+            "wape": 0.24807105507930888,
+            "signedBias": 14551.430555555555,
+            "mase": 2.2912884732808205,
+            "maseDefined": 36
+          },
+          "national": {
+            "actual": 5824946,
+            "predicted": 6348797.5
+          }
+        }
+      ],
+      "fitSeconds": 0.00019250000332249328,
+      "temporalOrigins": 2,
+      "evaluationCells": 72,
+      "aggregate": {
+        "n": 72,
+        "mae": 34164.15972222222,
+        "rmse": 107199.37557982723,
+        "wape": 0.20633895455311085,
+        "signedBias": 14289.256944444445,
+        "mase": 2.2912884732808205,
+        "maseDefined": 36
+      },
+      "baselineRelativeWapeImprovement": -0.19674611989843457,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 72,
+        "mae": 28547.541666666668,
+        "rmse": 88151.92328737864,
+        "wape": 0.1724166480444678,
+        "signedBias": 10782.486111111111,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.1864050805941565,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 2,
+        "mae": 514413.25,
+        "rmse": 514499.8273455736,
+        "wape": 0.08630185443547224,
+        "signedBias": 514413.25,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "definition-not-qualified-for-release",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "method": "drift",
+      "folds": [
+        {
+          "targetYear": 2022,
+          "trainingYears": [
+            2020,
+            2021
+          ],
+          "trainingCells": 72,
+          "metrics": {
+            "n": 36,
+            "mae": 30879.694444444445,
+            "rmse": 78567.85776939716,
+            "wape": 0.1908462327376082,
+            "signedBias": -6489.194444444444,
+            "mase": 2.214750855256687,
+            "maseDefined": 36
+          },
+          "national": {
+            "actual": 5824946,
+            "predicted": 5591335.0
+          }
+        }
+      ],
+      "fitSeconds": 0.00010340000153519213,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 30879.694444444445,
+        "rmse": 78567.85776939716,
+        "wape": 0.1908462327376082,
+        "signedBias": -6489.194444444444,
+        "mase": 2.214750855256687,
+        "maseDefined": 36
+      },
+      "baselineRelativeWapeImprovement": -0.0682920688369446,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 28905.666666666668,
+        "rmse": 67165.44173242003,
+        "wape": 0.1786461196378473,
+        "signedBias": 7537.888888888889,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.24056380073302547,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 233611.0,
+        "rmse": 233611.0,
+        "wape": 0.040105264495155835,
+        "signedBias": -233611.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "definition-not-qualified-for-release",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "method": "pooled_ridge",
+      "folds": [
+        {
+          "targetYear": 2022,
+          "trainingYears": [
+            2020,
+            2021
+          ],
+          "trainingCells": 72,
+          "metrics": {
+            "n": 36,
+            "mae": 68150.90599461821,
+            "rmse": 120607.00470902566,
+            "wape": 0.4211940532678338,
+            "signedBias": -65804.60190559315,
+            "mase": 12.953692354226948,
+            "maseDefined": 36
+          },
+          "national": {
+            "actual": 5824946,
+            "predicted": 3455980.3313986463
+          }
+        }
+      ],
+      "fitSeconds": 0.012105300003895536,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 68150.90599461821,
+        "rmse": 120607.00470902566,
+        "wape": 0.4211940532678338,
+        "signedBias": -65804.60190559315,
+        "mase": 12.953692354226948,
+        "maseDefined": 36
+      },
+      "baselineRelativeWapeImprovement": -1.3577005429599112,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 28905.666666666668,
+        "rmse": 67165.44173242003,
+        "wape": 0.1786461196378473,
+        "signedBias": 7537.888888888889,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.5053285775765867,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 2368965.6686013537,
+        "rmse": 2368965.6686013537,
+        "wape": 0.4066931553702564,
+        "signedBias": -2368965.6686013537,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "definition-not-qualified-for-release",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-bns-component-ipc-bns-2024",
+      "method": "persistence",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-bns-component-ipc-bns-2024",
+      "method": "historical_mean",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-bns-component-ipc-bns-2024",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-bns-component-ipc-bns-2024",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+      "method": "persistence",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+      "method": "historical_mean",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "method": "persistence",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 669.3055555555555,
+            "rmse": 1798.3538228675195,
+            "wape": 0.27881277482064337,
+            "signedBias": -570.1944444444445,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 86420,
+            "predicted": 65893.0
+          }
+        }
+      ],
+      "fitSeconds": 8.030000026337802e-05,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 669.3055555555555,
+        "rmse": 1798.3538228675195,
+        "wape": 0.27881277482064337,
+        "signedBias": -570.1944444444445,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 669.3055555555555,
+        "rmse": 1798.3538228675195,
+        "wape": 0.27881277482064337,
+        "signedBias": -570.1944444444445,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.5227313432238261,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 20527.0,
+        "rmse": 20527.0,
+        "wape": 0.23752603563989816,
+        "signedBias": -20527.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 669.3055555555555,
+            "rmse": 1798.3538228675195,
+            "wape": 0.27881277482064337,
+            "signedBias": -570.1944444444445,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 86420,
+            "predicted": 65893.0
+          }
+        }
+      ],
+      "fitSeconds": 0.00016950000281212851,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 669.3055555555555,
+        "rmse": 1798.3538228675195,
+        "wape": 0.27881277482064337,
+        "signedBias": -570.1944444444445,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 669.3055555555555,
+        "rmse": 1798.3538228675195,
+        "wape": 0.27881277482064337,
+        "signedBias": -570.1944444444445,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.5227313432238261,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 20527.0,
+        "rmse": 20527.0,
+        "wape": 0.23752603563989816,
+        "signedBias": -20527.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "method": "persistence",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "method": "historical_mean",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "method": "persistence",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 6969.416666666667,
+            "rmse": 12127.074744599833,
+            "wape": 0.06667345184903306,
+            "signedBias": -5603.416666666667,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 3763102,
+            "predicted": 3561379.0
+          }
+        }
+      ],
+      "fitSeconds": 0.00016190000314963982,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 6969.416666666667,
+        "rmse": 12127.074744599833,
+        "wape": 0.06667345184903306,
+        "signedBias": -5603.416666666667,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 6969.416666666667,
+        "rmse": 12127.074744599833,
+        "wape": 0.06667345184903306,
+        "signedBias": -5603.416666666667,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.11172743415979361,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 201723.0,
+        "rmse": 201723.0,
+        "wape": 0.053605509497217985,
+        "signedBias": -201723.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 6969.416666666667,
+            "rmse": 12127.074744599833,
+            "wape": 0.06667345184903306,
+            "signedBias": -5603.416666666667,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 3763102,
+            "predicted": 3561379.0
+          }
+        }
+      ],
+      "fitSeconds": 7.760000153211877e-05,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 6969.416666666667,
+        "rmse": 12127.074744599833,
+        "wape": 0.06667345184903306,
+        "signedBias": -5603.416666666667,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 6969.416666666667,
+        "rmse": 12127.074744599833,
+        "wape": 0.06667345184903306,
+        "signedBias": -5603.416666666667,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.11172743415979361,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 201723.0,
+        "rmse": 201723.0,
+        "wape": 0.053605509497217985,
+        "signedBias": -201723.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-component-ipc-bns-2024",
+      "method": "persistence",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-component-ipc-bns-2024",
+      "method": "historical_mean",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-component-ipc-bns-2024",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-ipc-component-ipc-bns-2024",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-bns-2024",
+      "method": "persistence",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-bns-2024",
+      "method": "historical_mean",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-bns-2024",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-bns-2024",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+      "method": "persistence",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 9087.388888888889,
+            "rmse": 21832.817033335647,
+            "wape": 0.1319953019346233,
+            "signedBias": -5969.444444444444,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 2478467,
+            "predicted": 2263567.0
+          }
+        }
+      ],
+      "fitSeconds": 7.550000009359792e-05,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 9087.388888888889,
+        "rmse": 21832.817033335647,
+        "wape": 0.1319953019346233,
+        "signedBias": -5969.444444444444,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 9087.388888888889,
+        "rmse": 21832.817033335647,
+        "wape": 0.1319953019346233,
+        "signedBias": -5969.444444444444,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.1695179712883161,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 214900.0,
+        "rmse": 214900.0,
+        "wape": 0.08670682320966952,
+        "signedBias": -214900.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 9087.388888888889,
+            "rmse": 21832.817033335647,
+            "wape": 0.1319953019346233,
+            "signedBias": -5969.444444444444,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 2478467,
+            "predicted": 2263567.0
+          }
+        }
+      ],
+      "fitSeconds": 8.540000271750614e-05,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 9087.388888888889,
+        "rmse": 21832.817033335647,
+        "wape": 0.1319953019346233,
+        "signedBias": -5969.444444444444,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 9087.388888888889,
+        "rmse": 21832.817033335647,
+        "wape": 0.1319953019346233,
+        "signedBias": -5969.444444444444,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.1695179712883161,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 214900.0,
+        "rmse": 214900.0,
+        "wape": 0.08670682320966952,
+        "signedBias": -214900.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-bns-2024",
+      "method": "persistence",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-bns-2024",
+      "method": "historical_mean",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-bns-2024",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-bns-2024",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+      "method": "persistence",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 14134.916666666666,
+            "rmse": 29166.945314383236,
+            "wape": 0.08152709679248919,
+            "signedBias": -11572.861111111111,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 6241569,
+            "predicted": 5824946.0
+          }
+        }
+      ],
+      "fitSeconds": 7.449999975506216e-05,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 14134.916666666666,
+        "rmse": 29166.945314383236,
+        "wape": 0.08152709679248919,
+        "signedBias": -11572.861111111111,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 14134.916666666666,
+        "rmse": 29166.945314383236,
+        "wape": 0.08152709679248919,
+        "signedBias": -11572.861111111111,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.11400507935687168,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 416623.0,
+        "rmse": 416623.0,
+        "wape": 0.0667497227059414,
+        "signedBias": -416623.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 14134.916666666666,
+            "rmse": 29166.945314383236,
+            "wape": 0.08152709679248919,
+            "signedBias": -11572.861111111111,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 6241569,
+            "predicted": 5824946.0
+          }
+        }
+      ],
+      "fitSeconds": 8.150000212481245e-05,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 14134.916666666666,
+        "rmse": 29166.945314383236,
+        "wape": 0.08152709679248919,
+        "signedBias": -11572.861111111111,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 14134.916666666666,
+        "rmse": 29166.945314383236,
+        "wape": 0.08152709679248919,
+        "signedBias": -11572.861111111111,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.11400507935687168,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 416623.0,
+        "rmse": 416623.0,
+        "wape": 0.0667497227059414,
+        "signedBias": -416623.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-bns-2024",
+      "method": "persistence",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-bns-2024",
+      "method": "historical_mean",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-bns-2024",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-bns-2024",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "definition-not-qualified-for-release",
+          "unvalidated-post-transition-regime",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+      "method": "persistence",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 643.6388888888889,
+            "rmse": 1091.9735319340136,
+            "wape": 0.0516966339514202,
+            "signedBias": -82.08333333333333,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 448211,
+            "predicted": 445256.0
+          }
+        }
+      ],
+      "fitSeconds": 0.00013339999713934958,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 643.6388888888889,
+        "rmse": 1091.9735319340136,
+        "wape": 0.0516966339514202,
+        "signedBias": -82.08333333333333,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 643.6388888888889,
+        "rmse": 1091.9735319340136,
+        "wape": 0.0516966339514202,
+        "signedBias": -82.08333333333333,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.09499635959110647,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 2955.0,
+        "rmse": 2955.0,
+        "wape": 0.006592877015512783,
+        "signedBias": -2955.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "folds": [
+        {
+          "targetYear": 2023,
+          "trainingYears": [
+            2022
+          ],
+          "trainingCells": 36,
+          "metrics": {
+            "n": 36,
+            "mae": 643.6388888888889,
+            "rmse": 1091.9735319340136,
+            "wape": 0.0516966339514202,
+            "signedBias": -82.08333333333333,
+            "mase": null,
+            "maseDefined": 0
+          },
+          "national": {
+            "actual": 448211,
+            "predicted": 445256.0
+          }
+        }
+      ],
+      "fitSeconds": 7.870000263210386e-05,
+      "temporalOrigins": 1,
+      "evaluationCells": 36,
+      "aggregate": {
+        "n": 36,
+        "mae": 643.6388888888889,
+        "rmse": 1091.9735319340136,
+        "wape": 0.0516966339514202,
+        "signedBias": -82.08333333333333,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "baselineRelativeWapeImprovement": 0.0,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "sameFoldPersistence": {
+        "n": 36,
+        "mae": 643.6388888888889,
+        "rmse": 1091.9735319340136,
+        "wape": 0.0516966339514202,
+        "signedBias": -82.08333333333333,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "macroWape": 0.09499635959110647,
+      "macroWapeDefined": 36,
+      "nationalMetrics": {
+        "n": 1,
+        "mae": 2955.0,
+        "rmse": 2955.0,
+        "wape": 0.006592877015512783,
+        "signedBias": -2955.0,
+        "mase": null,
+        "maseDefined": 0
+      },
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:women-crime",
+      "method": "persistence",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "definition-not-qualified-for-release",
+          "no-valid-backtest",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:women-crime",
+      "method": "historical_mean",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "definition-not-qualified-for-release",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:women-crime",
+      "method": "drift",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "definition-not-qualified-for-release",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    },
+    {
+      "categoryId": "ci:category:women-crime",
+      "method": "pooled_ridge",
+      "folds": [],
+      "fitSeconds": 0.0,
+      "temporalOrigins": 0,
+      "evaluationCells": 0,
+      "aggregate": null,
+      "baselineRelativeWapeImprovement": null,
+      "stabilityVerified": false,
+      "uncertaintyValidated": false,
+      "eligibility": {
+        "eligible": false,
+        "reasons": [
+          "insufficient-comparable-periods",
+          "insufficient-temporal-origins",
+          "not-latest-accepted-period",
+          "definition-not-qualified-for-release",
+          "no-valid-backtest",
+          "no-established-baseline-gain",
+          "error-stability-not-established",
+          "uncertainty-not-calibrated"
+        ],
+        "policy": "conservative-local-release-v1"
+      }
+    }
+  ],
+  "evaluationSeconds": 0.06436179999582237,
+  "evaluationKind": "retrospective expanding-year; not point-in-time",
+  "uncertainty": {
+    "available": false,
+    "reason": "At most two shared annual origins per exact definition; correlated jurisdictions cannot substitute for calibration years. No nominal intervals or confidence scores."
+  },
+  "modelIds": [
+    "6b711ecd4f1ab6753a477eab326f20579cdc379318e46531c73d682c414dbaa4",
+    "144b34b2a25b7b96df9546355a0d007644c1d4f80f64d7304676ae537073ab9c",
+    "9ed61f45d17db672f5867548d7ef5dd2eb7a91ce7859e0ae6dc2f7c3cdc19cd8",
+    "aa7ce4178bc22d15650f8317b833a9468093baf1b4769113af211d1f72b72d18",
+    "27c57c53c8542748194034bf88ced511f09b9f7de03aa5a6602a51c5f03170ca",
+    "4003d9e982a259a7d42d6ca67753a59357ba3fa05b01efe54ecc314b08d3e966",
+    "f449764aef6018d2d5399b42ee259146b28cba3421bfcf26175ac303e1ae8af2",
+    "baf06410877a049dfc0964828d66f62e0380293deb61761f0089d67935a62a43",
+    "25d555d05a5355f46f5640805ef85ee3b4d4e281692983a5f1f9296288367845",
+    "eb112563c62c43f1b7ed169657083474b42d73f2d8bdc0018b277d7269bc1105",
+    "b5fdcb1feb3a46acf5a3f5b1aa4f1e8fa0a10c7b7ce7a341e7fb72025a81b5d4",
+    "185ae744b1fbac11f61159b35987754caf5ab2e8f676a63a26f39236f88c03c6",
+    "7c5d429a09ba57c1239e00f2eaf5adc78e11c1a7a729507e3ced7e86139d871a",
+    "7caf7410ef778973b867daf10dabdbe099350bda405f54b8c154cac9dbd5a153",
+    "ff71d21f94929ff015440b84442b8001bc4207b6f2dc014b93b01157fd678057",
+    "95d51b7d94c1fe3b6913dfa0b7f85ee4d2164556e519c7b2444c3353ef09b8ec",
+    "4514349ef46ebbde8e717bb5e830561fb58febe01412d52da5d4d06de5c6b666",
+    "86ecc2021014c0203d0dc1d2c3daeb9430c393089a99d10259239424de54c855",
+    "cb737acba9461e5c51e56b46e317ce09be601072169290ea42aa755d46325aa0",
+    "3c9a7ecaa4cd391f09007da53546f89a426a9ab7972e3373f2f40dcbcc4d8c4f",
+    "96605bbbf9ea9c02d7d517157cfa596e0e3ce974ee112a8f469e951b26ba76b3",
+    "a368b899e7d006b29e750bcfca9c182c10d36eabcef986e01d96d2c0994de859",
+    "6fef5d2bfd4ec26e040f6a41c4dc650ccec7a904dace974c6aaba6dcb153efa1",
+    "611059095b47f785042cf21224f667c81338ddae0c34e07f2714df2017572829",
+    "f8ba2023c7506966f9c3bad376f5afc30a9f670eafd302d4e08cc1173b787fef",
+    "e2699ba1bb8b015d7c5a0f9edfd0b96febac7a653df590b72ad8d6e05b5910be",
+    "a6c69bb515355bcd76c9f7e3d7f8d00ca8eb7f7e40fa65dc7c26be14920ccde8",
+    "377d32340088d56f183c5c9c1f89b7ad4cee0c0f69be0b2ad9c1b82ac465be77",
+    "54a9cfab35717be73a077910c8ce3e50a2e899c5502d443379cf720d4c0d05af",
+    "8819fa3101c6a16074d27717cf40b9bdb90979525ff3a602dbcfa79a6e90e9a3",
+    "1b3fa60336763ffb7c9182c72e193b8ba6f936c573399940a59a4d4338801f4e",
+    "0ebe99c1e9f3220b704fea873c03e7f19515ae7e0941edf21d75aea7dc4698fa",
+    "fcefaa5c32c0693a46b470bcfa1dbda883831adf8ab6200e8573ca69eb139c0c",
+    "8aca2f79af1813b1fb7f6cacc5cd7e5901b908c4462d126f17b4381fbe00b1a4",
+    "3f0b7491edab3b79ada6034d4a3347b6cab4a580a527dd2a310631d8dbdee443",
+    "e76ffbfc4dab6748db5022e1b099ec6456ba7a781bf1296bc8b895aa23a257a1",
+    "fb0ef386a13705cb572f834c17812c1b7f90643276662172c5f01377be3fe6de",
+    "21a2de72d6658dbb792af54e780211b042eb195779343c1683498dbd2d158ef0",
+    "3f52db5d57957888bb79a9ecac2ffbef7babf790b455dc7ff5b3e6e25424f224",
+    "bd5f9201957f7483ec792d6584d324a32e38e1f044291282681bf53c3377f332"
+  ],
+  "extractionSeconds": 0.2894070000038482,
+  "modelArtifacts": 40,
+  "artifactBytes": 343720,
+  "approvedModels": 0,
+  "trainingDurationsSeconds": [
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "method": "persistence",
+      "seconds": 0.00017590000061318278
+    },
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "method": "historical_mean",
+      "seconds": 0.00015100000018719584
+    },
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "method": "drift",
+      "seconds": 0.00013749999925494194
+    },
+    {
+      "categoryId": "ci:category:ipc-sll-total",
+      "method": "pooled_ridge",
+      "seconds": 0.0016083000009530224
+    },
+    {
+      "categoryId": "ci:category:official-bns-component-ipc-bns-2024",
+      "method": "persistence",
+      "seconds": 0.00012009999772999436
+    },
+    {
+      "categoryId": "ci:category:official-bns-component-ipc-bns-2024",
+      "method": "historical_mean",
+      "seconds": 8.199999865610152e-05
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+      "method": "persistence",
+      "seconds": 8.080000407062471e-05
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-bns-2024",
+      "method": "historical_mean",
+      "seconds": 8.099999831756577e-05
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "method": "persistence",
+      "seconds": 0.00021999999444233254
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "seconds": 0.00022449999960372224
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "method": "drift",
+      "seconds": 0.00021099999867146835
+    },
+    {
+      "categoryId": "ci:category:official-cyber-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "seconds": 0.0024258000048575923
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "method": "persistence",
+      "seconds": 0.0001587999940966256
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-bns-2024",
+      "method": "historical_mean",
+      "seconds": 0.0001571000029798597
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "method": "persistence",
+      "seconds": 0.00011780000204453245
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "seconds": 0.00010540000221226364
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "method": "drift",
+      "seconds": 9.789999603526667e-05
+    },
+    {
+      "categoryId": "ci:category:official-ipc-bns-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "seconds": 0.0015415000016218983
+    },
+    {
+      "categoryId": "ci:category:official-ipc-component-ipc-bns-2024",
+      "method": "persistence",
+      "seconds": 7.619999814778566e-05
+    },
+    {
+      "categoryId": "ci:category:official-ipc-component-ipc-bns-2024",
+      "method": "historical_mean",
+      "seconds": 7.490000280085951e-05
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-bns-2024",
+      "method": "persistence",
+      "seconds": 7.449999975506216e-05
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-bns-2024",
+      "method": "historical_mean",
+      "seconds": 7.320000440813601e-05
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+      "method": "persistence",
+      "seconds": 0.00010629999451339245
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "seconds": 0.00011590000212891027
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+      "method": "drift",
+      "seconds": 9.899999713525176e-05
+    },
+    {
+      "categoryId": "ci:category:official-sll-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "seconds": 0.0013480000052368268
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-bns-2024",
+      "method": "persistence",
+      "seconds": 7.609999738633633e-05
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-bns-2024",
+      "method": "historical_mean",
+      "seconds": 7.539999933214858e-05
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+      "method": "persistence",
+      "seconds": 0.0001688999982434325
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "seconds": 0.00011190000077476725
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+      "method": "drift",
+      "seconds": 9.90999978967011e-05
+    },
+    {
+      "categoryId": "ci:category:official-total-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "seconds": 0.0014946000010240823
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-bns-2024",
+      "method": "persistence",
+      "seconds": 7.970000297063962e-05
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-bns-2024",
+      "method": "historical_mean",
+      "seconds": 7.899999764049426e-05
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+      "method": "persistence",
+      "seconds": 0.00010999999358318746
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+      "method": "historical_mean",
+      "seconds": 0.00010469999688211828
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+      "method": "drift",
+      "seconds": 9.950000094249845e-05
+    },
+    {
+      "categoryId": "ci:category:official-women-ipc-sll-2022-2023",
+      "method": "pooled_ridge",
+      "seconds": 0.0014268000013544224
+    },
+    {
+      "categoryId": "ci:category:women-crime",
+      "method": "persistence",
+      "seconds": 8.05000017862767e-05
+    },
+    {
+      "categoryId": "ci:category:women-crime",
+      "method": "historical_mean",
+      "seconds": 7.879999611759558e-05
+    }
+  ]
+}

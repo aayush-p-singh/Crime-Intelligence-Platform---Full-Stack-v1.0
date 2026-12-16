@@ -1,0 +1,23 @@
+{
+  "finalImplementationSha256": {
+    "crime-intelligence-platform/app.py": "ae912bc247554388400ea88ffcf1e1d00767a7f414929bf745e9a0bc3a9dfd31",
+    "crime-intelligence-platform/services/crime_officer.py": "52366e578db1a9f66afa04c3708ba10c7d294952845fac51bd68a1cbd7c30a70",
+    "crime-intelligence-ui/src/lib/api.ts": "3595f26961cfb4f4b710044d0412b9d857435f447e846e3d8365d7912e948ad0",
+    "crime-intelligence-ui/src/routes/dashboard.tsx": "62ba2386fcb61a48f2b2026e998af90cb51374539be7e47101500b2f7f924069",
+    "crime-intelligence-ui/src/components/ForecastPanel.tsx": "58cf5509691d127cc5c460b214edbb588f1b49e6282c722f958424e7f9b587e0",
+    "crime-intelligence-ui/src/lib/forecast.ts": "e465f353adbda551c81b349a29b2580b98b78191e4da40820a39ed74577ec115",
+    "crime-intelligence-ui/tests/forecast.test.ts": "753c5ccb6de69a509b42f3c9192cf220a1e3ebd72e9154cf39d740e8de85f681",
+    "phase8/__init__.py": "c3a10d2fd429039064585ec45a00dffeaa1460347959b7b054036e2274553bac",
+    "phase8/__main__.py": "e1d507dbe8832fad259b43ab57fd0360a7399c2a6e21429ddc81a84ec175ede3",
+    "phase8/browser.cjs": "90d02f82e1cd34e19985fff1d05a0dbac438f52a321aa46a2b9489e98e777809",
+    "phase8/dataset.py": "d2d504d17a9a76308b901bbebde078e7e40355d65571b12c0f3df8edee0fe22f",
+    "phase8/evaluation.py": "f569fc67f202019014628217f7633f2e3a8877e266911e123060156d92150338",
+    "phase8/models.py": "f20f1a2a05d6493d47ce5a7f0ce1b6aaa0622c0e01c632a0687d248f7c9317f9",
+    "phase8/registry.py": "43bf836c0a0fce48e67c4cd572b156559350952e1aa233911f445fc5feb6da2d",
+    "phase8/run_tests.py": "d9ac4deee0882d333c1789f08e669da4923a565fa45e66e2d5919c6ad8ad76f5",
+    "phase8/service.py": "aa1d10f2a73bede3a568bdc21e479c6f739f96980b47c241da6384592c89761d",
+    "phase8/tests/test_application.py": "3bdc865008b66e019716b253cd89a3c78e48b425db521a7d951cbeee4a6cd81e",
+    "phase8/tests/test_research.py": "a8c6916a4561191377e281c68e31071ec4a385a541cd19bfc47ad921e209de3c"
+  },
+  "validation": "Complete preserved regression plus final targeted feature-schema/registry-budget tests and normal-primary smoke checks"
+}

@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import { createApiClient, isStatisticalEndpoint } from "./http";
+import type { ForecastAvailability } from "./forecast";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
@@ -424,6 +425,10 @@ export const api = {
       };
     }>("/api/data/metadata"),
   readiness: () => request<{ status: string }>("/health/ready"),
+  getForecast: (target: string, scope: string) =>
+    request<ForecastAvailability>(
+      `/api/forecasts/availability?target=${encodeURIComponent(target)}&scope=${encodeURIComponent(scope)}`,
+    ),
   getDashboardKPIs: () => request<DashboardKPIs>("/api/dashboard/kpis"),
   getCrimeRateChart: () => request<ChartDataPoint[]>("/api/dashboard/crime-rate"),
   getWomenCrimeChart: () => request<ChartDataPoint[]>("/api/dashboard/women-crime"),

@@ -1,0 +1,50 @@
+{
+  "branch": "recovery/crime-intel-v2-phase8",
+  "parent": "b268ea1841f6c9873139e9e426d5b0b810f04d32",
+  "acceptedImplementationFileHashesMatched": 18,
+  "validationReused": {
+    "distinctBackend": 297,
+    "frontend": 13,
+    "browser": 46,
+    "pdfExports": 3
+  },
+  "regressionExperimentsAndRestorationNotRerun": true,
+  "protectedAssetChecksumsVerified": 6,
+  "protectedArchiveChecksumsAndSizesVerified": 29,
+  "entirePrimaryGraphContentUnchanged": true,
+  "nodes": 4847,
+  "relationships": 18363,
+  "crimeRevisionId": "ci:revision:abd53079e2a11bcf8ab5de48cdbf2f9f",
+  "demographicRevisionId": "ci7:revision:66803a711029a291f28f254253641bb1",
+  "originalRandomForestUnchanged": true,
+  "approvedModels": 0,
+  "automaticPublication": false,
+  "maintenanceAllowed": false,
+  "automaticRetraining": false,
+  "automaticModelPromotion": false,
+  "runtime": {
+    "backend": {
+      "httpStatus": 200
+    },
+    "frontend": {
+      "httpStatus": 200
+    },
+    "forecastAvailability": {
+      "httpStatus": 200
+    }
+  },
+  "cadeHeartbeatFresh": true,
+  "sanitizedEvidence": {
+    "file": "phase8/evidence/experiments.json",
+    "omittedFoldParameterMaps": 16,
+    "allMetricsAndModelIdentitiesPreserved": true,
+    "unsanitizedEvidenceRetainedOwnerLocal": true
+  },
+  "unrelatedOwnerChanges": [],
+  "exclusions": [
+    "credentials and local environment configuration",
+    ".recovery-local including databases, SQLite state, raw sources, fitted models, training and prediction datasets",
+    "all backups and source PDFs",
+    "logs, caches, builds, browser screenshots and full government dataset reproductions"
+  ]
+}

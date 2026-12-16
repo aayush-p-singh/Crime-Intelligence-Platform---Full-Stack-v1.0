@@ -1,0 +1,23 @@
+{
+  "protectedOriginalsVerified": 6,
+  "protectedArchiveChecksumsAndSizesVerified": 29,
+  "nodes": 4847,
+  "relationships": 18363,
+  "entirePrimaryGraphContentSha256Unchanged": true,
+  "originalStatesAndAcceptedCrimeAndDemographicEntitiesPreserved": true,
+  "historicalNationalCounts": {
+    "2020": 6601285,
+    "2021": 6096310,
+    "2022": 5824946,
+    "2023": 6241569,
+    "2024": 5885867
+  },
+  "women2024": 441534,
+  "cyber2024": 101928,
+  "workerHeartbeatFresh": true,
+  "automaticPublication": false,
+  "maintenanceAllowed": false,
+  "primaryGraphWrites": 0,
+  "newRecoveryArchivesNecessary": false,
+  "acceptedPhase7RestorationAndLogicalReconstructionEvidenceReused": true
+}

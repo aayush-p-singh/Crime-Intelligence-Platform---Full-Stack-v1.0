@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "name": "actual next reporting period is 2025; no approved number or uncertainty fabricated",
+      "passed": true
+    },
+    {
+      "name": "dashboard shows evidence-backed empty state and definition-separated history",
+      "passed": true
+    },
+    {
+      "name": "historical reporting-year selector does not relabel forecast horizon",
+      "passed": true
+    },
+    {
+      "name": "cyber task and jurisdiction scope retain missing-forecast status",
+      "passed": true
+    },
+    {
+      "name": "UI-only simulated eligible result is marked separately from observations",
+      "passed": true
+    },
+    {
+      "name": "failed forecast API hides values and preserves official statistics",
+      "passed": true
+    },
+    {
+      "name": "mobile empty state recovers without browser runtime errors",
+      "passed": true
+    }
+  ],
+  "runtimeErrors": [],
+  "actualScientificForecasts": 0,
+  "eligibleDisplayFixture": "UI-only intercepted response, never a scientific result",
+  "externalRequestsBlocked": true
+}

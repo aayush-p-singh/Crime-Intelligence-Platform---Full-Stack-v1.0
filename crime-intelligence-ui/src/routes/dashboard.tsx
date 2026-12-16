@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ForecastPanel } from "@/components/ForecastPanel";
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState, useMemo, useEffect } from "react";
 import {
@@ -606,6 +607,7 @@ function DashboardComponent() {
           />
         </div>
 
+        <ForecastPanel scope={selectedRegion} />
         <div ref={reportRef} className="space-y-6 pb-4 bg-[#fafafa] p-2 rounded-xl">
           {isLoading ? (
             <div className="h-64 flex items-center justify-center border border-black/[0.04] rounded-xl bg-white/20">

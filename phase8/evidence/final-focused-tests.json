@@ -1,0 +1,111 @@
+{
+  "collected": 20,
+  "exitCode": 0,
+  "passed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "phase8/tests/test_research.py::test_deterministic_dataset_cutoff_and_timestamp_exclusion",
+      "outcome": "passed",
+      "seconds": 0.0045
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[mixed-revision]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[logical-duplicate]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[duplicate-cell]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[synthetic]",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[boundary]",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[negative]",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_missing_count_is_not_zero_or_imputed",
+      "outcome": "passed",
+      "seconds": 0.0012
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_classification_and_boundary_changes_are_not_joined",
+      "outcome": "passed",
+      "seconds": 0.0019
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_population_denominators_are_audited_but_not_used_as_features",
+      "outcome": "passed",
+      "seconds": 0.0012
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_whole_year_holdouts_and_lag_only_preprocessing",
+      "outcome": "passed",
+      "seconds": 0.0164
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_baseline_predictions[persistence-4]",
+      "outcome": "passed",
+      "seconds": 0.0011
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_baseline_predictions[historical_mean-3]",
+      "outcome": "passed",
+      "seconds": 0.0011
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_baseline_predictions[drift-5]",
+      "outcome": "passed",
+      "seconds": 0.0013
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_metric_definitions_zeros_and_undefined_scales",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_short_series_rejects_complex_method_and_release",
+      "outcome": "passed",
+      "seconds": 0.0171
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_registry_verifies_artifacts_dataset_and_refuses_real_ineligibility",
+      "outcome": "passed",
+      "seconds": 0.0875
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_explicit_lifecycle_rollback_staleness_and_preservation",
+      "outcome": "passed",
+      "seconds": 0.0854
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_extraction_pins_revisions_and_rejects_moving_marker",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_retired_history_does_not_consume_active_forecast_read_budget",
+      "outcome": "passed",
+      "seconds": 0.0024
+    }
+  ]
+}

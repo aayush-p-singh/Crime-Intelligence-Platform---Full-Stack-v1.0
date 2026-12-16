@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "name": "sanitized synchronization metadata on actual primary",
+      "passed": true
+    },
+    {
+      "name": "actual accepted primary remains 2024 with historical selection",
+      "passed": true
+    },
+    {
+      "name": "source panel shows CADE check, publication, schedule and review state",
+      "passed": true
+    },
+    {
+      "name": "source outage warning preserves accepted statistics",
+      "passed": true
+    },
+    {
+      "name": "mobile freshness panel retains existing visual layout",
+      "passed": true
+    },
+    {
+      "name": "administrative authorization remains closed to public requests",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "runtimeErrors": [],
+  "actualOfficialReportingYear": 2024,
+  "sourceOutageUIInterceptOnly": true,
+  "noAuthenticationInjection": true
+}

@@ -1,0 +1,1491 @@
+{
+  "collected": 296,
+  "exitCode": 0,
+  "passed": 296,
+  "failed": 0,
+  "skipped": 0,
+  "externalNetworkBlocked": true,
+  "dotenvDisabled": true,
+  "results": [
+    {
+      "test": "recovery/tests/test_backup.py::test_backup_manifest_and_checksum",
+      "outcome": "passed",
+      "seconds": 0.0469
+    },
+    {
+      "test": "recovery/tests/test_backup.py::test_native_dump_refuses_unclean_or_running_store[runtime0]",
+      "outcome": "passed",
+      "seconds": 0.0101
+    },
+    {
+      "test": "recovery/tests/test_backup.py::test_native_dump_refuses_unclean_or_running_store[runtime1]",
+      "outcome": "passed",
+      "seconds": 0.0109
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_original_hashes",
+      "outcome": "passed",
+      "seconds": 0.008
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_raw_fragmented_headers_split_ut_and_coverage[ipc_sll_statewise.csv]",
+      "outcome": "passed",
+      "seconds": 0.004
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_raw_fragmented_headers_split_ut_and_coverage[women_crime_statewise.csv]",
+      "outcome": "passed",
+      "seconds": 0.0019
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_alias_normalization[ 29 A&N Islands -andaman & nicobar islands]",
+      "outcome": "passed",
+      "seconds": 0.0002
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_alias_normalization[D&N Haveli and Daman & Diu-dadra & nagar haveli and daman & diu]",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_alias_normalization[NCT OF DELHI-delhi]",
+      "outcome": "passed",
+      "seconds": 0.0002
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_alias_normalization[  Uttar   Pradesh -uttar pradesh]",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[NaN]",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[Infinity]",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[-Infinity]",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[abc]",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[-1]",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_numbers[1e999]",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_missing_is_not_zero",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_population_units",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_census_explicit_level_and_total_selection",
+      "outcome": "passed",
+      "seconds": 1.8082
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_historical_counts_and_compatibility",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_missing_women_source_recovery",
+      "outcome": "passed",
+      "seconds": 1.6851
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_missing_population_and_boundaries",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_reproducible_output",
+      "outcome": "passed",
+      "seconds": 5.8729
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[duplicate]",
+      "outcome": "passed",
+      "seconds": 0.0377
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[nonfinite]",
+      "outcome": "passed",
+      "seconds": 0.0279
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[compatibility]",
+      "outcome": "passed",
+      "seconds": 0.0552
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[extra]",
+      "outcome": "passed",
+      "seconds": 1.9288
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_invalid_input_rejected_before_connection[checksum]",
+      "outcome": "passed",
+      "seconds": 0.028
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_default_dry_run_has_no_connection",
+      "outcome": "passed",
+      "seconds": 6.0438
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[neo4j+s://example.invalid]",
+      "outcome": "passed",
+      "seconds": 0.0096
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://example.invalid:7687]",
+      "outcome": "passed",
+      "seconds": 0.0102
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://0.0.0.0:7687]",
+      "outcome": "passed",
+      "seconds": 0.0109
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://localhost:7687]",
+      "outcome": "passed",
+      "seconds": 0.0118
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://127.0.0.1:7687]",
+      "outcome": "passed",
+      "seconds": 0.0117
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_unintended_targets_rejected[bolt://user:secret@127.0.0.1:17687]",
+      "outcome": "passed",
+      "seconds": 0.0116
+    },
+    {
+      "test": "recovery/tests/test_data.py::test_original_importer_fail_closed",
+      "outcome": "passed",
+      "seconds": 0.2445
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_transaction_rollback",
+      "outcome": "passed",
+      "seconds": 9.5637
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_apply_idempotency_and_constraint",
+      "outcome": "passed",
+      "seconds": 12.1836
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_dry_run_and_invalid_input_preserve_database",
+      "outcome": "passed",
+      "seconds": 12.7027
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_conflicting_data_detected_and_rolled_back",
+      "outcome": "passed",
+      "seconds": 10.0345
+    },
+    {
+      "test": "recovery/tests/test_graph_integration.py::test_numeric_type_conflict_rejected_and_rolled_back",
+      "outcome": "passed",
+      "seconds": 10.1502
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_intelligence_analysis.py::test_intelligence_metadata_is_bounded_and_deduplicated",
+      "outcome": "passed",
+      "seconds": 0.0019
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_llm_client.py::test_llm_client_normalizes_response",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_llm_client.py::test_llm_client_retries_errors",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_parser_validator.py::test_parser_reads_strict_json",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_parser_validator.py::test_parser_repairs_fences_single_quotes_and_trailing_commas",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_parser_validator.py::test_validator_fills_only_missing_sections",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_prompt_builder.py::test_prompt_builder_contains_evidence_and_all_sections",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_retriever.py::test_retriever_normalizes_filters_and_deduplicates",
+      "outcome": "passed",
+      "seconds": 0.0101
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_service.py::test_service_returns_partial_status_for_omitted_sections",
+      "outcome": "passed",
+      "seconds": 0.0017
+    },
+    {
+      "test": "crime-intelligence-platform/tests/executive_briefing/test_service.py::test_service_reports_null_model_content_as_error",
+      "outcome": "passed",
+      "seconds": 0.0028
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_national_reconciliation",
+      "outcome": "passed",
+      "seconds": 0.0025
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_partial_aggregate_does_not_silently_fill",
+      "outcome": "passed",
+      "seconds": 0.0026
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_lookup_and_comparison_order",
+      "outcome": "passed",
+      "seconds": 0.0033
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_population_boundaries[telangana]",
+      "outcome": "passed",
+      "seconds": 0.0023
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_population_boundaries[ladakh]",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_population_boundaries[andhra pradesh]",
+      "outcome": "passed",
+      "seconds": 0.0038
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_population_boundaries[jammu & kashmir]",
+      "outcome": "passed",
+      "seconds": 0.0034
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_rate_and_growth_definitions",
+      "outcome": "passed",
+      "seconds": 0.0011
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_graph_is_persisted_state_only",
+      "outcome": "passed",
+      "seconds": 0.0025
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_model_known_vectors_and_probability",
+      "outcome": "passed",
+      "seconds": 1.1585
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_model_rejects_invalid_features[None]",
+      "outcome": "passed",
+      "seconds": 0.0011
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_model_rejects_invalid_features[True]",
+      "outcome": "passed",
+      "seconds": 0.0014
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_model_rejects_invalid_features[nan]",
+      "outcome": "passed",
+      "seconds": 0.0012
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_model_rejects_invalid_features[inf]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_model_rejects_invalid_features[-1]",
+      "outcome": "passed",
+      "seconds": 0.0008
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_model_rejects_invalid_features[12]",
+      "outcome": "passed",
+      "seconds": 0.0027
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_model_rejects_bad_year_and_units",
+      "outcome": "passed",
+      "seconds": 0.0015
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_read_only_query_allowlist",
+      "outcome": "passed",
+      "seconds": 0.0015
+    },
+    {
+      "test": "phase3/tests/test_analytics.py::test_database_configuration_boundaries",
+      "outcome": "passed",
+      "seconds": 0.0065
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/health/live]",
+      "outcome": "passed",
+      "seconds": 0.0044
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/states]",
+      "outcome": "passed",
+      "seconds": 0.0048
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/map-data]",
+      "outcome": "passed",
+      "seconds": 2.5331
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/dashboard/kpis]",
+      "outcome": "passed",
+      "seconds": 0.004
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/dashboard/trend]",
+      "outcome": "passed",
+      "seconds": 0.0062
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/dashboard/crime-rate]",
+      "outcome": "passed",
+      "seconds": 0.0053
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/charts/women-crime]",
+      "outcome": "passed",
+      "seconds": 0.0036
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/state/delhi]",
+      "outcome": "passed",
+      "seconds": 0.0062
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/state/delhi]",
+      "outcome": "passed",
+      "seconds": 0.0044
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/compare/delhi/bihar]",
+      "outcome": "passed",
+      "seconds": 0.1544
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/predict/delhi]",
+      "outcome": "passed",
+      "seconds": 0.1031
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/graph/delhi]",
+      "outcome": "passed",
+      "seconds": 0.0043
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/report]",
+      "outcome": "passed",
+      "seconds": 0.0107
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/executive-briefing]",
+      "outcome": "passed",
+      "seconds": 0.006
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_public_contracts[/api/threat-intelligence/delhi]",
+      "outcome": "passed",
+      "seconds": 0.1121
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_map_contract_no_fabrication",
+      "outcome": "passed",
+      "seconds": 1.5747
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_reports_same_authority_and_failure",
+      "outcome": "passed",
+      "seconds": 6.3254
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_authentication_required[/api/officer-post]",
+      "outcome": "passed",
+      "seconds": 0.0087
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_authentication_required[/api/voice/synthesize-post]",
+      "outcome": "passed",
+      "seconds": 0.0027
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_authentication_required[/api/voice/transcribe-post]",
+      "outcome": "passed",
+      "seconds": 0.0023
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_authentication_required[/predict-post]",
+      "outcome": "passed",
+      "seconds": 0.0025
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_authentication_required[/api/insight/delhi/crimeRate-get]",
+      "outcome": "passed",
+      "seconds": 0.0029
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_cio_historical_years_and_national",
+      "outcome": "passed",
+      "seconds": 0.0186
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_cio_followups_and_user_isolation",
+      "outcome": "passed",
+      "seconds": 0.0245
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_cio_comparison_missing_current_and_categories",
+      "outcome": "passed",
+      "seconds": 0.0165
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_unavailable_national_values_and_unsupported_women_rate",
+      "outcome": "passed",
+      "seconds": 0.0112
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_cio_history_order_bounds",
+      "outcome": "passed",
+      "seconds": 0.0442
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_cio_provider_failure_is_not_fake_success",
+      "outcome": "passed",
+      "seconds": 0.0514
+    },
+    {
+      "test": "phase3/tests/test_api.py::test_errors_are_sanitized_and_cors_restricted",
+      "outcome": "passed",
+      "seconds": 0.0072
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_trusted_auth_server_verifies_valid_signature",
+      "outcome": "passed",
+      "seconds": 0.0008
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_invalid_claims_rejected[claims0]",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_invalid_claims_rejected[claims1]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_invalid_claims_rejected[claims2]",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_invalid_claims_rejected[claims3]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_invalid_claims_rejected[claims4]",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_invalid_claims_rejected[claims5]",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_invalid_claims_rejected[claims6]",
+      "outcome": "passed",
+      "seconds": 0.0008
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_invalid_claims_rejected[claims7]",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_tampered_signature_rejected",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_malformed_tokens[]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_malformed_tokens[abc]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_malformed_tokens[a.b.c]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_malformed_tokens[none.token.]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_missing_auth_configuration_and_server_failure",
+      "outcome": "passed",
+      "seconds": 0.0016
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_no_injected_auth_bypass_in_development",
+      "outcome": "passed",
+      "seconds": 0.0008
+    },
+    {
+      "test": "phase3/tests/test_auth.py::test_resource_limit_is_bounded",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "phase3/tests/test_database_integration.py::test_real_database_and_reader_compatibility",
+      "outcome": "passed",
+      "seconds": 3.4092
+    },
+    {
+      "test": "phase3/tests/test_database_integration.py::test_database_outage_and_recovery",
+      "outcome": "passed",
+      "seconds": 54.3462
+    },
+    {
+      "test": "phase3/tests/test_voice.py::test_optional_voice_disabled_for_authenticated_user",
+      "outcome": "passed",
+      "seconds": 0.0035
+    },
+    {
+      "test": "phase3/tests/test_voice.py::test_synthesis_timeout_is_sanitized",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "phase3/tests/test_voice.py::test_transcription_timeout_cleans_actual_conversion_files",
+      "outcome": "passed",
+      "seconds": 4.6798
+    },
+    {
+      "test": "phase3/tests/test_voice.py::test_sarvam_timeout_is_sanitized",
+      "outcome": "passed",
+      "seconds": 0.0008
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_actual_schema_dryrun_repeat_and_reconciliation",
+      "outcome": "passed",
+      "seconds": 19.8885
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_readers_and_existing_public_contracts_identical",
+      "outcome": "passed",
+      "seconds": 34.582
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_true_graph_and_lineage",
+      "outcome": "passed",
+      "seconds": 5.6997
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_period_category_population_and_boundaries",
+      "outcome": "passed",
+      "seconds": 5.6737
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_integrity_rejects_corruption_without_replacing_it[count-type]",
+      "outcome": "passed",
+      "seconds": 24.5892
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_integrity_rejects_corruption_without_replacing_it[orphan-edge]",
+      "outcome": "passed",
+      "seconds": 20.5353
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_integrity_rejects_corruption_without_replacing_it[duplicate-edge]",
+      "outcome": "passed",
+      "seconds": 16.7585
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_integrity_rejects_corruption_without_replacing_it[legacy-change]",
+      "outcome": "passed",
+      "seconds": 14.4362
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_integrity_rejects_corruption_without_replacing_it[foreign-node]",
+      "outcome": "passed",
+      "seconds": 15.3305
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_integrity_rejects_corruption_without_replacing_it[bad-direction]",
+      "outcome": "passed",
+      "seconds": 14.8693
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_integrity_rejects_corruption_without_replacing_it[missing-timestamp]",
+      "outcome": "passed",
+      "seconds": 16.2415
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_integrity_rejects_corruption_without_replacing_it[timezone-missing]",
+      "outcome": "passed",
+      "seconds": 12.8085
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_database_uniqueness_enforced",
+      "outcome": "passed",
+      "seconds": 3.0308
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_fail_closed_target_and_conflicting_plan",
+      "outcome": "passed",
+      "seconds": 6.4418
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_atomic_failure_interrupted_recovery_and_reader_rollback",
+      "outcome": "passed",
+      "seconds": 40.9402
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_candidate_conflict_revision_and_extra_year_are_isolated",
+      "outcome": "passed",
+      "seconds": 44.4544
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_temporal_api_cio_auth_and_model",
+      "outcome": "passed",
+      "seconds": 1.8973
+    },
+    {
+      "test": "phase4/tests/test_integration.py::test_explicit_legacy_rollback_works_when_temporal_evidence_is_damaged",
+      "outcome": "passed",
+      "seconds": 16.3181
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_deterministic_plan_and_registry",
+      "outcome": "passed",
+      "seconds": 3.9936
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_counts_and_missingness_rejected[None]",
+      "outcome": "passed",
+      "seconds": 1.9252
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_counts_and_missingness_rejected[True]",
+      "outcome": "passed",
+      "seconds": 1.9549
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_counts_and_missingness_rejected[320274]",
+      "outcome": "passed",
+      "seconds": 1.9573
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_counts_and_missingness_rejected[nan]",
+      "outcome": "passed",
+      "seconds": 1.8001
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_counts_and_missingness_rejected[inf]",
+      "outcome": "passed",
+      "seconds": 2.2076
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_counts_and_missingness_rejected[-1]",
+      "outcome": "passed",
+      "seconds": 2.4598
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_counts_and_missingness_rejected[320274.0]",
+      "outcome": "passed",
+      "seconds": 2.2277
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[orphan]",
+      "outcome": "passed",
+      "seconds": 2.1183
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[duplicate-edge]",
+      "outcome": "passed",
+      "seconds": 2.2816
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[direction]",
+      "outcome": "passed",
+      "seconds": 2.465
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[missing-field]",
+      "outcome": "passed",
+      "seconds": 2.5432
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[schema]",
+      "outcome": "passed",
+      "seconds": 2.2693
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[checksum]",
+      "outcome": "passed",
+      "seconds": 2.4234
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[logical-identity]",
+      "outcome": "passed",
+      "seconds": 2.2856
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[cardinality]",
+      "outcome": "passed",
+      "seconds": 2.264
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[unit]",
+      "outcome": "passed",
+      "seconds": 2.3904
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[string-type]",
+      "outcome": "passed",
+      "seconds": 2.6026
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[list-type]",
+      "outcome": "passed",
+      "seconds": 2.304
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_invalid_schema_plans_rejected[publication-incomplete]",
+      "outcome": "passed",
+      "seconds": 2.3369
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_missing_population_is_not_zero_and_dates_unknown",
+      "outcome": "passed",
+      "seconds": 4.1302
+    },
+    {
+      "test": "phase4/tests/test_plan.py::test_future_revision_and_additional_year_require_no_new_schema",
+      "outcome": "passed",
+      "seconds": 7.7965
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_atomic_candidate_and_publication_failure",
+      "outcome": "passed",
+      "seconds": 156.2468
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2020-6601285-None]",
+      "outcome": "passed",
+      "seconds": 0.7393
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2021-6096310-None]",
+      "outcome": "passed",
+      "seconds": 0.578
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2022-5824946-445256]",
+      "outcome": "passed",
+      "seconds": 0.6984
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2023-6241569-448211]",
+      "outcome": "passed",
+      "seconds": 0.5896
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_year_specific_metrics[2024-5885867-441534]",
+      "outcome": "passed",
+      "seconds": 0.5487
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_latest_metadata_lineage_graph_and_filters",
+      "outcome": "passed",
+      "seconds": 2.8487
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_reports_and_model_protection",
+      "outcome": "passed",
+      "seconds": 3.7033
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_cio_selected_latest_and_unavailable",
+      "outcome": "passed",
+      "seconds": 3.4629
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_explicit_rollback_retains_evidence",
+      "outcome": "passed",
+      "seconds": 51.6243
+    },
+    {
+      "test": "phase5/tests/test_official_integration.py::test_conflicting_stored_revision_cannot_be_reapplied",
+      "outcome": "passed",
+      "seconds": 28.2748
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_untrusted_sources[http://www.ncrb.gov.in/a]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_untrusted_sources[https://ncrb.gov.in.evil.example/a]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_untrusted_sources[https://user:secret@www.ncrb.gov.in/a]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_untrusted_sources[https://example.com/a]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_untrusted_sources[file:///tmp/data]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_untrusted_sources[https://www.ncrb.gov.in:444/a]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_invalid_downloads[<html>Denied</html>-pdf]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_invalid_downloads[PK-xlsx]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_invalid_downloads[-csv]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_invalid_downloads[<html>oops-csv]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_immutable_duplicate",
+      "outcome": "passed",
+      "seconds": 0.0459
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_timeout_bounded",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_redirect_cannot_escape",
+      "outcome": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_counts_and_missing[1,234-1234]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_counts_and_missing[0-0]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_counts_and_missing[NA-None]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_counts_and_missing[--None]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_invalid_counts[NaN]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_invalid_counts[Infinity]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_invalid_counts[-1]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_invalid_counts[1.2]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_invalid_counts[oops]",
+      "outcome": "passed",
+      "seconds": 0.0008
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_csv_multiline_headers",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_excel_merged_headers_and_cached_cells",
+      "outcome": "passed",
+      "seconds": 0.0253
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_source_aliases[A&N Islands]",
+      "outcome": "passed",
+      "seconds": 0.0017
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_source_aliases[D&N Haveli and Daman & Diu]",
+      "outcome": "passed",
+      "seconds": 0.0018
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_source_aliases[Delhi]",
+      "outcome": "passed",
+      "seconds": 0.0012
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_source_aliases[Jammu & Kashmir]",
+      "outcome": "passed",
+      "seconds": 0.0013
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_source_aliases[Telangana]",
+      "outcome": "passed",
+      "seconds": 0.0014
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_source_aliases[Ladakh]",
+      "outcome": "passed",
+      "seconds": 0.0014
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_real_extraction_and_national_reconciliation",
+      "outcome": "passed",
+      "seconds": 1.1035
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_plan_retains_historical_and_versions_classification",
+      "outcome": "passed",
+      "seconds": 5.8427
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_tampering_cannot_publish",
+      "outcome": "passed",
+      "seconds": 1.9471
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_source_revision_diff_distinguishes_layout_and_counts",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase5/tests/test_pipeline.py::test_source_id_cannot_escape_storage",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "phase6/tests/test_coordinator.py::test_coordinator_controlled_discovery_to_candidate_and_publication_dispatch",
+      "outcome": "passed",
+      "seconds": 26.3758
+    },
+    {
+      "test": "phase6/tests/test_coordinator.py::test_restart_after_commit_does_not_republish_when_journal_ack_is_stale",
+      "outcome": "passed",
+      "seconds": 6.2016
+    },
+    {
+      "test": "phase6/tests/test_denominators.py::test_rate_rounding_interval_not_point_equality",
+      "outcome": "passed",
+      "seconds": 0.0002
+    },
+    {
+      "test": "phase6/tests/test_denominators.py::test_incompatible_published_denominator_quarantined",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "phase6/tests/test_denominators.py::test_unavailable_rate_and_denominator_are_not_zero",
+      "outcome": "passed",
+      "seconds": 0.0002
+    },
+    {
+      "test": "phase6/tests/test_denominators.py::test_projected_missing_population_does_not_inherit_old_denominator",
+      "outcome": "passed",
+      "seconds": 2.29
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_registry_is_reviewed",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[version-2]",
+      "outcome": "passed",
+      "seconds": 0.012
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[adapter-unknown]",
+      "outcome": "passed",
+      "seconds": 0.0114
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[coverage-35]",
+      "outcome": "passed",
+      "seconds": 0.0118
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[classification-invented]",
+      "outcome": "passed",
+      "seconds": 0.0115
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_unknown_registry_quarantined[discoverySeconds-1]",
+      "outcome": "passed",
+      "seconds": 0.0129
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_registry_rejects_duplicate_and_untrusted_source",
+      "outcome": "passed",
+      "seconds": 0.0444
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_state_restart_and_bounded_history",
+      "outcome": "passed",
+      "seconds": 0.1256
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_concurrent_lock",
+      "outcome": "passed",
+      "seconds": 0.0726
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_crash_releases_os_lock_and_recovers_stale_run",
+      "outcome": "passed",
+      "seconds": 0.198
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_stop_blocks_new_run[emergencyStop]",
+      "outcome": "passed",
+      "seconds": 0.0485
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_stop_blocks_new_run[cancel]",
+      "outcome": "passed",
+      "seconds": 0.0518
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_failure_and_cancellation_are_recorded",
+      "outcome": "passed",
+      "seconds": 0.0866
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_backoff_is_bounded_and_jittered",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_scheduler_missed_run_catchup_and_no_duplicate",
+      "outcome": "passed",
+      "seconds": 0.1168
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_worker_stop_and_one_shot",
+      "outcome": "passed",
+      "seconds": 0.2008
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_public_status_sanitized",
+      "outcome": "passed",
+      "seconds": 0.1768
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_conditional_304_requires_verified_immutable_cache",
+      "outcome": "passed",
+      "seconds": 0.005
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_periodic_body_hash_verification_does_not_trust_etag_indefinitely",
+      "outcome": "passed",
+      "seconds": 0.2334
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_source_failures_quarantine_or_retry[outage]",
+      "outcome": "passed",
+      "seconds": 1.2371
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_source_failures_quarantine_or_retry[invalid]",
+      "outcome": "passed",
+      "seconds": 0.285
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_source_failures_quarantine_or_retry[unknown-layout]",
+      "outcome": "passed",
+      "seconds": 0.2728
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_keyset_pagination_beyond_old_limits[MATCH (o:CrimeObservation {owner:$owner,revisionId:$revisionId}) WHERE o.id>$after\\nAND ($jurisdictionId IS NULL OR o.jurisdictionId=$jurisdictionId) AND ($year IS NULL OR o.referenceYear=$year)\\nAND ($category IS NULL OR o.categoryId=$category) AND ($metric IS NULL OR o.metricType=$metric)\\nWITH o ORDER BY o.id LIMIT $limit\\nMATCH (j:Jurisdiction {owner:$owner})-[:HAS_CRIME_OBSERVATION]->(o:CrimeObservation {revisionId:$revisionId})-[:DERIVED_FROM]->(r:DatasetRevision {id:$revisionId})\\nMATCH (o)-[:CLASSIFIED_AS]->(c:CrimeCategory) WHERE c.id=o.categoryId\\nAND ($jurisdictionId IS NULL OR j.id=$jurisdictionId) AND ($year IS NULL OR o.referenceYear=$year) AND ($category IS NULL OR o.categoryId=$category) AND ($metric IS NULL OR o.metricType=$metric)\\nAND EXISTS { MATCH (o)-[:APPLIES_TO_BOUNDARY]->(b:BoundaryVersion) WHERE b.id=o.boundaryId AND b.jurisdictionId=j.id }\\nAND all(artifact IN o.sourceArtifacts WHERE EXISTS { MATCH (r)-[:BELONGS_TO_RELEASE]->(s:SourceRelease) WHERE s.artifact=artifact })\\nRETURN properties(o) AS observation ORDER BY o.id LIMIT $limit-2307]",
+      "outcome": "passed",
+      "seconds": 0.0141
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_keyset_pagination_beyond_old_limits[MATCH (o:PopulationObservation {owner:$owner,revisionId:$revisionId}) WHERE o.id>$after\\nAND ($jurisdictionId IS NULL OR o.jurisdictionId=$jurisdictionId) AND ($year IS NULL OR o.referenceYear=$year)\\nWITH o ORDER BY o.id LIMIT $limit\\nMATCH (j:Jurisdiction {owner:$owner})-[:HAS_POPULATION_OBSERVATION]->(o:PopulationObservation {revisionId:$revisionId})-[:DERIVED_FROM]->(r:DatasetRevision {id:$revisionId})\\nWHERE ($jurisdictionId IS NULL OR j.id=$jurisdictionId) AND ($year IS NULL OR o.referenceYear=$year)\\nAND (o.availability='unavailable' OR EXISTS { MATCH (o)-[:APPLIES_TO_BOUNDARY]->(b:BoundaryVersion) WHERE b.id=o.boundaryId AND b.jurisdictionId=j.id })\\nAND all(artifact IN o.sourceArtifacts WHERE EXISTS { MATCH (r)-[:BELONGS_TO_RELEASE]->(s:SourceRelease) WHERE s.artifact=artifact })\\nRETURN properties(o) AS observation ORDER BY o.id LIMIT $limit-777]",
+      "outcome": "passed",
+      "seconds": 0.0021
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_pagination_fails_closed_on_missing_or_cross_revision",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_registry_does_not_derive_year_from_clock",
+      "outcome": "passed",
+      "seconds": 0.2938
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_metadata_pages_do_not_truncate_sources_categories_or_revisions[21]",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_metadata_pages_do_not_truncate_sources_categories_or_revisions[277]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase6/tests/test_engine.py::test_metadata_pages_do_not_truncate_sources_categories_or_revisions[311]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase6/tests/test_layout.py::test_statistics_and_whitespace_changes_preserve_reviewed_structure",
+      "outcome": "passed",
+      "seconds": 0.0011
+    },
+    {
+      "test": "phase6/tests/test_layout.py::test_changed_headers_and_methodology_are_not_formatting_only",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "phase6/tests/test_lifecycle.py::test_simulated_release_correction_failure_and_recovery",
+      "outcome": "passed",
+      "seconds": 19.5534
+    },
+    {
+      "test": "phase6/tests/test_rehearsal_enrollment.py::test_fresh_rehearsal_starts_before_strict_database_identity_validation",
+      "outcome": "passed",
+      "seconds": 2.3068
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_correction_requires_exact_review_and_retains_history",
+      "outcome": "passed",
+      "seconds": 1.3663
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_changed_approved_plan_is_quarantined",
+      "outcome": "passed",
+      "seconds": 1.4958
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_changed_artifact_invalidates_approval",
+      "outcome": "passed",
+      "seconds": 1.8559
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_rejection_cannot_be_published",
+      "outcome": "passed",
+      "seconds": 1.6861
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_incomplete_new_period_rejected",
+      "outcome": "passed",
+      "seconds": 0.5363
+    },
+    {
+      "test": "phase6/tests/test_revisions.py::test_synthetic_authority_cannot_claim_government",
+      "outcome": "passed",
+      "seconds": 0.0027
+    },
+    {
+      "test": "phase7/tests/test_acquisition_and_extraction.py::test_trusted_hosts_and_signatures",
+      "outcome": "passed",
+      "seconds": 0.0013
+    },
+    {
+      "test": "phase7/tests/test_acquisition_and_extraction.py::test_mohfw_and_un_wpp_extraction_and_reconciliation",
+      "outcome": "passed",
+      "seconds": 7.0968
+    },
+    {
+      "test": "phase7/tests/test_acquisition_and_extraction.py::test_deterministic_plan_counts_and_validation",
+      "outcome": "passed",
+      "seconds": 0.5427
+    },
+    {
+      "test": "phase7/tests/test_api_and_cio.py::test_population_endpoints_and_coverage_qualifications",
+      "outcome": "passed",
+      "seconds": 1.6902
+    },
+    {
+      "test": "phase7/tests/test_api_and_cio.py::test_historical_crime_denominators_unchanged",
+      "outcome": "passed",
+      "seconds": 1.6655
+    },
+    {
+      "test": "phase7/tests/test_api_and_cio.py::test_cio_distinguishes_census_current_estimate_future_and_unsupported",
+      "outcome": "passed",
+      "seconds": 1.9333
+    },
+    {
+      "test": "phase7/tests/test_graph_and_cade.py::test_dry_run_failure_publish_idempotency_and_preservation",
+      "outcome": "passed",
+      "seconds": 26.6132
+    },
+    {
+      "test": "phase7/tests/test_graph_and_cade.py::test_primary_rejects_synthetic_and_cleanup_prohibited",
+      "outcome": "passed",
+      "seconds": 1.0379
+    },
+    {
+      "test": "phase7/tests/test_graph_and_cade.py::test_demographic_successor_and_rollback",
+      "outcome": "passed",
+      "seconds": 32.2997
+    },
+    {
+      "test": "phase7/tests/test_graph_and_cade.py::test_cade_demographic_scheduling_unchanged_changed_and_quarantine",
+      "outcome": "passed",
+      "seconds": 18.8892
+    },
+    {
+      "test": "phase7/tests/test_model.py::test_exact_endpoints_and_midpoint",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "phase7/tests/test_model.py::test_timezone_equivalence_and_determinism",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "phase7/tests/test_model.py::test_zero_and_negative_growth_and_continuity",
+      "outcome": "passed",
+      "seconds": 0.0003
+    },
+    {
+      "test": "phase7/tests/test_model.py::test_out_of_coverage_refuses_extrapolation",
+      "outcome": "passed",
+      "seconds": 0.0004
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_current_forecast_unavailable_and_historical_separation",
+      "outcome": "passed",
+      "seconds": 0.716
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_unsupported_forecast_requests[targetYear=2026]",
+      "outcome": "passed",
+      "seconds": 0.1377
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_unsupported_forecast_requests[targetYear=nan]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_unsupported_forecast_requests[targetYear=2024]",
+      "outcome": "passed",
+      "seconds": 0.1135
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_unsupported_forecast_requests[target=murder]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_unsupported_forecast_requests[scope=unknown]",
+      "outcome": "passed",
+      "seconds": 0.0099
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_unsupported_forecast_requests[horizon=5]",
+      "outcome": "passed",
+      "seconds": 0.0008
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_forecast_api_scope_and_target_definitions",
+      "outcome": "passed",
+      "seconds": 0.617
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_cio_forecasts_do_not_fabricate_or_bypass_auth",
+      "outcome": "passed",
+      "seconds": 0.2989
+    },
+    {
+      "test": "phase8/tests/test_application.py::test_database_failure_is_sanitized",
+      "outcome": "passed",
+      "seconds": 0.0016
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_deterministic_dataset_cutoff_and_timestamp_exclusion",
+      "outcome": "passed",
+      "seconds": 0.004
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[mixed-revision]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[logical-duplicate]",
+      "outcome": "passed",
+      "seconds": 0.0005
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[duplicate-cell]",
+      "outcome": "passed",
+      "seconds": 0.0011
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[synthetic]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[boundary]",
+      "outcome": "passed",
+      "seconds": 0.0007
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_invalid_dataset_refused[negative]",
+      "outcome": "passed",
+      "seconds": 0.0006
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_missing_count_is_not_zero_or_imputed",
+      "outcome": "passed",
+      "seconds": 0.0017
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_classification_and_boundary_changes_are_not_joined",
+      "outcome": "passed",
+      "seconds": 0.0039
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_population_denominators_are_audited_but_not_used_as_features",
+      "outcome": "passed",
+      "seconds": 0.0013
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_whole_year_holdouts_and_lag_only_preprocessing",
+      "outcome": "passed",
+      "seconds": 0.0699
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_baseline_predictions[persistence-4]",
+      "outcome": "passed",
+      "seconds": 0.0016
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_baseline_predictions[historical_mean-3]",
+      "outcome": "passed",
+      "seconds": 0.0014
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_baseline_predictions[drift-5]",
+      "outcome": "passed",
+      "seconds": 0.0019
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_metric_definitions_zeros_and_undefined_scales",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_short_series_rejects_complex_method_and_release",
+      "outcome": "passed",
+      "seconds": 0.0219
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_registry_verifies_artifacts_dataset_and_refuses_real_ineligibility",
+      "outcome": "passed",
+      "seconds": 0.1427
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_explicit_lifecycle_rollback_staleness_and_preservation",
+      "outcome": "passed",
+      "seconds": 0.1265
+    },
+    {
+      "test": "phase8/tests/test_research.py::test_extraction_pins_revisions_and_rejects_moving_marker",
+      "outcome": "passed",
+      "seconds": 0.0005
+    }
+  ]
+}

@@ -15,6 +15,7 @@ from services.crime_officer import CrimeOfficer
 from services.threats.threat_intelligence_service import ThreatIntelligenceService
 from phase4.reader import TemporalIntegrityError
 from phase7.service import PopulationIntelligenceService
+from phase8.service import ForecastService, TARGETS as FORECAST_TARGETS
 from security import SupabaseVerifier, RequestLimiter
 
 PROTECTED = {"officer_chat", "insight", "predict", "voice_transcribe", "voice_synthesize"}
@@ -31,9 +32,11 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
     db = database or Neo4jConnection(config)
     analytics, model = AnalyticsService(db), LegacyModel()
     population = PopulationIntelligenceService(db)
+    forecasts = ForecastService(db)
     threats = ThreatIntelligenceService(analytics, model)
     verifier = auth_verifier or SupabaseVerifier(config)
     officer = CrimeOfficer(analytics, provider=ai_provider, external_enabled=config.external_ai_enabled, population=population)
+    officer.forecasts = forecasts
     limiter = RequestLimiter(config.request_limit)
     application.extensions.update(analytics=analytics, database=db, legacy_model=model, officer=officer, population=population, app_config=config)
 
@@ -92,6 +95,20 @@ def create_app(config=None, *, database=None, auth_verifier=None, ai_provider=No
     def with_prediction(state):
         result = prediction(state)
         return {**state, "prediction": result, "risk": result["risk"], "riskClassificationKind": "legacy-experimental"}
+
+    @application.get('/api/forecasts/availability')
+    def forecast_availability():
+        if set(request.args)-{'target','scope','targetYear'}:
+            raise APIError('INVALID_FORECAST_REQUEST','Unsupported forecast query parameter.')
+        text=request.args.get('targetYear')
+        if text is not None and (len(text)!=4 or not text.isascii() or not text.isdigit()):
+            raise APIError('INVALID_FORECAST_YEAR','Choose an integer target reporting year.')
+        return jsonify(forecasts.result(request.args.get('target','total'),request.args.get('scope','national'),int(text) if text else None))
+
+    @application.get('/api/forecasts/targets')
+    def forecast_targets():
+        return jsonify({'targets':FORECAST_TARGETS,'horizon':'next accepted annual reporting period only',
+                        'automaticPromotion':False,'automaticRetraining':False})
 
     @application.get("/health/live")
     def live():
